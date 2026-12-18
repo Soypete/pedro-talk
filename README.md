@@ -14,7 +14,7 @@ uv run --frozen pytest -q
 
 The locked packages are downloaded from public PyPI. The fixture uses synthetic calendar and mailbox data with scripted speech, model and policy components. It needs no private repository, account, microphone, model server or container. It exercises the bridge and worker locally, but does not demonstrate live audio or a real model. The tests use local sockets and may require permission to bind them.
 
-Live voice additionally needs the optional `live` Python dependencies, a microphone, speech models and a compatible local model server; live audio has not been verified in this extraction. The sample agent registry is a placeholder and cannot dispatch real agents without configuration. Kei authorization is optional. Public kei-proxy 0.20.0 was downloaded without credentials, but has not been tested with this app.
+Live voice has been tested by the maintainer on a MacBook; the automated tests and the offline demo use scripted speech and do not cover it. Live voice needs the optional `live` Python dependencies, a microphone, speech models and a compatible local model server. The sample agent registry is a placeholder and cannot dispatch real agents without configuration. Kei authorization is optional. Public kei-proxy 0.20.0 was downloaded without credentials, but has not been tested with this app.
 
 ## Not included yet
 
