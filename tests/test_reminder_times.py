@@ -125,3 +125,17 @@ async def test_the_day_is_right_when_the_clock_changes_at_midnight(
     assert back is not None
     assert back.offer == "Remind you tomorrow at 8 am: stretch."
     assert offered.text.startswith(back.offer)
+
+
+async def test_pending_hold_time_survives_midnight_clock_change(
+    root: Path, zone: Callable[[str], None]
+) -> None:
+    zone("America/Havana")
+    clock = Clock()
+    clock.now = datetime.fromisoformat("2027-03-13T23:59:00-05:00").astimezone()
+    w = worker(root, call("set_reminder", {"at": "08:00", "text": "stretch"}), ScriptedKei(), clock)
+    offered = await w.handle(utterance())
+    assert offered.pending_id is not None
+    pending = w.store.get_pending(offered.pending_id, now=clock())
+    assert pending is not None
+    assert pending.held_at.isoformat() == "2027-03-13T23:59:00-05:00"
