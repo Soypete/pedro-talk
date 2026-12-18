@@ -1,4 +1,4 @@
-# Pedro Talk
+# pedro-talk
 
 A local voice app and an offline fixture, extracted from the Step 14 solution in [Soypete/soypete-agent-tutorials](https://github.com/Soypete/soypete-agent-tutorials) at commit `819c701d6cdf1ed3c1f6072615dc897d8206f5a2`, including [PR #118](https://github.com/Soypete/soypete-agent-tutorials/pull/118).
 

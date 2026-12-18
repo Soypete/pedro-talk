@@ -697,7 +697,7 @@ wheels = [
 ]
 
 [[package]]
-name = "pedro-realtime-step14"
+name = "pedro-talk"
 version = "0.14.0"
 source = { editable = "." }
 dependencies = [

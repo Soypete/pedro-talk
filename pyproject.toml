@@ -1,8 +1,8 @@
 [project]
-name = "pedro-realtime-step14"
+name = "pedro-talk"
 version = "0.14.0"
 license = "MIT"
-description = "Pedro Realtime Step 14: skill-bound background agents on top of the Step 09 voice loop"
+description = "A local voice app and offline fixture"
 requires-python = ">=3.12"
 dependencies = [
     "websockets>=15,<18",
