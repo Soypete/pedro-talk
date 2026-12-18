@@ -1,7 +1,9 @@
 """A fake ``kei-proxy serve`` on a Unix socket, with kei-proxy 0.14.0's own rules.
 
 The rules come from ``runtime/socket_authorize.go`` and ``runtime/tool_manifest.go`` at
-``proxy-v0.14.0``, so a request the real daemon refuses is refused here too.
+``proxy-v0.14.0``, so a request the real daemon refuses is refused here too. The tool
+manifest is the exception: only v4 is taken, which needs kei-proxy 0.17.0 or later. That
+release still upgrades a v3 manifest; this fake refuses it, because v3 is going away.
 """
 
 from __future__ import annotations
@@ -98,7 +100,12 @@ class KeiDaemon:
 
     def _register(self, body: dict[str, Any]) -> Answer:
         tools = body.get("tools") or []
-        valid = body.get("schema") == "kei.tool-manifest/v3" and tools
+        valid = (
+            body.get("schema") == "kei.tool-manifest/v4"
+            and body.keys() <= {"schema", "sync_mode", "tools"}
+            and body.get("sync_mode", "replace") in {"replace", "merge"}
+            and tools
+        )
         if not valid or not all(
             SOURCE.fullmatch(tool["source"]) and SERVICE.fullmatch(tool["service"])
             for tool in tools

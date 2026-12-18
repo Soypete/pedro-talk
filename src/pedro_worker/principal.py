@@ -1,9 +1,11 @@
 """Sign in to kei-proxy as the worker's own service principal.
 
-The session response must identify the subject as a service principal. Authorization,
-the single reopen on ``session_not_found``, and token handling stay Agentware's. The
-cached session uses Agentware's service-principal identity so retries invalidate the
-same cache entry.
+Agentware 0.21.0 can open a service principal's session itself, but it does not check that
+the daemon answered with one. This refuses any other subject, so it replaces that one step.
+Authorize, the single reopen on ``session_not_found``, the token (read from the environment
+on each request) and the error classes stay Agentware's. The cache key and the session's
+identity must be Agentware's own, or an expired session is never dropped and reopened. It
+uses Agentware's ``_send`` and ``_sessions``, so check it when that version changes.
 """
 
 from __future__ import annotations

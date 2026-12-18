@@ -28,12 +28,13 @@ class Registrar:
         return {}
 
 
-async def test_register_catalog_sends_the_v3_manifest() -> None:
+async def test_register_catalog_sends_the_whole_v4_manifest() -> None:
     registrar = Registrar()
     await register_catalog(registrar)
     [manifest] = registrar.manifests
-    assert manifest["schema"] == "kei.tool-manifest/v3"
-    assert {tool["name"] for tool in manifest["tools"]} == {spec.name for spec in tool_specs()}
+    assert manifest["schema"] == "kei.tool-manifest/v4"
+    assert manifest["sync_mode"] == "replace"  # a tool no longer in the catalog is removed
+    assert [tool["name"] for tool in manifest["tools"]] == [spec.name for spec in tool_specs()]
 
 
 @pytest.mark.parametrize(

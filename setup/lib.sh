@@ -20,9 +20,9 @@ export PEDRO_MODELS
 ASSISTANT="$SOL/agents/assistant"
 PY=$SOL/.venv/bin/python
 
-# Version checks used by the local setup scripts.
+# The oldest versions to use. Agentware 0.21.0 needs kei 0.8.0 and kei-proxy 0.17.0.
 MIN_LLAMA_BUILD=11960 # 0.8.0. Also the oldest that LFM3's model card names
-MIN_UV=0.11.24 MIN_KEI=0.7.0 MIN_KEI_PROXY=0.15.0 MIN_PODMAN=6.1.3 MIN_GO=1.27
+MIN_UV=0.11.24 MIN_KEI=0.8.0 MIN_KEI_PROXY=0.17.0 MIN_PODMAN=6.1.3 MIN_GO=1.27
 OPENSHELL_VERSION=0.1.12 # the optional Python package is pinned to this version
 
 die() { echo "$*" >&2; exit 1; }

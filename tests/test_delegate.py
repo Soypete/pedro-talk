@@ -577,7 +577,7 @@ def test_a_bad_registry_is_a_config_error(tmp_path: Path) -> None:
 
 async def test_serve_registers_delegate_task_when_agents_are_configured(root: Path) -> None:
     from haikeilabs.agentware.kei import KeiProxySocketError
-    from haikeilabs.agentware.toolspec import serialize_tool_specs_v3
+    from haikeilabs.agentware.toolspec import serialize_tool_specs
 
     from pedro_worker.__main__ import serve
     from pedro_worker.registration import RegistrationError
@@ -595,8 +595,8 @@ async def test_serve_registers_delegate_task_when_agents_are_configured(root: Pa
     with pytest.raises(RegistrationError):  # stops before serving; the manifest was sent
         await serve(cfg, registrar=registrar)
     [manifest] = registrar.manifests
-    assert manifest == serialize_tool_specs_v3(tool_specs(AGENTS, CAPS))  # the fixture's
-    assert manifest["schema"] == "kei.tool-manifest/v3"
+    assert manifest == serialize_tool_specs(tool_specs(AGENTS, CAPS))  # the fixture's
+    assert manifest["schema"] == "kei.tool-manifest/v4"
     [entry] = [t for t in manifest["tools"] if t["name"] == "delegate_task"]
     assert entry["operation_class"] == "write"
 
