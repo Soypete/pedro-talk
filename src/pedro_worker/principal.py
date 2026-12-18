@@ -1,10 +1,11 @@
 """Sign in to kei-proxy as the worker's own service principal.
 
-Agentware 0.20.0 opens sessions only for a ``source`` and ``external_id``, and kei-proxy
-refuses both in a principal session. Only opening the session differs, so this replaces
-that one step. Authorize, the single reopen on ``session_not_found``, the token (read from
-the environment on each request) and the error classes stay Agentware's. It uses
-Agentware's ``_send`` and ``_sessions``, so check it when that version changes.
+Agentware 0.21.0 can open a service principal's session itself, but it does not check that
+the daemon answered with one. This refuses any other subject, so it replaces that one step.
+Authorize, the single reopen on ``session_not_found``, the token (read from the environment
+on each request) and the error classes stay Agentware's. The cache key and the session's
+identity must be Agentware's own, or an expired session is never dropped and reopened. It
+uses Agentware's ``_send`` and ``_sessions``, so check it when that version changes.
 """
 
 from __future__ import annotations
@@ -12,6 +13,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 
 from haikeilabs.agentware.kei import (
+    KeiProxyServicePrincipalIdentity,
     KeiProxySocketAuthorizeClient,
     KeiProxySocketError,
     KeiProxySocketIdentity,
@@ -38,7 +40,7 @@ class PrincipalSocketClient(KeiProxySocketAuthorizeClient):
 
     async def open_session(self, identity: KeiProxySocketIdentity) -> KeiProxySocketSession:
         """The principal's session. ``identity`` is the local user and is never sent."""
-        key = (KIND, self._principal)
+        key = (KIND, "name", self._principal)
         if (cached := self._sessions.get(key)) is not None:
             return cached
         response = await self._send(
@@ -63,6 +65,8 @@ class PrincipalSocketClient(KeiProxySocketAuthorizeClient):
             or not session_id
         ):
             raise KeiProxySocketError("malformed_response", "not a service principal session")
-        session = KeiProxySocketSession(*key, session_id)
+        session = KeiProxySocketSession(
+            "", "", session_id, KeiProxyServicePrincipalIdentity(name=self._principal)
+        )
         self._sessions[key] = session
         return session

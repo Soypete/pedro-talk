@@ -1,6 +1,6 @@
 """Register the catalog with ``kei-proxy serve`` before serving. Fail closed.
 
-The worker registers its ToolSpecs (a ``kei.tool-manifest/v3`` document) over
+The worker registers its ToolSpecs (a ``kei.tool-manifest/v4`` document) over
 the runtime socket before it reads its first utterance. If that fails, it does
 not serve. The error keeps a fixed reason only, never the daemon's detail text.
 """
