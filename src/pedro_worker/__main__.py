@@ -15,7 +15,7 @@ from pathlib import Path
 
 from haikeilabs.agentware.kei import KeiProxySocketAuthorizeClient
 from haikeilabs.agentware.middleware import PolicyEvaluator
-from haikeilabs.agentware.toolspec import ToolRegistrar, serialize_tool_specs
+from haikeilabs.agentware.toolspec import ToolRegistrar, serialize_tool_specs_v3
 
 from pedro_protocol import Outcome
 from pedro_protocol.private_log import log_text, start_logging
@@ -188,7 +188,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
     if args.export_manifest:
-        print(json.dumps(serialize_tool_specs(tool_specs()), indent=2))
+        print(json.dumps(serialize_tool_specs_v3(tool_specs()), indent=2))
         return 0
     if args.export_tools:
         print(json.dumps(tool_definitions(), indent=2))

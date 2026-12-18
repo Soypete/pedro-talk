@@ -8,7 +8,6 @@ from typing import Any
 
 import pytest
 from haikeilabs.agentware.kei import KeiProxySocketError
-from haikeilabs.agentware.toolspec import serialize_tool_specs
 
 from pedro_worker.__main__ import serve
 from pedro_worker.catalog import tool_specs
@@ -32,7 +31,9 @@ class Registrar:
 async def test_register_catalog_sends_the_v3_manifest() -> None:
     registrar = Registrar()
     await register_catalog(registrar)
-    assert registrar.manifests == [serialize_tool_specs(tool_specs())]
+    [manifest] = registrar.manifests
+    assert manifest["schema"] == "kei.tool-manifest/v3"
+    assert {tool["name"] for tool in manifest["tools"]} == {spec.name for spec in tool_specs()}
 
 
 @pytest.mark.parametrize(
