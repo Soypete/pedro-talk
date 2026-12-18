@@ -18,6 +18,8 @@ DENVER = "America/Denver"
 """Clocks go from 2:00 to 3:00 on 2027-03-14, and from 2:00 back to 1:00 on 2026-11-01."""
 PHOENIX = "America/Phoenix"
 """No clock change."""
+MIDNIGHT_DST = "CST5CDT,M3.2.0/0,M11.1.0/1"
+"""A fixed midnight DST rule, independent of the machine's timezone database."""
 
 
 @pytest.fixture
@@ -115,7 +117,7 @@ async def test_the_day_is_right_when_the_clock_changes_at_midnight(
     root: Path, zone: Callable[[str], None]
 ) -> None:
     """Held at 23:59, and the approval ends after the change from 0:00 to 1:00."""
-    zone("America/Havana")
+    zone(MIDNIGHT_DST)
     clock = Clock()
     clock.now = datetime.fromisoformat("2027-03-13T23:59-05:00").astimezone()
     w = worker(root, call("set_reminder", {"at": "08:00", "text": "stretch"}), ScriptedKei(), clock)
@@ -125,3 +127,17 @@ async def test_the_day_is_right_when_the_clock_changes_at_midnight(
     assert back is not None
     assert back.offer == "Remind you tomorrow at 8 am: stretch."
     assert offered.text.startswith(back.offer)
+
+
+async def test_pending_hold_time_survives_midnight_clock_change(
+    root: Path, zone: Callable[[str], None]
+) -> None:
+    zone(MIDNIGHT_DST)
+    clock = Clock()
+    clock.now = datetime.fromisoformat("2027-03-13T23:59:00-05:00").astimezone()
+    w = worker(root, call("set_reminder", {"at": "08:00", "text": "stretch"}), ScriptedKei(), clock)
+    offered = await w.handle(utterance())
+    assert offered.pending_id is not None
+    pending = w.store.get_pending(offered.pending_id, now=clock())
+    assert pending is not None
+    assert pending.held_at.isoformat() == "2027-03-13T23:59:00-05:00"

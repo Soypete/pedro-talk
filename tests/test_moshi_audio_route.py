@@ -25,7 +25,9 @@ class NoKeys:
     def stop(self) -> None: ...
 
 
-def run_bridge(root: Path, monkeypatch: pytest.MonkeyPatch, **voice: str) -> tuple[int, list[Any]]:
+def run_bridge(
+    root: Path, monkeypatch: pytest.MonkeyPatch, *, tts_available: bool = True, **voice: str
+) -> tuple[int, list[Any]]:
     """The real ``main`` up to serving, with a fake PortAudio. Returns the devices used."""
     used: list[Any] = []
 
@@ -42,6 +44,10 @@ def run_bridge(root: Path, monkeypatch: pytest.MonkeyPatch, **voice: str) -> tup
     monkeypatch.setitem(sys.modules, "sounddevice", SimpleNamespace(query_devices=query_devices))
     monkeypatch.setattr(devices, "PynputKeys", NoKeys)
     monkeypatch.setattr(bridge_main, "serve", serve)
+    monkeypatch.setattr(
+        "pedro_voice.speech.shutil.which",
+        lambda _name: "/example/llama-tts" if tts_available else None,
+    )
     worker = config(root)
     (root / "worker.json").write_text(worker.model_dump_json())
     tts = {"model": str(root / "m.gguf"), "mmproj": str(root / "p.gguf")}
@@ -72,3 +78,10 @@ def test_an_unknown_device_stops_the_bridge_at_start(
 ) -> None:
     assert run_bridge(root, monkeypatch, output_device="Gone") == (2, [])
     assert "No output device matching 'Gone'" in capsys.readouterr().err
+
+
+def test_missing_llama_tts_stops_the_bridge_at_start(
+    root: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert run_bridge(root, monkeypatch, tts_available=False) == (2, [])
+    assert "llama-tts is not on PATH" in capsys.readouterr().err
