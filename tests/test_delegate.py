@@ -596,6 +596,7 @@ async def test_serve_registers_delegate_task_when_agents_are_configured(root: Pa
         await serve(cfg, registrar=registrar)
     [manifest] = registrar.manifests
     assert manifest == serialize_tool_specs(tool_specs(AGENTS, CAPS))  # the fixture's
+    assert manifest["schema"] == "kei.tool-manifest/v4"
     [entry] = [t for t in manifest["tools"] if t["name"] == "delegate_task"]
     assert entry["operation_class"] == "write"
 

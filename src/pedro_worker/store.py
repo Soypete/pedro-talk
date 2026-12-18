@@ -20,7 +20,7 @@ import re
 import secrets
 import sqlite3
 from dataclasses import dataclass
-from datetime import datetime, time, timedelta
+from datetime import UTC, datetime, time
 from pathlib import Path
 from typing import Any
 
@@ -89,7 +89,7 @@ class Pending:
     @property
     def held_at(self) -> datetime:
         """When the owner was asked. "In 20 minutes" counts from here, not from the yes."""
-        return self.expires_at - timedelta(seconds=PENDING_TTL_S)
+        return datetime.fromtimestamp(self.expires_at.timestamp() - PENDING_TTL_S, UTC).astimezone()
 
 
 @dataclass(frozen=True)
@@ -212,7 +212,7 @@ class Store:
             id=f"p-{secrets.token_hex(4)}",
             operation=operation,
             args=args,
-            expires_at=now + timedelta(seconds=PENDING_TTL_S),
+            expires_at=datetime.fromtimestamp(now.timestamp() + PENDING_TTL_S, UTC).astimezone(),
         )
         with self._db:
             self._db.execute("BEGIN IMMEDIATE")
@@ -232,7 +232,7 @@ class Store:
         if row is None:
             return None
         return Pending(
-            row[0], row[1], json.loads(row[2]), datetime.fromtimestamp(row[3]).astimezone()
+            row[0], row[1], json.loads(row[2]), datetime.fromtimestamp(row[3], UTC).astimezone()
         )
 
     def delete_pending(self, pending_id: str) -> None:
