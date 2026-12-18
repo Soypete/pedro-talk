@@ -38,6 +38,8 @@ Live voice needs two models. Pedro was tuned and tested with these:
 | Ears and voice: speech to text, and Pedro's speech | [LFM3-Audio-2B](https://huggingface.co/LiquidAI/LFM3-Audio-2B-GGUF) from Liquid AI, with llama.cpp | 1.6 GB | On the Mac; `make lfm` installs it. Tested on Apple silicon. llama.cpp also runs on Intel Macs, but LFM3 has not been tried there and may be too slow to talk with |
 | The brain: decides, and calls tools | [Qwen 3.8 27B](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF), on an OpenAI-compatible server with tool calls (llama.cpp or vLLM) | 17.7 GB | On the Mac only with clearly more free memory than that, so Apple silicon with 32 GB or more (not tried here). Otherwise on another machine |
 
+**On an Intel Mac** (for example a 2019 MacBook Pro), the offline quick start and the tests work, since they load no model. Live voice has not been tried on Intel: Qwen 27B is too big to run there, and LFM3 would run on the CPU, which may be too slow to talk with.
+
 **A remote model** is the way for a 16 GB Mac or an Intel Mac. Run Qwen on a machine with enough memory (a Linux PC with a GPU, or a Mac with 32 GB or more), for example with llama.cpp. Then give it an HTTPS name with [Tailscale](https://tailscale.com), with both machines in one tailnet:
 
 ```sh
