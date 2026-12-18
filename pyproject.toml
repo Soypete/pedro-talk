@@ -22,7 +22,7 @@ live = [
 # The OpenShell sandbox backend (pedro_agents.openshell). Pinned to the local gateway's
 # version (0.1.11); offline tests use a fake client and never import it.
 openshell = [
-    "openshell==0.1.11",
+    "openshell==0.1.12",
 ]
 
 [project.scripts]
