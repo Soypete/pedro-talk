@@ -1,0 +1,10 @@
+# Where these fixtures come from. Copied byte for byte; change them in the
+# source repository first, then copy again and update this file.
+repository: pedro-talk
+path: fixtures/assistant/
+# sha256 of each file (contract_test.go checks them)
+d853b0fa3a03322dd1cedf7ed5574089c6194053dbea8c9557a014648c4cf44b  README.md
+9f0f022a2bca92d9b408b931f4e28a3fd33a3603a7a6d52af79e0305ff0b7b14  request.bad.jsonl
+1673c285d90e1257d7d40fdcdcb760649cce709363a8a7f9c8c796f7f1bdba7c  request.good.jsonl
+3fd7eb666d8d0aca0dd848dc92cedbb3885f83a26fd20a8cf77b212edb660c30  result.bad.jsonl
+9665bc833430ad9d4f7474efa83eab77d3d9648e524e8b7f4a7c8d7f888000cf  result.good.jsonl

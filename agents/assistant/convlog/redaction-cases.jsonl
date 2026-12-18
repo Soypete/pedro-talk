@@ -1,0 +1,16 @@
+{"name":"kei_token_in_text","input":"token kh_live_DUMMYdummy00 here","known":[],"want":"token [REDACTED:kei_token] here"}
+{"name":"bearer_keeps_scheme","input":"Authorization: Bearer abcDEF123456789xyz.","known":[],"want":"Authorization: Bearer [REDACTED:bearer]."}
+{"name":"bearer_lowercase","input":"curl -H 'authorization: bearer abcdefgh12345678'","known":[],"want":"curl -H 'authorization: bearer [REDACTED:bearer]'"}
+{"name":"api_key","input":"key=sk-ant-abcdefghijklmnopqrstuvwxyz0123 ok","known":[],"want":"key=[REDACTED:api_key] ok"}
+{"name":"github_token","input":"ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ0123 and github_pat_ABCDEFGHIJKLMNOPQRSTUV_0123","known":[],"want":"[REDACTED:github_token] and [REDACTED:github_token]"}
+{"name":"slack_token","input":"xoxb-1234567890-abcdefghij","known":[],"want":"[REDACTED:slack_token]"}
+{"name":"aws_key_id","input":"id AKIAABCDEFGHIJKLMNOP end","known":[],"want":"id [REDACTED:aws_key_id] end"}
+{"name":"google_token","input":"ya29.abcdefghijklmnopqrstuvwxyz","known":[],"want":"[REDACTED:google_token]"}
+{"name":"google_api_key","input":"AIzaSyA-abcdefghijklmnopqrstuvwxyz01234","known":[],"want":"[REDACTED:google_api_key]"}
+{"name":"jwt","input":"jwt eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U done","known":[],"want":"jwt [REDACTED:jwt] done"}
+{"name":"assignment_keeps_name","input":"password=hunter2hunter2&user=ada","known":[],"want":"password=[REDACTED:assignment]&user=ada"}
+{"name":"json_assignment","input":"{\"client_secret\": \"abcdef123456\"}","known":[],"want":"{\"client_secret\": \"[REDACTED:assignment]\"}"}
+{"name":"known_value","input":"the value s3cr3t-v4lue-xyz leaked twice: s3cr3t-v4lue-xyz","known":["s3cr3t-v4lue-xyz"],"want":"the value [REDACTED:known] leaked twice: [REDACTED:known]"}
+{"name":"short_known_value_ignored","input":"abc and abc","known":["abc"],"want":"abc and abc"}
+{"name":"plain_text_untouched","input":"Remind me at 3:20 to stretch. https://example.test/a?b=c","known":[],"want":"Remind me at 3:20 to stretch. https://example.test/a?b=c"}
+{"name":"token_word_untouched","input":"the token budget is 4096 tokens","known":[],"want":"the token budget is 4096 tokens"}

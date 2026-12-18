@@ -1,0 +1,139 @@
+# Agent sandbox image for OpenShell: one agent, run by /opt/agent/bin/run-task.
+#
+# Build with images/agent/build.sh, never directly: it stages the build
+# contexts this file names, and a Go module cache ("gomod", a file:// GOPROXY
+# checked against go.sum), so no stage reaches a module host:
+#
+#   default context  the agent (agent.json, skill/, bin/, tools/), its tracked
+#                    files only; .agent/, out/ and env files are never staged
+#   template         this repo's runtime: cmd/runtask, cmd/resolvemodel,
+#                    internal/, guard/, images/agent/
+#   kei-runtime      kei-connector-runtime at the commit build.sh names (kei-proxy),
+#                    plus cmd/agent-manifestcheck from images/agent/_manifestcheck
+#   kei-lime-pi      kei-lime-pi at a31beab (0.1.4)
+#
+# No secret is in any context or layer. The Kei runtime credential is mounted
+# read-only at /run/kei/credential when the sandbox is created and is read
+# only by kei-proxy-launch (see docs/how-it-works.md).
+
+# Multi-arch index digests (linux/amd64 and linux/arm64).
+ARG NODE_IMAGE=docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+ARG GO_IMAGE=docker.io/library/golang:1.27-bookworm@sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34
+
+# --- kei-proxy, built from its release tag the way its goreleaser config does.
+FROM ${GO_IMAGE} AS kei-proxy
+ARG KEI_PROXY_VERSION=0.16.1
+WORKDIR /src
+COPY --from=kei-runtime . .
+ENV CGO_ENABLED=0 GOFLAGS=-mod=readonly GOPROXY=file:///gomod GOSUMDB=off GOTOOLCHAIN=local
+RUN --mount=type=bind,from=gomod,target=/gomod go build -trimpath -tags netgo \
+      -ldflags "-s -w -X main.version=${KEI_PROXY_VERSION}" \
+      -o /out/kei-proxy ./cmd/kei-proxy \
+ && /out/kei-proxy --version \
+ && go clean -cache -modcache
+# The agent's tool manifest, checked with kei-proxy's own loader at this
+# version (images/agent/_manifestcheck). Registration happens at start-up.
+COPY policy/kei-tools.json agent.json /check/
+RUN --mount=type=bind,from=gomod,target=/gomod go run ./cmd/agent-manifestcheck /check/kei-tools.json /check/agent.json \
+ && go clean -cache -modcache
+
+# --- run-task and resolvemodel, from the template.
+# run-task is told the pinned kei-proxy version: provider mode (an OpenShell
+# placeholder) is on only from the first kei-proxy release that accepts one,
+# 0.16.0 (cmd/runtask firstProviderRelease).
+FROM ${GO_IMAGE} AS runtime
+ARG KEI_PROXY_VERSION=0.16.1
+WORKDIR /src
+COPY --from=template . .
+ENV CGO_ENABLED=0 GOFLAGS=-mod=readonly GOPROXY=file:///gomod GOSUMDB=off GOTOOLCHAIN=local
+RUN --mount=type=bind,from=gomod,target=/gomod go build -trimpath -ldflags "-s -w -X main.keiProxyVersion=${KEI_PROXY_VERSION}" -o /out/run-task ./cmd/runtask \
+ && go build -trimpath -ldflags "-s -w" -o /out/resolvemodel ./cmd/resolvemodel \
+ && go clean -cache -modcache
+
+# --- the agent's tool CLIs (its own Makefile: tools/bin/<id>-real and -run).
+FROM ${GO_IMAGE} AS tools
+WORKDIR /agent
+COPY . .
+# Pi and the tools run with TZ set from the request (context.time_zone), and
+# the slim runtime image has no /usr/share/zoneinfo: every tool embeds the
+# time zone database (time/tzdata). A Makefile that passes its own -tags
+# replaces this one, so a tool that uses zones should also import
+# _ "time/tzdata" itself.
+ENV CGO_ENABLED=0 GOFLAGS="-mod=readonly -tags=timetzdata" GOPROXY=file:///gomod GOSUMDB=off GOTOOLCHAIN=local
+RUN --mount=type=bind,from=gomod,target=/gomod make build \
+ && go clean -cache -modcache
+
+# --- Pi, from the pinned lockfile. No install scripts run.
+FROM ${NODE_IMAGE} AS pi
+WORKDIR /opt/pi
+COPY --from=template images/agent/pi/package.json images/agent/pi/package-lock.json ./
+RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund \
+ && mkdir bin \
+ && ln -s ../node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js bin/pi
+
+# --- the sandbox image.
+FROM ${NODE_IMAGE}
+ARG KEI_PROXY_VERSION=0.16.1
+ARG KEI_LIME_PI_COMMIT=a31beab
+ARG PI_VERSION=1.5.2
+LABEL org.opencontainers.image.title="pi-agent-template sandbox" \
+      org.opencontainers.image.description="One Pi agent for OpenShell; entry point /opt/agent/bin/run-task" \
+      io.haikeilabs.kei-proxy.version="${KEI_PROXY_VERSION}" \
+      io.haikeilabs.kei-lime-pi.commit="${KEI_LIME_PI_COMMIT}" \
+      io.haikeilabs.pi.version="${PI_VERSION}"
+
+# bash runs the tool shims; Pi's read tools use fd and rg (fd-find installs
+# fdfind). Then no package manager is left for the workload: npm, npx,
+# corepack and yarn are removed.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends bash ca-certificates fd-find ripgrep \
+ && rm -rf /var/lib/apt/lists/* \
+ && ln -s /usr/bin/fdfind /usr/local/bin/fd \
+ && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /opt/yarn-* \
+ && rm -f /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg
+
+COPY --from=kei-proxy /out/kei-proxy /opt/kei/bin/kei-proxy
+COPY --from=pi /opt/pi /opt/pi
+COPY --from=kei-lime-pi package.json tool-manifest.v4.json /opt/kei-lime-pi/
+COPY --from=kei-lime-pi extensions /opt/kei-lime-pi/extensions
+COPY --from=kei-lime-pi src /opt/kei-lime-pi/src
+
+# The agent: its definition, skill, shims and tools (sources and fixtures
+# included: agentdef wants tools/<id>/, the offline source reads fixtures).
+COPY agent.json /opt/agent/agent.json
+COPY skill /opt/agent/skill
+COPY bin/shim.sh bin/strip-run.sh /opt/agent/bin/
+# The tool manifest kei-proxy runtime bootstrap registers (KEI_TOOL_MANIFEST,
+# set by run-task when it lists tools).
+COPY policy/kei-tools.json /opt/agent/policy/kei-tools.json
+COPY tools /opt/agent/tools
+COPY --from=tools /agent/tools/bin /opt/agent/tools/bin
+# The template's runtime: the guard Pi loads first, run-task, the launcher.
+COPY --from=template guard/guard.ts guard/rules.ts /opt/agent/guard/
+# The conversation log extension Pi loads last (cmd/runtask layout.ConvLog).
+COPY --from=template convlog/convlog.ts convlog/redact.ts convlog/web.ts /opt/agent/convlog/
+COPY --from=runtime /out/run-task /opt/agent/bin/run-task
+COPY --from=runtime /out/resolvemodel /opt/agent/libexec/resolvemodel
+COPY --from=template images/agent/kei-proxy-launch /opt/agent/bin/kei-proxy-launch
+
+# Everything under /opt is root's and read-only to the workload. /sandbox is
+# the workload's only writable dir (run-task makes /sandbox/logs, 0700, for
+# the conversation logs; the driver copies them out with find, cat and rm); /run/kei is the empty mount point for the
+# credential.
+RUN chown -R root:root /opt/agent /opt/kei /opt/kei-lime-pi /opt/pi \
+ && chmod -R u+rwX,go+rX,go-w /opt/agent /opt/kei /opt/kei-lime-pi /opt/pi \
+ && chmod 0755 /opt/agent/bin/run-task /opt/agent/bin/kei-proxy-launch /opt/agent/bin/shim.sh \
+      /opt/agent/bin/strip-run.sh /opt/agent/libexec/resolvemodel /opt/kei/bin/kei-proxy \
+ && mkdir -p /run/kei /sandbox \
+ && chmod 0755 /run/kei \
+ && chown 1000:1000 /sandbox && chmod 0700 /sandbox \
+ && /opt/kei/bin/kei-proxy --version \
+ && node /opt/pi/bin/pi --version \
+ && for b in find cat rm; do command -v "$b" >/dev/null || exit 1; done
+
+# node:*-slim's uid 1000 ("node"). OpenShell runs the workload as 1000:1000
+# (policy process.run_as_user).
+USER 1000:1000
+ENV HOME=/sandbox/home
+WORKDIR /sandbox
+CMD ["/bin/sh"]

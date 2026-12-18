@@ -27,9 +27,41 @@ Live voice has been tested by the maintainer on a MacBook; the automated tests a
 - [OpenShell sandboxes](docs/openshell.md): how a request reaches the assistant's sandbox.
 - [Pedro's face](docs/pedro-face.md): the face window, and running Pedro by hand.
 
+## Quick run
+
+Live voice, on a Mac with Apple silicon. [docs/setup.md](docs/setup.md) has every step, and what is done by hand.
+
+```sh
+make check      # what is missing; changes nothing
+make lfm        # Pedro's ears and voice
+make config     # microphone, speaker, addresses
+make pi         # Pi's image and sandboxes (needs kei-lime-pi, not public yet)
+make key-test   # allow Input Monitoring
+make mic-test   # allow the microphone
+```
+
+Every time, with headphones on:
+
+```sh
+make demo         # made-up mailbox, real web search
+make demo-gmail   # your real Gmail, read only; asks first
+```
+
+Hold the space bar while you talk. Ctrl-C stops Pedro. `make` alone lists everything.
+
+## Pi, the assistant
+
+[agents/assistant](agents/assistant/README.md) is Pi: one agent in an OpenShell sandbox that reads email (read only) or searches the web for Pedro, never both in one request. Its tools, guard and tests run without accounts:
+
+```sh
+cd agents/assistant && make build && make test
+```
+
+Its image also needs `kei-lime-pi`, a Haikei Labs package that is not public yet.
+
 ## Not included yet
 
-The Pi assistant project, its sandbox image and its image build are not included. The fixture does not start them. The excluded image tests are listed in [REMOVED_TESTS.md](REMOVED_TESTS.md). Setup scripts inherited from the tutorial include integration-oriented commands that have not been verified for this standalone release.
+`kei-lime-pi` (see above), and the OpenCode agent image; its excluded tests are listed in [REMOVED_TESTS.md](REMOVED_TESTS.md).
 
 ## Project
 

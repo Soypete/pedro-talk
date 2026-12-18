@@ -36,7 +36,7 @@ What decides now, in order:
 5. **The owner's yes** (owner decision, 2026-12-06). Every hand-off is held and read
    back; see below.
 6. **The agent's own skill and sandbox**: its CLIs, Kei policy on its tool calls
-   (the Pi assistant, not in this repository yet), read-only or draft-only by construction. This is the final limit
+   ([agents/assistant](../agents/assistant/README.md)), read-only or draft-only by construction. This is the final limit
    on what a request can do.
 
 ## The spoken confirmation
