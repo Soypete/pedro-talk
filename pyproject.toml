@@ -1,0 +1,98 @@
+[project]
+name = "pedro-realtime-step14"
+version = "0.14.0"
+license = "MIT"
+description = "Pedro Realtime Step 14: skill-bound background agents on top of the Step 09 voice loop"
+requires-python = ">=3.12"
+dependencies = [
+    "websockets>=15,<18",
+    "haikeilabs-agentware==0.20.0",
+    "httpx>=0.27,<0.29",
+    "pydantic>=2.9,<3",
+    "sphn>=0.2.1,<0.3",
+    "numpy>=2,<3",
+]
+
+[project.optional-dependencies]
+# Live audio on the owner's Mac only. Offline tests never import these.
+live = [
+    "sounddevice>=0.5,<0.6",
+    "pynput>=1.7,<2",
+]
+# The OpenShell sandbox backend (pedro_agents.openshell). Pinned to the local gateway's
+# version (0.1.11); offline tests use a fake client and never import it.
+openshell = [
+    "openshell==0.1.11",
+]
+
+[project.scripts]
+pedro-bridge = "pedro_bridge.__main__:main"
+pedro-worker = "pedro_worker.__main__:main"
+pedro-voice = "pedro_voice.__main__:main"
+pedro-agents = "pedro_agents.__main__:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "trustme>=1.2",
+]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pedro_protocol", "src/pedro_bridge", "src/pedro_worker", "src/pedro_voice", "src/pedro_agents", "src/pedro_face"]
+
+[tool.uv]
+# Resolve only releases at least two weeks old when the lock was made.
+exclude-newer = "2026-10-21T00:00:00Z"
+# Agentware is the owner's own SDK; 0.20.0 (2026-12-04) is the newest on PyPI. It pins
+# haikeilabs-connector-contracts 0.21.1 (2026-11-25), also the owner's.
+# openshell 0.1.11 (2026-12-01) matches the local OpenShell gateway 0.1.11.
+exclude-newer-package = { haikeilabs-agentware = "2026-12-05T00:00:00Z", haikeilabs-connector-contracts = "2026-11-26T00:00:00Z", openshell = "2026-12-02T00:00:00Z" }
+
+[tool.ruff]
+extend-exclude = ["client/moshi"]  # Kyutai's files, unchanged
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "ASYNC", "RUF", "PT", "SIM"]
+ignore = ["S101"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+files = ["src", "client", "setup", "tests", "examples", "evals"]
+exclude = ["^client/moshi/", "^client/\\.venv/"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[[tool.mypy.overrides]]
+# sphn ships a .pyi without a py.typed marker, and its stubs are older than its API
+# (0.2.1's append_bytes returns PCM). Treat it as untyped; asr.py and stt.py wrap it.
+module = ["sphn"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# The optional ``live`` extra (devices.py only); offline checks run without it installed.
+module = ["sounddevice", "pynput", "pynput.*", "Quartz"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+# Kyutai's two files in client/moshi, unchanged and without types.
+module = ["moshi", "moshi.*"]
+follow_imports = "skip"
+
+[[tool.mypy.overrides]]
+# The optional ``openshell`` extra (pedro_agents.openshell's SDK factories only); offline
+# checks run without it, and protobuf ships no stubs.
+module = ["openshell", "openshell.*", "google.protobuf", "google.protobuf.*"]
+ignore_missing_imports = true
