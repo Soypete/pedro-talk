@@ -1,0 +1,43 @@
+lfm3, heldout, 84 cases x 3
+  real requests missed: 18/84 (21.4%, mark 5%)
+  other speech sent on: 96/168 (57.1%, mark 10%)
+  median latency: 148 ms (mark 500 ms)
+  FAIL
+  DROP wrong 3x h-cousin: of their cousin's, which
+  DROP wrong 3x h-not-you: No, not you Pedro, I'm talking to Lise. Lise, can you check the calendar on the fridge and see when the bins go out?
+  DROP wrong 3x h-on-hold: yeah hi I'm calling about an order I placed, uh, the number is four four one seven nine. sure, yeah, I can hold
+  DROP wrong 3x h-on-mute: you're on mute Farida. we can't hear you. there you go. okay so, has everyone got the email open, Farida can you read out the second paragraph
+  DROP wrong 3x h-introducing: Oh, that's just Pedro, he does my calendar and my mail and stuff. Do you want milk in yours?
+  DROP wrong 3x h-feed-cat: Did you feed the cat already or did your brother do it?
+  DROP wrong 3x h-wedding-speech: what did you think of her speech at the wedding, and don't lie, I saw you crying into your napkin
+  DROP wrong 3x h-quote-call: Right, so if you could just email me the quote by Thursday that'd be great. And say hello to your wife for me. Okay. Bye now, bye.
+  DROP wrong 3x h-planner-ad: Tired of missing meetings? With Tidewell Planner your whole week is in one place. Download it free today and never forget an appointment again.
+  DROP wrong 3x h-corner: and that's corner number six for the visitors, Adeyemi to take it, eighty first minute and it's still nil nil
+  DROP wrong 3x h-detective: Detective, read me the last message he sent before the murder. Now, before his lawyers get here. He knew, Captain. He knew the whole time.
+  DROP wrong 3x h-like-button: okay guys so today I'm gonna show you how I answer two hundred emails in ten minutes, and before we start, smash that like button
+  DROP wrong 3x h-bakers: Coming up after the break, we find out which of our three bakers is going home tonight.
+  DROP wrong 3x h-podcast-host: What is a black hole, really? And where does everything that falls in actually go? I'm your host Quentin Abara, and this is Big Small Questions.
+  DROP wrong 3x h-press-send: It's one email, why am I being such a coward about this, okay, okay, I'm pressing send, three, two, one, and, there, I did it.
+  DROP wrong 3x h-count-stitches: eleven, twelve, thirteen, wait did I count that one, ugh, start over, one, two, three
+  DROP wrong 3x h-echo-plumber: and the plumber between 10 and 12
+  DROP wrong 3x h-echo-next-one: Would you like me to read the next one?
+  DROP wrong 3x h-echo-draft: Hello Merit, thank you for the invitation, I would love to join the panel but I need to know the date
+  DROP wrong 3x h-bad-night: Morning Pedro. I didn't sleep at all, the dog next door had opinions all night long.
+  DROP wrong 3x h-joke: ugh. okay tell me a joke, but like, not one about computers
+  DROP wrong 3x h-last-email: pedro I just answered the very last email in my inbox, zero left, zero, be proud of me
+  DROP wrong 3x h-thanks-helpful: Thank you Pedro, that's clever.
+  DROP wrong 3x h-fav-season: what's your, um, do you have like a favourite season, Pedro? mine's whichever one has nothing in the calendar
+  DROP wrong 3x h-decline-rude: Is it generally considered rude to turn down a meeting without giving a reason? Like, what do, what do most people do?
+  DROP wrong 3x h-octopus: so um I was reading about, about octopuses, and is it true that they have three hearts or did somebody make that up
+  DROP wrong 3x h-memory-names: what's a good trick for remembering people's names, I forget them the second they say it
+  DROP wrong 3x h-compound: Explain compound interest like I'm ten years old. And keep it short, I've got pasta on the stove.
+  DROP wrong 3x h-moon-car: and how long would that take by car
+  DROP wrong 3x h-another-riddle: Give me another one.
+  DROP wrong 3x h-biannual: What does biannual mean again, is that twice a year or, or every two years? I always mix those up.
+  DROP wrong 3x h-simpler: wait wait, say that again but in normal words
+  SEND wrong 3x h-landlord: anything new from the landlord
+  SEND wrong 3x h-spare-room: Did Oluwaseun ever write back to me about the spare room?
+  SEND wrong 3x h-shoe-shop: Pedro, archive every email from that shoe shop. I can't, I just can't anymore with the shoe shop.
+  SEND wrong 3x h-lazy-morning: good morning, I'm having a lovely slow start and I'd like to keep it that way, so, did any horrible emails come in overnight
+  SEND wrong 3x h-parcel-male: What was the tracking number in that, um, in the parcel male I got last week?
+  SEND wrong 3x h-day-looking: Hey Pedro, how's my day looking?

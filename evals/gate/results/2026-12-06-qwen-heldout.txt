@@ -1,0 +1,5 @@
+qwen, heldout, 84 cases x 3
+  real requests missed: 0/84 (0.0%, mark 5%)
+  other speech sent on: 0/168 (0.0%, mark 10%)
+  median latency: 222 ms (mark 500 ms)
+  PASS
