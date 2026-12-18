@@ -20,10 +20,10 @@ export PEDRO_MODELS
 ASSISTANT="$SOL/agents/assistant"
 PY=$SOL/.venv/bin/python
 
-# The oldest versions that Pedro has really run with.
+# Version checks used by the local setup scripts.
 MIN_LLAMA_BUILD=11960 # 0.8.0. Also the oldest that LFM3's model card names
 MIN_UV=0.11.24 MIN_KEI=0.7.0 MIN_KEI_PROXY=0.15.0 MIN_PODMAN=6.1.3 MIN_GO=1.27
-OPENSHELL_VERSION=0.1.11 # exactly this one: the Python package is pinned to it
+OPENSHELL_VERSION=0.1.12 # the optional Python package is pinned to this version
 
 die() { echo "$*" >&2; exit 1; }
 has() { command -v "$1" >/dev/null 2>&1; }
