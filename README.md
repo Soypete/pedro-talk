@@ -4,13 +4,15 @@ A local voice app and an offline fixture, extracted from the maintainer's agent 
 
 ## Offline quick start
 
-On an Apple silicon Mac, install Python 3.12 and [uv](https://docs.astral.sh/uv/getting-started/installation/), then run in the checkout:
+On any Mac, install Python 3.12 and [uv](https://docs.astral.sh/uv/getting-started/installation/), then run in the checkout:
 
 ```sh
 uv sync --frozen
 uv run --frozen python examples/fixture_demo.py
 uv run --frozen pytest -q
 ```
+
+It loads no model, so a 16 GB Mac or an Intel Mac is enough.
 
 The locked packages are downloaded from public PyPI. The fixture uses synthetic calendar and mailbox data with scripted speech, model and policy components. It needs no private repository, account, microphone, model server or container. It exercises the bridge and worker locally, but does not demonstrate live audio or a real model. The tests use local sockets and may require permission to bind them.
 
@@ -26,6 +28,30 @@ Live voice has been tested by the maintainer on a MacBook; the automated tests a
 - [What decides a hand-off](docs/delegation-checks.md): the checks between a request and another agent.
 - [OpenShell sandboxes](docs/openshell.md): how a request reaches the assistant's sandbox.
 - [Pedro's face](docs/pedro-face.md): the face window, and running Pedro by hand.
+
+## Models
+
+Live voice needs two models. Pedro was tuned and tested with these:
+
+| Job | Model | Size | Where it can run |
+|---|---|---|---|
+| Ears and voice: speech to text, and Pedro's speech | [LFM3-Audio-2B](https://huggingface.co/LiquidAI/LFM3-Audio-2B-GGUF) from Liquid AI, with llama.cpp | 1.6 GB | On the Mac; `make lfm` installs it. Tested on Apple silicon. llama.cpp also runs on Intel Macs, but LFM3 has not been tried there and may be too slow to talk with |
+| The brain: decides, and calls tools | [Qwen 3.8 27B](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF), on an OpenAI-compatible server with tool calls (llama.cpp or vLLM) | 17.7 GB | On the Mac only with clearly more free memory than that, so Apple silicon with 32 GB or more (not tried here). Otherwise on another machine |
+
+**A remote model** is the way for a 16 GB Mac or an Intel Mac. Run Qwen on a machine with enough memory (a Linux PC with a GPU, or a Mac with 32 GB or more), for example with llama.cpp. Then give it an HTTPS name with [Tailscale](https://tailscale.com), with both machines in one tailnet:
+
+```sh
+# on the model machine
+llama serve -hf unsloth/Qwen3.8-27B-GGUF -hff Qwen3.8-27B-UD-Q4_K_XL.gguf --no-mmproj \
+  --alias qwen3.8-27b --jinja -c 16384 --host 127.0.0.1 --port 8000
+tailscale serve --bg 8000      # prints its address: https://NAME.TAILNET.ts.net
+```
+
+This command has not been tried as written; the runs here used a llama.cpp server with the same model file. `make config` asks for the address. Pedro and Pi can both use `https://NAME.TAILNET.ts.net`, and Pi needs HTTPS, because it runs in a sandbox. If the machine's tailnet address changes, run `make config` again.
+
+There is no setting for an API key yet, so hosted model APIs that need one don't work.
+
+[docs/setup.md](docs/setup.md#2-the-model-server) has more, and [evals/README.md](evals/README.md#the-models) lists every model with its license.
 
 ## Quick run
 
