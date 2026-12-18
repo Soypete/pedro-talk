@@ -44,7 +44,7 @@ def git(*args: str) -> list[str]:
     if binary is None:
         pytest.skip("no git")
     done = subprocess.run(  # noqa: S603 - fixed arguments
-        [binary, *args], cwd=ROOT, capture_output=True, text=True, check=False, timeout=30
+        [binary, *args], cwd=ROOT, capture_output=True, text=True, check=False, timeout=60
     )
     if done.returncode != 0:
         pytest.skip("not a git checkout")

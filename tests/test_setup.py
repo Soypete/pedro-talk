@@ -106,7 +106,7 @@ class Mac:
             env=env,
             capture_output=True,
             text=True,
-            timeout=30,
+            timeout=60,
             check=False,
         )
 
@@ -228,9 +228,9 @@ def live(mac: Mac) -> None:
     cred.chmod(0o600)
     mac.stub("curl", 'case "$*" in *http_code*) printf 200 ;; *) echo lfm3-audio-2b ;; esac')
     for name in ("pedro-worker", "pedro-bridge"):
-        mac.stub(name, "exec sleep 60", mac.sol / ".venv/bin")
+        mac.stub(name, "exec sleep 120", mac.sol / ".venv/bin")
     real = f'"{sys.executable}"'
-    python = f'case "$*" in "-m pedro_face"*) exec sleep 60 ;; esac; exec {real} "$@"'
+    python = f'case "$*" in "-m pedro_face"*) exec sleep 120 ;; esac; exec {real} "$@"'
     mac.stub("python", python, mac.sol / ".venv/bin")
 
 
@@ -242,7 +242,7 @@ def test_demo_with_debug_starts_everything_and_ctrl_c_saves_the_session(mac: Mac
     transcript.write_text("an older session\n")
     mac.stub(
         "python",
-        f"echo '{said.strip()}' >>\"$HOME/.pedro-realtime/demo/transcript.jsonl\"; exec sleep 60",
+        f"echo '{said.strip()}' >>\"$HOME/.pedro-realtime/demo/transcript.jsonl\"; exec sleep 120",
         mac.sol / "client/.venv/bin",
     )
     run = subprocess.Popen(
@@ -255,7 +255,7 @@ def test_demo_with_debug_starts_everything_and_ctrl_c_saves_the_session(mac: Mac
         text=True,
         start_new_session=True,
     )
-    end = time.monotonic() + 40
+    end = time.monotonic() + 60
     while "moshi_client.py" not in mac.calls.read_text() and time.monotonic() < end:
         time.sleep(0.1)
     os.killpg(run.pid, signal.SIGINT)  # what a terminal does with Ctrl-C

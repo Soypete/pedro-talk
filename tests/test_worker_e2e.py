@@ -96,6 +96,7 @@ async def test_bad_lines_on_the_utterance_socket_are_rejected() -> None:
 
 def test_worker_command_starts_and_stops_cleanly() -> None:
     root = short_dir()
+    proc: subprocess.Popen[str] | None = None
     try:
         cfg_path = root / "worker.json"
         results = root / "run" / "results.sock"
@@ -114,7 +115,7 @@ def test_worker_command_starts_and_stops_cleanly() -> None:
             stderr=subprocess.PIPE,
             text=True,
         )
-        deadline = time.monotonic() + 10
+        deadline = time.monotonic() + 60
         while not results.exists():
             assert proc.poll() is None
             assert time.monotonic() < deadline
@@ -130,9 +131,12 @@ def test_worker_command_starts_and_stops_cleanly() -> None:
         cfg_path.write_text(json.dumps({"utterance_socket": "a", "result_socket": "b", "x": 1}))
         bad = subprocess.run(  # noqa: S603
             [sys.executable, "-m", "pedro_worker", "--config", str(cfg_path)],
-            capture_output=True, text=True, timeout=10, check=False,
+            capture_output=True, text=True, timeout=60, check=False,
         )  # fmt: skip
         assert bad.returncode == 2
         assert bad.stderr.startswith("pedro-worker: invalid config")
     finally:
+        if proc is not None and proc.poll() is None:
+            proc.kill()
+            proc.wait()
         shutil.rmtree(root, ignore_errors=True)

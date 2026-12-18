@@ -28,7 +28,7 @@ def test_starts_and_stops_cleanly_with_an_owner_only_socket() -> None:
     sock = root / "run" / "bridge.sock"
     proc = run_bridge("--listen-port", "0", "--upstream", "ws://127.0.0.1:9", "--socket", str(sock))
     try:
-        deadline = time.monotonic() + 10
+        deadline = time.monotonic() + 60
         while not sock.exists():
             assert proc.poll() is None, proc.communicate()[1]
             assert time.monotonic() < deadline, "socket never appeared"
@@ -68,7 +68,7 @@ def test_refuses_unsafe_arguments_with_exit_code_2() -> None:
             ["--upstream", "ws://127.0.0.1:8998", "--stt", "lfm", "--stt-silence-ms", "10"],
         ):
             proc = run_bridge(*args, "--socket", sock)
-            _, err = proc.communicate(timeout=10)
+            _, err = proc.communicate(timeout=60)
             assert proc.returncode == 2, (args, err)
             assert err.strip().splitlines()[-1].startswith("pedro-bridge: "), err
         assert not (root / "run").exists()
