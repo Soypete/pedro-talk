@@ -55,9 +55,8 @@ Which sample to start from:
 
 | Sample | Use it for |
 |---|---|
-| `config.pedrogpt.example.json` and `config.voice.pedrogpt.example.json` | `pedro-voice` with Qwen. The README uses these |
-| `config.example.json` and `config.voice.example.json` | The same, plus the placeholder agents in `agents.json` |
-| `config.spark-glm.example.json` and `config.voice.spark-glm.example.json` | The same as the first row, with GLM |
+| `config.example.json` and `config.voice.example.json` | `pedro-voice` with Qwen and the placeholder agents in `agents.json`. The README uses these |
+| The other `config.voice.*.example.json`, each with the worker sample that it names | `pedro-voice` without agents, with Qwen or GLM |
 | `config.moshi*.example.json` | The bridge with Moshi. `-pi` adds the assistant |
 | `config.one-voice*.example.json` | The bridge without Moshi. `-pi` adds the assistant |
 

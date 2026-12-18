@@ -62,11 +62,11 @@ llama serve -hf unsloth/Qwen3.8-27B-GGUF -hff Qwen3.8-27B-UD-Q4_K_XL.gguf --no-m
 
 ```sh
 P="$HOME/.pedro-realtime"
-cp config.pedrogpt.example.json "$P/worker.json"
-sed -e 's#config.pedrogpt.example.json#worker.json#' \
+cp config.example.json "$P/worker.json"
+sed -e 's#config.example.json#worker.json#' \
     -e 's#:8080#:9931#' \
     -e "s#/ABSOLUTE/PATH/TO#$P/models/lfm3-audio-2b-02355c1a#" \
-    config.voice.pedrogpt.example.json > "$P/voice.json"
+    config.voice.example.json > "$P/voice.json"
 uv run --frozen --extra live pedro-voice --config "$P/voice.json" --check
 ```
 
@@ -86,7 +86,7 @@ uv run --frozen --extra live pedro-voice --config ~/.pedro-realtime/voice.json
 
 **6. Talk.** When `pedro-voice` prints `ready`, hold the right Option key, say **"What is the capital of France?"** and let go. Pedro should answer out loud in a sentence or two. If it says that it ran out of time, the model took over 10 seconds, so ask again.
 
-Now ask "What's on my calendar today?". Pedro should say "I'm not allowed to do that, so I did nothing." That is expected: the calendar, email, reminder and schedule tools run only when a policy allows them. The app has one policy check, [Kei](docs/setup.md#4-kei). Conversation works without it.
+Now ask "What's on my calendar today?". Pedro should say "I'm not allowed to do that, so I did nothing." That is expected: the calendar, email, reminder and schedule tools run only when a policy allows them. The app has one policy check, [Kei](docs/setup.md#4-kei). Conversation works without it. The sample config also lists two [placeholder agents](#status). If Pedro offers to ask one of them, say no.
 
 For Kei and your own settings, continue with [docs/setup.md](docs/setup.md). It also describes `make demo`, which can't be finished yet because it needs [a part that is not included](#status).
 
@@ -169,7 +169,7 @@ More detail: [docs/architecture.md](docs/architecture.md) has the ports, the con
 | Talk key and devices | `keys.push_to_talk`, `input_device` and `output_device` in `voice.json` |
 | Calendar and email | `calendar_ics` (an `.ics` file) and `mail` (read-only IMAP) in `worker.json`. The samples use made-up data |
 | Tools | Add the name and arguments in [`src/pedro_worker/catalog.py`](src/pedro_worker/catalog.py) and the action and its read-back in [`src/pedro_worker/handlers.py`](src/pedro_worker/handlers.py). List a tool that changes something in `WRITE_OPERATIONS`, so that it waits for a yes. Then allow it in Kei |
-| Other agents | [`agents.json`](agents.json) has two placeholders. Put in your own, and set `agents.registry_path` in `worker.json`. See [what decides a hand-off](docs/delegation-checks.md) |
+| Other agents | [`agents.json`](agents.json) has two placeholders. Put in your own. `agents.registry_path` in `worker.json` says which file to use. See [what decides a hand-off](docs/delegation-checks.md) |
 
 ## More docs
 
