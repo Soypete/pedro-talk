@@ -11,6 +11,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Diagnose Havana timezone conversion
+        run: |
+          TZ=America/Havana python - <<'PY'
+          import time
+          from datetime import UTC, datetime
+          from zoneinfo import ZoneInfo
+          time.tzset()
+          print('current UTC:', datetime.now(UTC).isoformat())
+          print('tzname:', time.tzname, 'daylight:', time.daylight)
+          for value in ('2027-03-13T23:59:00-05:00', '2027-03-14T01:01:00-04:00'):
+              moment = datetime.fromisoformat(value)
+              print('input:', value, 'local:', moment.astimezone().isoformat(),
+                    'zoneinfo:', moment.astimezone(ZoneInfo('America/Havana')).isoformat(),
+                    'timestamp:', moment.timestamp())
+          PY
       - run: uv sync --frozen
       - run: uv run --frozen python examples/fixture_demo.py
       - run: uv run --frozen pytest -q
