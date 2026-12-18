@@ -3,3 +3,4 @@
 ## Unreleased
 
 - Extract the voice agent and its offline fixture from the tutorial.
+- Update Agentware to 0.21.0. The optional Kei setup now needs kei-proxy 0.17.0 and kei 0.8.0 or later, and the worker registers a `kei.tool-manifest/v4` manifest.

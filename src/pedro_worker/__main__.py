@@ -179,7 +179,7 @@ def main(argv: list[str] | None = None) -> int:
     export.add_argument(
         "--export-manifest",
         action="store_true",
-        help="print the catalog as a kei.tool-manifest/v3 document and exit",
+        help="print the catalog as a kei.tool-manifest/v4 document and exit",
     )
     export.add_argument(
         "--export-tools",
