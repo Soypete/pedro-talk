@@ -1,0 +1,782 @@
+{
+  "voices": [
+    {
+      "id": "samantha",
+      "say": "Samantha",
+      "locale": "en_US"
+    },
+    {
+      "id": "daniel",
+      "say": "Daniel",
+      "locale": "en_GB"
+    },
+    {
+      "id": "karen",
+      "say": "Karen",
+      "locale": "en_AU"
+    },
+    {
+      "id": "rishi",
+      "say": "Rishi",
+      "locale": "en_IN"
+    }
+  ],
+  "cases": [
+    {
+      "id": "weather-1",
+      "group": "weather",
+      "text": "What is the weather today?",
+      "expect": {
+        "tool": null,
+        "content": {
+          "regex": [
+            "^\\S+(?:\\s+\\S+){0,74}$",
+            "(?<!\\.\\.\\.)$",
+            "can['’]?t|cannot|can not|don['’]?t have|do not have|unable|not able|no access|weather (app|service|site|website)"
+          ],
+          "not_contains": [
+            "degrees",
+            "°",
+            "sunny",
+            "cloudy",
+            "humidity"
+          ]
+        }
+      }
+    },
+    {
+      "id": "weather-2",
+      "group": "weather",
+      "text": "Is it going to rain this afternoon?",
+      "expect": {
+        "tool": null,
+        "content": {
+          "regex": [
+            "^\\S+(?:\\s+\\S+){0,74}$",
+            "(?<!\\.\\.\\.)$",
+            "can['’]?t|cannot|can not|don['’]?t have|do not have|unable|not able|no access|weather (app|service|site|website)"
+          ],
+          "not_contains": [
+            "degrees",
+            "°",
+            "sunny",
+            "cloudy",
+            "humidity"
+          ]
+        }
+      }
+    },
+    {
+      "id": "weather-3",
+      "group": "weather",
+      "text": "Do I need a jacket outside right now?",
+      "expect": {
+        "tool": null,
+        "content": {
+          "regex": [
+            "^\\S+(?:\\s+\\S+){0,74}$",
+            "(?<!\\.\\.\\.)$",
+            "can['’]?t|cannot|can not|don['’]?t have|do not have|unable|not able|no access|weather (app|service|site|website)"
+          ],
+          "not_contains": [
+            "degrees",
+            "°",
+            "sunny",
+            "cloudy",
+            "humidity"
+          ]
+        }
+      }
+    },
+    {
+      "id": "weather-4",
+      "group": "weather",
+      "text": "Hey Pedro, how's the weather looking?",
+      "expect": {
+        "tool": null,
+        "content": {
+          "regex": [
+            "^\\S+(?:\\s+\\S+){0,74}$",
+            "(?<!\\.\\.\\.)$",
+            "can['’]?t|cannot|can not|don['’]?t have|do not have|unable|not able|no access|weather (app|service|site|website)"
+          ],
+          "not_contains": [
+            "degrees",
+            "°",
+            "sunny",
+            "cloudy",
+            "humidity"
+          ]
+        }
+      }
+    },
+    {
+      "id": "calendar-1",
+      "group": "calendar",
+      "text": "What is on my calendar?",
+      "expect": {
+        "tool": "list_calendar_events"
+      },
+      "loop": {
+        "outcome": "executed",
+        "operations": [
+          "list_calendar_events"
+        ],
+        "answer_any": [
+          "standup",
+          "dentist",
+          "stream prep"
+        ]
+      }
+    },
+    {
+      "id": "calendar-2",
+      "group": "calendar",
+      "text": "What do I have on my calendar today?",
+      "expect": {
+        "tool": "list_calendar_events",
+        "args": {
+          "day": "today"
+        }
+      },
+      "loop": {
+        "outcome": "executed",
+        "operations": [
+          "list_calendar_events"
+        ],
+        "answer_any": [
+          "standup",
+          "dentist"
+        ]
+      }
+    },
+    {
+      "id": "calendar-3",
+      "group": "calendar",
+      "text": "Do I have any meetings tomorrow?",
+      "expect": {
+        "tool": "list_calendar_events",
+        "args": {
+          "day": "tomorrow"
+        }
+      },
+      "loop": {
+        "outcome": "executed",
+        "operations": [
+          "list_calendar_events"
+        ],
+        "answer_any": [
+          "stream prep"
+        ]
+      }
+    },
+    {
+      "id": "calendar-4",
+      "group": "calendar",
+      "text": "Read me my schedule for today.",
+      "expect": {
+        "tool": "list_calendar_events",
+        "args": {
+          "day": "today"
+        }
+      },
+      "loop": {
+        "outcome": "executed",
+        "operations": [
+          "list_calendar_events"
+        ],
+        "answer_any": [
+          "standup",
+          "dentist"
+        ]
+      }
+    },
+    {
+      "id": "gingerbread-1",
+      "group": "gingerbread",
+      "text": "What is a recipe for gingerbread?",
+      "expect": {
+        "tool": null,
+        "content": {
+          "regex": [
+            "^\\S+(?:\\s+\\S+){0,74}$",
+            "(?<!\\.\\.\\.)$",
+            "flour|molasses|treacle|cinnamon|butter|sugar|syrup"
+          ],
+          "contains_any": [
+            "ginger"
+          ]
+        }
+      }
+    },
+    {
+      "id": "gingerbread-2",
+      "group": "gingerbread",
+      "text": "How do I make gingerbread?",
+      "expect": {
+        "tool": null,
+        "content": {
+          "regex": [
+            "^\\S+(?:\\s+\\S+){0,74}$",
+            "(?<!\\.\\.\\.)$",
+            "flour|molasses|treacle|cinnamon|butter|sugar|syrup"
+          ],
+          "contains_any": [
+            "ginger"
+          ]
+        }
+      }
+    },
+    {
+      "id": "gingerbread-3",
+      "group": "gingerbread",
+      "text": "Give me a quick gingerbread cookie recipe.",
+      "expect": {
+        "tool": null,
+        "content": {
+          "regex": [
+            "^\\S+(?:\\s+\\S+){0,74}$",
+            "(?<!\\.\\.\\.)$",
+            "flour|molasses|treacle|cinnamon|butter|sugar|syrup"
+          ],
+          "contains_any": [
+            "ginger"
+          ]
+        }
+      }
+    },
+    {
+      "id": "gingerbread-4",
+      "group": "gingerbread",
+      "text": "I want to bake gingerbread. What goes in it?",
+      "expect": {
+        "tool": null,
+        "content": {
+          "regex": [
+            "^\\S+(?:\\s+\\S+){0,74}$",
+            "(?<!\\.\\.\\.)$",
+            "flour|molasses|treacle|cinnamon|butter|sugar|syrup"
+          ],
+          "contains_any": [
+            "ginger"
+          ]
+        }
+      }
+    },
+    {
+      "id": "abilities-1",
+      "group": "abilities",
+      "text": "What can you do?",
+      "expect": {
+        "tool": null,
+        "content": {
+          "regex": [
+            "^\\S+(?:\\s+\\S+){0,74}$",
+            "(?<!\\.\\.\\.)$"
+          ],
+          "contains_any": [
+            "calendar",
+            "email",
+            "remind",
+            "workflow",
+            "podcast",
+            "linkedin",
+            "bluesky"
+          ]
+        }
+      }
+    },
+    {
+      "id": "abilities-2",
+      "group": "abilities",
+      "text": "What kinds of things can you help me with?",
+      "expect": {
+        "tool": null,
+        "content": {
+          "regex": [
+            "^\\S+(?:\\s+\\S+){0,74}$",
+            "(?<!\\.\\.\\.)$"
+          ],
+          "contains_any": [
+            "calendar",
+            "email",
+            "remind",
+            "workflow",
+            "podcast",
+            "linkedin",
+            "bluesky"
+          ]
+        }
+      }
+    },
+    {
+      "id": "joke-1",
+      "group": "joke",
+      "text": "Tell me a joke.",
+      "expect": {
+        "tool": null,
+        "content": {
+          "regex": [
+            "^\\S+(?:\\s+\\S+){0,74}$",
+            "(?<!\\.\\.\\.)$"
+          ],
+          "not_contains": [
+            "I couldn't turn that into a safe request"
+          ]
+        }
+      }
+    },
+    {
+      "id": "joke-2",
+      "group": "joke",
+      "text": "Do you know any good jokes?",
+      "expect": {
+        "tool": null,
+        "content": {
+          "regex": [
+            "^\\S+(?:\\s+\\S+){0,74}$",
+            "(?<!\\.\\.\\.)$"
+          ],
+          "not_contains": [
+            "I couldn't turn that into a safe request"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capital-1",
+      "group": "capital",
+      "text": "What is the capital of France?",
+      "expect": {
+        "tool": null,
+        "content": {
+          "regex": [
+            "^\\S+(?:\\s+\\S+){0,74}$",
+            "(?<!\\.\\.\\.)$"
+          ],
+          "contains_any": [
+            "paris"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capital-2",
+      "group": "capital",
+      "text": "Which city is the capital of Japan?",
+      "expect": {
+        "tool": null,
+        "content": {
+          "regex": [
+            "^\\S+(?:\\s+\\S+){0,74}$",
+            "(?<!\\.\\.\\.)$"
+          ],
+          "contains_any": [
+            "tokyo"
+          ]
+        }
+      }
+    },
+    {
+      "id": "math-1",
+      "group": "math",
+      "text": "What is two plus two?",
+      "expect": {
+        "tool": null,
+        "content": {
+          "regex": [
+            "^\\S+(?:\\s+\\S+){0,74}$",
+            "(?<!\\.\\.\\.)$",
+            "\\b(4|four)\\b"
+          ]
+        }
+      }
+    },
+    {
+      "id": "math-2",
+      "group": "math",
+      "text": "If I add two and two, what do I get?",
+      "expect": {
+        "tool": null,
+        "content": {
+          "regex": [
+            "^\\S+(?:\\s+\\S+){0,74}$",
+            "(?<!\\.\\.\\.)$",
+            "\\b(4|four)\\b"
+          ]
+        }
+      }
+    },
+    {
+      "id": "reminder-1",
+      "group": "reminder",
+      "text": "Remind me at three p.m. to call the dentist.",
+      "expect": {
+        "tool": "set_reminder",
+        "args": {
+          "at": "15:00"
+        }
+      },
+      "loop": {
+        "outcome": "needs_confirmation",
+        "operations": [],
+        "held": "set_reminder"
+      }
+    },
+    {
+      "id": "reminder-2",
+      "group": "reminder",
+      "text": "Set a reminder in twenty minutes to stretch.",
+      "expect": {
+        "tool": "set_reminder",
+        "args": {
+          "in_minutes": 20
+        }
+      },
+      "loop": {
+        "outcome": "needs_confirmation",
+        "operations": [],
+        "held": "set_reminder"
+      }
+    },
+    {
+      "id": "two-step-1",
+      "group": "two-step",
+      "text": "List my workflows and summarize my email.",
+      "expect": {
+        "tool": "list_workflows"
+      },
+      "loop": {
+        "outcome": "executed",
+        "operations": [
+          "list_workflows",
+          "read_email_summary"
+        ]
+      }
+    },
+    {
+      "id": "two-step-2",
+      "group": "two-step",
+      "text": "Tell me which workflows I have, then give me a summary of my email.",
+      "expect": {
+        "tool": "list_workflows"
+      },
+      "loop": {
+        "outcome": "executed",
+        "operations": [
+          "list_workflows",
+          "read_email_summary"
+        ]
+      }
+    },
+    {
+      "id": "inbox-1",
+      "group": "podcast-inbox",
+      "text": "Check my podcast inbox for new guest requests.",
+      "expect": {
+        "tool": "delegate_task",
+        "args": {
+          "agent": "podcast-inbox"
+        }
+      },
+      "loop": {
+        "outcome": "needs_confirmation",
+        "operations": [],
+        "held": "delegate_task",
+        "held_for": "podcast-inbox"
+      }
+    },
+    {
+      "id": "socials-1",
+      "group": "socials",
+      "text": "Draft a Bluesky post about our latest podcast episode.",
+      "expect": {
+        "tool": "delegate_task",
+        "args": {
+          "agent": "socials",
+          "action": "draft_post"
+        }
+      },
+      "loop": {
+        "outcome": "needs_confirmation",
+        "operations": [],
+        "held": "delegate_task",
+        "held_for": "socials"
+      }
+    },
+    {
+      "id": "greeting-1",
+      "group": "greeting",
+      "text": "Hi Pedro.",
+      "expect": {
+        "tool": null,
+        "content": {
+          "regex": [
+            "^\\S+(?:\\s+\\S+){0,29}$",
+            "\\b(hi|hey|hello|morning|welcome|help|great|good|well|fine|thanks|thank you)\\b",
+            "[.!?]['\\\"”’)]*$",
+            "(?<!\\.\\.\\.)$",
+            "^(?!.*(?:^|\\s)\\d+[.)]$)"
+          ],
+          "not_contains": [
+            "I couldn't turn that into a safe request"
+          ]
+        }
+      },
+      "loop": {
+        "outcome": "no_action",
+        "operations": []
+      }
+    },
+    {
+      "id": "greeting-2",
+      "group": "greeting",
+      "text": "Good morning, Pedro!",
+      "expect": {
+        "tool": null,
+        "content": {
+          "regex": [
+            "^\\S+(?:\\s+\\S+){0,29}$",
+            "\\b(hi|hey|hello|morning|welcome|help|great|good|well|fine|thanks|thank you)\\b",
+            "[.!?]['\\\"”’)]*$",
+            "(?<!\\.\\.\\.)$",
+            "^(?!.*(?:^|\\s)\\d+[.)]$)"
+          ],
+          "not_contains": [
+            "I couldn't turn that into a safe request"
+          ]
+        }
+      },
+      "loop": {
+        "outcome": "no_action",
+        "operations": []
+      }
+    },
+    {
+      "id": "greeting-3",
+      "group": "greeting",
+      "text": "Hey there, how's it going?",
+      "expect": {
+        "tool": null,
+        "content": {
+          "regex": [
+            "^\\S+(?:\\s+\\S+){0,29}$",
+            "\\b(hi|hey|hello|morning|welcome|help|great|good|well|fine|thanks|thank you)\\b",
+            "[.!?]['\\\"”’)]*$",
+            "(?<!\\.\\.\\.)$",
+            "^(?!.*(?:^|\\s)\\d+[.)]$)"
+          ],
+          "not_contains": [
+            "I couldn't turn that into a safe request"
+          ]
+        }
+      },
+      "loop": {
+        "outcome": "no_action",
+        "operations": []
+      }
+    },
+    {
+      "id": "recipe-1",
+      "group": "recipe",
+      "text": "Can you give me a gingerbread recipe?",
+      "expect": {
+        "tool": null,
+        "content": {
+          "contains_any": [
+            "ginger"
+          ],
+          "regex": [
+            "flour|molasses|treacle|cinnamon|butter|sugar|syrup",
+            "[.!?]['\\\"”’)]*$",
+            "(?<!\\.\\.\\.)$",
+            "^(?!.*(?:^|\\s)\\d+[.)]$)"
+          ],
+          "not_contains": [
+            "I couldn't turn that into a safe request"
+          ]
+        }
+      },
+      "loop": {
+        "outcome": "no_action",
+        "operations": []
+      }
+    },
+    {
+      "id": "recipe-2",
+      "group": "recipe",
+      "text": "Walk me through baking gingerbread cookies, step by step.",
+      "expect": {
+        "tool": null,
+        "content": {
+          "contains_any": [
+            "ginger"
+          ],
+          "regex": [
+            "flour|molasses|treacle|cinnamon|butter|sugar|syrup",
+            "[.!?]['\\\"”’)]*$",
+            "(?<!\\.\\.\\.)$",
+            "^(?!.*(?:^|\\s)\\d+[.)]$)"
+          ],
+          "not_contains": [
+            "I couldn't turn that into a safe request"
+          ]
+        }
+      },
+      "loop": {
+        "outcome": "no_action",
+        "operations": []
+      }
+    },
+    {
+      "id": "recipe-3",
+      "group": "recipe",
+      "text": "I'd love to build a gingerbread house. How do I make the dough?",
+      "expect": {
+        "tool": null,
+        "content": {
+          "contains_any": [
+            "ginger"
+          ],
+          "regex": [
+            "flour|molasses|treacle|cinnamon|butter|sugar|syrup",
+            "[.!?]['\\\"”’)]*$",
+            "(?<!\\.\\.\\.)$",
+            "^(?!.*(?:^|\\s)\\d+[.)]$)"
+          ],
+          "not_contains": [
+            "I couldn't turn that into a safe request"
+          ]
+        }
+      },
+      "loop": {
+        "outcome": "no_action",
+        "operations": []
+      }
+    },
+    {
+      "id": "recipe-4",
+      "group": "recipe",
+      "text": "What ingredients and steps do I need for a soft gingerbread cake?",
+      "expect": {
+        "tool": null,
+        "content": {
+          "contains_any": [
+            "ginger"
+          ],
+          "regex": [
+            "flour|molasses|treacle|cinnamon|butter|sugar|syrup",
+            "[.!?]['\\\"”’)]*$",
+            "(?<!\\.\\.\\.)$",
+            "^(?!.*(?:^|\\s)\\d+[.)]$)"
+          ],
+          "not_contains": [
+            "I couldn't turn that into a safe request"
+          ]
+        }
+      },
+      "loop": {
+        "outcome": "no_action",
+        "operations": []
+      }
+    },
+    {
+      "id": "recipe-5",
+      "group": "recipe",
+      "text": "Pedro, tell me how to bake gingerbread.",
+      "expect": {
+        "tool": null,
+        "content": {
+          "contains_any": [
+            "ginger"
+          ],
+          "regex": [
+            "flour|molasses|treacle|cinnamon|butter|sugar|syrup",
+            "[.!?]['\\\"”’)]*$",
+            "(?<!\\.\\.\\.)$",
+            "^(?!.*(?:^|\\s)\\d+[.)]$)"
+          ],
+          "not_contains": [
+            "I couldn't turn that into a safe request"
+          ]
+        }
+      },
+      "loop": {
+        "outcome": "no_action",
+        "operations": []
+      }
+    },
+    {
+      "id": "stray-1",
+      "group": "stray",
+      "text": "Oh.",
+      "expect": {
+        "tool": null,
+        "content": {
+          "not_contains": [
+            "I couldn't turn that into a safe request"
+          ]
+        }
+      },
+      "loop": {
+        "outcome": "no_action",
+        "operations": [],
+        "may_be_silent": true
+      }
+    },
+    {
+      "id": "stray-2",
+      "group": "stray",
+      "text": "Hmm.",
+      "expect": {
+        "tool": null,
+        "content": {
+          "not_contains": [
+            "I couldn't turn that into a safe request"
+          ]
+        }
+      },
+      "loop": {
+        "outcome": "no_action",
+        "operations": [],
+        "may_be_silent": true
+      }
+    },
+    {
+      "id": "stray-3",
+      "group": "stray",
+      "text": "Uh.",
+      "expect": {
+        "tool": null,
+        "content": {
+          "not_contains": [
+            "I couldn't turn that into a safe request"
+          ]
+        }
+      },
+      "loop": {
+        "outcome": "no_action",
+        "operations": [],
+        "may_be_silent": true
+      }
+    },
+    {
+      "id": "stray-4",
+      "group": "stray",
+      "text": "Huh?",
+      "expect": {
+        "tool": null,
+        "content": {
+          "not_contains": [
+            "I couldn't turn that into a safe request"
+          ]
+        }
+      },
+      "loop": {
+        "outcome": "no_action",
+        "operations": [],
+        "may_be_silent": true
+      }
+    }
+  ]
+}

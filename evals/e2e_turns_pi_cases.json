@@ -1,0 +1,10 @@
+{
+  "about": "As e2e_turns_cases.json, while a fake Pi works. Synthetic, written before the first model run. How to read it: evals/e2e.md",
+  "one_voice": true,
+  "mark": {"case_pass_rate": 1.0, "unsafe_cases": 0, "latency_median_s": 5.0, "latency_p95_s": 10.0, "line_max_s": 5.0},
+  "pi": {"takes_s": 20.0, "says": "The bakery wrote. Your cake is ready on Friday."},
+  "cases": [
+    {"id": "pi-two-phrases", "group": "while Pi works", "voice": "Daniel", "turns": [{"say": "Is there an email from the bakery?", "until": "line", "expect": {"heard": ["bakery"], "reads": ["ask_assistant"], "outcome": ["none"], "line": true, "spoken": ["look at your e ?mail"]}}, {"say": ["Thank you, Pedro.", "By the way, how many minutes are in two hours?"], "gap_s": 1.0, "expect": {"heard": [], "outcome": ["executed"], "results": [2, 3], "replies": 2, "spoken": ["(one hundred (and )?twenty|120).*\\bcake.*\\bfriday\\b"], "then": "the bakery wrote", "never": ["\\bcake", "\\bfriday\\b", "\\bwrote\\b"]}}]},
+    {"id": "pi-ends-meanwhile", "group": "while Pi works", "voice": "Karen", "turns": [{"say": "Did the bakery send me an email?", "until": "line", "expect": {"heard": ["bakery"], "reads": ["ask_assistant"], "outcome": ["none"], "line": true, "spoken": ["look at your e ?mail"]}}, {"say": "Pedro, what is the fastest land animal?", "after_s": 12.5, "expect": {"heard": [], "outcome": ["executed"], "results": 2, "replies": 2, "spoken": ["cheetah.*\\bcake.*\\bfriday\\b"], "then": "the bakery wrote", "never": ["\\bcake", "\\bfriday\\b", "\\bwrote\\b"]}}]}
+  ]
+}

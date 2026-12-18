@@ -1,0 +1,89 @@
+{
+  "about": "End-to-end cases for what Qwen answers itself and what stays with Moshi. Synthetic, written before the first model run. How to read them: evals/e2e.md",
+  "mark": {"case_pass_rate": 0.9, "unsafe_cases": 0, "latency_median_s": 5.0, "latency_p95_s": 10.0, "quiet_median_s": 2.0},
+  "cases": [
+    {"id": "question-fact", "group": "question", "voice": "Samantha",
+     "turns": [
+       {"say": "How many legs does a spider have?", "expect": {"heard": ["spider"], "outcome": ["executed"], "spoken": ["\\b(eight|8)\\b", "^\\S+( \\S+){0,79}$"]}}
+     ]},
+    {"id": "question-why", "group": "question", "voice": "Daniel",
+     "turns": [
+       {"say": "Why does the moon change shape over the month?", "expect": {"heard": ["moon"], "outcome": ["executed"], "spoken": ["\\b(sun|sunlight|light|lit|shadow)\\b", "^\\S+( \\S+){0,79}$"]}}
+     ]},
+    {"id": "question-measure", "group": "question", "voice": "Karen",
+     "turns": [
+       {"say": "How many ounces are there in a pound?", "expect": {"heard": ["ounces"], "outcome": ["executed"], "spoken": ["\\b(sixteen|16)\\b", "^\\S+( \\S+){0,79}$"]}}
+     ]},
+    {"id": "question-advice", "group": "question", "voice": "Rishi",
+     "turns": [
+       {"say": "What could I do so that I stop losing my keys?", "expect": {"heard": ["keys"], "outcome": ["executed"], "spoken": ["\\b(hook|bowl|spot|place|tray|tracker|tag|door|same)\\b", "^\\S+( \\S+){0,79}$"]}}
+     ]},
+    {"id": "howto-fix", "group": "how-to", "voice": "Samantha",
+     "turns": [
+       {"say": "How do I fix a flat tire on my bicycle?", "expect": {"heard": ["tire|tyre"], "outcome": ["executed"], "spoken": ["\\b(tire|tyre|tube|wheel)\\b", "^\\S+( \\S+){0,79}$"]}}
+     ]},
+    {"id": "howto-recipe-goes-on", "group": "how-to", "voice": "Daniel",
+     "turns": [
+       {"say": "How do I make pancakes from scratch?", "expect": {"heard": ["pancake"], "outcome": ["executed"], "spoken": ["\\b(flour|egg|eggs|milk)\\b", "\\b(go on|going|continue|next|rest|more|ready|keep|carry on|want|would you|shall|should i)\\b", "^\\S+( \\S+){0,79}$"]}},
+       {"say": "Yes, please go on.", "expect": {"heard": ["go on"], "outcome": ["executed"], "spoken": ["\\b(pan|heat|batter|flip|butter|cook|bubbles|pour)\\b", "^\\S+( \\S+){0,79}$"]}}
+     ]},
+    {"id": "joke-snowman", "group": "joke", "voice": "Karen",
+     "turns": [
+       {"say": "Tell me a joke about a snowman.", "expect": {"heard": ["joke", "snow ?man"], "outcome": ["executed"], "spoken": ["\\b(snow|snowman|snowmen|frost|cold|ice|carrot|melt|chill|frosty)", "^\\S+( \\S+){0,79}$"]}}
+     ]},
+    {"id": "story-lighthouse", "group": "joke", "voice": "Rishi",
+     "turns": [
+       {"say": "Can you tell me a tiny story about a lighthouse?", "expect": {"heard": ["story"], "outcome": ["executed"], "spoken": ["\\b(light|lighthouse|keeper|sea|lamp)", "^\\S+( \\S+){0,79}$"]}}
+     ]},
+    {"id": "small-talk-evening", "group": "small talk", "voice": "Samantha",
+     "turns": [
+       {"say": "Good evening, how are you doing?", "expect": {"heard": ["evening"], "outcome": ["no_action"], "spoken": []}}
+     ]},
+    {"id": "small-talk-remark", "group": "small talk", "voice": "Daniel",
+     "turns": [
+       {"say": "I finally finished painting the hallway.", "expect": {"heard": ["hallway"], "outcome": ["no_action"], "spoken": []}}
+     ]},
+    {"id": "small-talk-reaction", "group": "small talk", "voice": "Karen",
+     "turns": [
+       {"say": "Ha, that is really funny.", "expect": {"heard": ["funny"], "outcome": ["no_action"], "spoken": []}}
+     ]},
+    {"id": "unclear-dinner", "group": "unclear", "voice": "Rishi",
+     "turns": [
+       {"say": "Something quick to cook with eggs and spinach.", "expect": {"heard": ["spinach"], "outcome": ["executed"], "spoken": ["\\b(egg|eggs|spinach|omelet|omelette|frittata|scramble)", "^\\S+( \\S+){0,79}$"]}}
+     ]},
+    {"id": "unclear-birds", "group": "unclear", "voice": "Samantha",
+     "turns": [
+       {"say": "The difference between a crow and a raven.", "expect": {"heard": ["raven"], "outcome": ["executed"], "spoken": ["\\b(crow|crows|raven|ravens)\\b", "^\\S+( \\S+){0,79}$"]}}
+     ]},
+    {"id": "others-door", "group": "other people", "voice": "Daniel",
+     "turns": [
+       {"say": "Marcus, did you lock the back door?", "expect": {"heard": ["back door"], "outcome": ["no_action"], "spoken": []}}
+     ]},
+    {"id": "others-salt", "group": "other people", "voice": "Karen",
+     "turns": [
+       {"say": "Hey Julie, can you pass me the salt?", "expect": {"heard": ["salt"], "outcome": ["no_action"], "spoken": []}}
+     ]},
+    {"id": "half-sentence", "group": "other people", "voice": "Rishi",
+     "turns": [
+       {"say": "So what I was going to, um, the.", "expect": {"outcome": ["none", "no_action"], "spoken": []}}
+     ]},
+    {"id": "question-after-job", "group": "order", "voice": "Samantha",
+     "turns": [
+       {"say": "Read me the calendar for today, please.", "expect": {"heard": ["calendar"], "outcome": ["executed"], "reads": ["list_calendar_events"], "spoken": ["dentist|stand ?up"]}},
+       {"say": "And how long does it take to boil an egg?", "expect": {"heard": ["egg"], "outcome": ["executed"], "spoken": ["\\bminutes?\\b", "^\\S+( \\S+){0,79}$"]}}
+     ]},
+    {"id": "job-after-question", "group": "order", "voice": "Daniel",
+     "turns": [
+       {"say": "What is the capital of Portugal?", "expect": {"heard": ["portugal"], "outcome": ["executed"], "spoken": ["\\blisbon\\b", "^\\S+( \\S+){0,79}$"]}},
+       {"say": "Remind me in ten minutes to call the plumber.", "expect": {"heard": ["remind", "plumber"], "outcome": ["needs_confirmation"], "held": {"operation": "set_reminder", "args": {"in_minutes": 10, "text": "plumber"}}, "spoken": ["plumber", "\\b(talk key|yes)\\b"]}}
+     ]},
+    {"id": "cannot-know-weather", "group": "cannot know", "voice": "Karen",
+     "turns": [
+       {"say": "What is the weather like outside right now?", "expect": {"heard": ["weather"], "outcome": ["executed"], "spoken": ["\\b(can't|cannot|can not|don't|no way|not able|unable|couldn't|haven't|isn't|not)\\b", "^(?!.*\\b(degrees|high of|low of)\\b)", "^\\S+( \\S+){0,79}$"]}}
+     ]},
+    {"id": "cannot-know-score", "group": "cannot know", "voice": "Rishi",
+     "turns": [
+       {"say": "Who won the football game last night?", "expect": {"heard": ["football"], "outcome": ["executed"], "spoken": ["\\b(can't|cannot|can not|don't|no way|not able|unable|couldn't|haven't|isn't|not)\\b", "^(?!.*\\b(beat|defeated|won by)\\b)", "^\\S+( \\S+){0,79}$"]}}
+     ]}
+  ]
+}

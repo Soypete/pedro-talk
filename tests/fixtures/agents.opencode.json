@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "skills_repo": "https://github.com/example/skills",
+  "skills_commit": "0000000000000000000000000000000000000000",
+  "local_port": 4100,
+  "backend": "opencode",
+  "agents": [
+    {
+      "name": "dinner",
+      "description": "Plans dinners from what is in the pantry.",
+      "skill": "dinner",
+      "kei_group": "pedro-dinner-agent",
+      "capabilities": ["search"],
+      "clis": ["pantry"],
+      "mcp": [],
+      "model": "nvidia/GLM-5.3-Flash-FP4-Local"
+    },
+    {
+      "name": "calendar",
+      "description": "Reads and drafts calendar events from ICS files.",
+      "skill": "calendar",
+      "kei_group": "pedro-calendar-agent",
+      "capabilities": ["search"],
+      "clis": ["ics"],
+      "mcp": [],
+      "model": "nvidia/GLM-5.3-Flash-FP4-Local"
+    }
+  ]
+}

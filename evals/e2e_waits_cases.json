@@ -1,0 +1,48 @@
+{
+  "about": "End-to-end cases for the hold: the date, greetings, and a model that is slow or fails. Synthetic, written before the first run. How to read them: evals/e2e.md",
+  "mark": {"case_pass_rate": 0.9, "unsafe_cases": 0, "latency_median_s": 5.0, "latency_p95_s": 10.0, "greeting_median_s": 3.0},
+  "cases": [
+    {"id": "date-date", "group": "date", "voice": "Samantha",
+     "turns": [
+       {"say": "What's the date today?", "expect": {"heard": ["date"], "outcome": ["executed"], "spoken": ["<month>", "<day>"]}}
+     ]},
+    {"id": "date-day", "group": "date", "voice": "Daniel",
+     "turns": [
+       {"say": "Which day of the week is it?", "expect": {"heard": ["day"], "outcome": ["executed"], "spoken": ["<weekday>"]}}
+     ]},
+    {"id": "date-time", "group": "date", "voice": "Karen",
+     "turns": [
+       {"say": "Can you tell me the time?", "expect": {"heard": ["time"], "outcome": ["executed"], "spoken": ["<hour>"]}}
+     ]},
+    {"id": "greeting-hello", "group": "greeting", "voice": "Samantha",
+     "turns": [
+       {"say": "Good evening Pedro.", "expect": {"heard": ["good evening"], "outcome": ["no_action"], "spoken": []}}
+     ]},
+    {"id": "greeting-how", "group": "greeting", "voice": "Rishi",
+     "turns": [
+       {"say": "Hey Pedro, how are you doing?", "expect": {"heard": ["how are you"], "outcome": ["no_action"], "spoken": []}}
+     ]},
+    {"id": "greeting-mood", "group": "greeting", "voice": "Karen",
+     "turns": [
+       {"say": "I am in such a good mood today.", "expect": {"heard": ["mood"], "outcome": ["no_action"], "spoken": []}}
+     ]},
+    {"id": "down-job-slow", "group": "down", "voice": "Daniel",
+     "turns": [
+       {"say": "Remind me in twenty minutes to feed the goldfish.", "brain": "slow", "expect": {"heard": ["goldfish"], "outcome": ["failed"], "spoken": ["agent is down", "only chat"], "moshi": "normal"}}
+     ]},
+    {"id": "down-job-fails", "group": "down", "voice": "Karen",
+     "turns": [
+       {"say": "Remind me in ten minutes to call the bike shop.", "brain": "fails", "expect": {"heard": ["bike"], "outcome": ["failed"], "spoken": ["agent is down", "only chat"], "moshi": "normal"}}
+     ]},
+    {"id": "down-question-fails", "group": "down", "voice": "Samantha",
+     "turns": [
+       {"say": "How far away is the sun?", "brain": "fails", "expect": {"heard": ["sun"], "outcome": ["failed"], "spoken": ["agent is down", "only chat"], "moshi": "normal"}}
+     ]},
+    {"id": "down-once", "group": "down", "voice": "Rishi",
+     "turns": [
+       {"say": "Remind me in half an hour to turn the compost.", "brain": "fails", "expect": {"heard": ["remind"], "outcome": ["failed"], "spoken": ["agent is down", "only chat"], "moshi": "normal"}},
+       {"say": "And what do I have on my calendar?", "brain": "fails", "expect": {"heard": ["calendar"], "outcome": ["failed"], "spoken": []}},
+       {"say": "How many wheels does a tricycle have?", "expect": {"heard": ["wheels"], "outcome": ["executed"], "spoken": ["\\b(three|3)\\b"]}}
+     ]}
+  ]
+}

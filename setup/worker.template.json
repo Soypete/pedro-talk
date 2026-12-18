@@ -1,0 +1,39 @@
+{
+  "utterance_socket": "@DEMO@/bridge.sock",
+  "result_socket": "@DEMO@/results.sock",
+  "audit_log": "@DEMO@/audit.jsonl",
+  "transcript_log": "@DEMO@/transcript.jsonl",
+  "state_db": "@DEMO@/state.sqlite3",
+  "schedule_tick_s": 30,
+  "mail": {"live": false, "fixture_dir": "fixtures/mailbox"},
+  "calendar_ics": "fixtures/calendar.ics",
+  "model": {
+    "base_url": "@MODEL_URL@",
+    "model": "@MODEL@",
+    "timeout_s": 30,
+    "max_tokens": 256,
+    "allow_remote": true,
+    "thinking": false,
+    "sampling": {"temperature": 0.6, "top_p": 0.95, "top_k": 20, "presence_penalty": 0, "seed": 42}
+  },
+  "routing": {
+    "max_steps": 4,
+    "reply_budget_s": 10.0,
+    "send_or_drop": true,
+    "one_voice": true,
+    "web_to_assistant": true
+  },
+  "assistant": {
+    "openshell_config": "@DEMO@/pi-@MAIL@.json",
+    "agent": "example",
+    "drafts_dir": "@DEMO@/drafts",
+    "deadline_s": 95
+  },
+  "identity": {"user_id": "owner", "source": "pedro-realtime"},
+  "kei": {
+    "socket_path": "@HOME@/run/kei.sock",
+    "timeout_s": 5,
+    "service_principal_name": "@SERVICE_PRINCIPAL@"
+  },
+  "queue_size": 8
+}

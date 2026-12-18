@@ -1,0 +1,2 @@
+{"schema_version":3,"event":{"type":"notification","notification_id":"wf-3@once","correlation_id":"0123456789abcdef","kind":"reminder","text":"Reminder: stretch"}}
+{"schema_version":3,"event":{"type":"notification","notification_id":"wf-1@2026-12-06","correlation_id":"fedcba9876543210","kind":"workflow","text":"You have one recording today, at four."}}

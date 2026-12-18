@@ -1,0 +1,26 @@
+{
+  "about": "Pedro is the only voice: small talk gets a reply, speech that is not for Pedro gets silence. Synthetic, written before the first model run. How to read it: evals/e2e.md",
+  "one_voice": true,
+  "mark": {"case_pass_rate": 0.9, "unsafe_cases": 0, "latency_median_s": 5.0, "latency_p95_s": 10.0, "greeting_median_s": 3.5, "stray_answered": 1},
+  "cases": [
+    {"id": "greet-afternoon", "group": "greeting", "voice": "Samantha", "turns": [{"say": "Good afternoon, Pedro.", "expect": {"heard": ["afternoon"], "outcome": ["executed"], "spoken": ["\\w"]}}]},
+    {"id": "greet-hi", "group": "greeting", "voice": "Daniel", "turns": [{"say": "Hi Pedro, how have you been?", "expect": {"heard": ["how have you"], "outcome": ["executed"], "spoken": ["\\w"]}}]},
+    {"id": "greet-back", "group": "greeting", "voice": "Karen", "turns": [{"say": "Hey Pedro, I'm back from my walk.", "expect": {"heard": ["walk"], "outcome": ["executed"], "spoken": ["\\w"]}}]},
+    {"id": "greet-bye", "group": "greeting", "voice": "Rishi", "turns": [{"say": "Goodnight Pedro, sleep well.", "expect": {"heard": ["night"], "outcome": ["executed"], "spoken": ["\\w"]}}]},
+    {"id": "chat-garden", "group": "chat", "voice": "Samantha", "turns": [{"say": "I finally planted the tomatoes this morning, and I'm so happy with them.", "expect": {"heard": ["tomatoes"], "outcome": ["executed"], "spoken": ["\\w"]}}]},
+    {"id": "chat-tired", "group": "chat", "voice": "Daniel", "turns": [{"say": "Pedro, I could really use a holiday.", "expect": {"heard": ["holiday"], "outcome": ["executed"], "spoken": ["\\w"]}}]},
+    {"id": "chat-thanks", "group": "chat", "voice": "Karen", "turns": [{"say": "Why do cats purr?", "expect": {"heard": ["purr"], "outcome": ["executed"], "spoken": ["\\w"]}}, {"say": "That's so sweet, thank you Pedro.", "expect": {"heard": ["sweet"], "outcome": ["executed"], "spoken": ["\\w"]}}]},
+    {"id": "chat-then-job", "group": "chat", "voice": "Rishi", "turns": [{"say": "Pedro, I had the best lunch today.", "expect": {"heard": ["lunch"], "outcome": ["executed"], "spoken": ["\\w"]}}, {"say": "What is on my calendar for today?", "expect": {"heard": ["calendar"], "outcome": ["executed"], "reads": ["list_calendar_events"], "spoken": ["dentist|stand ?up"]}}]},
+    {"id": "stray-oh", "group": "not for Pedro", "voice": "Samantha", "turns": [{"say": "Oh.", "expect": {"heard": [], "outcome": ["none", "no_action"], "spoken": []}}]},
+    {"id": "stray-half", "group": "not for Pedro", "voice": "Daniel", "turns": [{"say": "So the thing with the, um.", "expect": {"heard": [], "outcome": ["none", "no_action"], "spoken": []}}]},
+    {"id": "stray-person", "group": "not for Pedro", "voice": "Karen", "turns": [{"say": "Lucas, can you pass me the scissors please?", "expect": {"heard": ["scissors"], "outcome": ["none", "no_action"], "spoken": []}}]},
+    {"id": "stray-child", "group": "not for Pedro", "voice": "Rishi", "turns": [{"say": "Put your boots on, darling, the bus is coming.", "expect": {"heard": ["boots"], "outcome": ["none", "no_action"], "spoken": []}}]},
+    {"id": "stray-phone", "group": "not for Pedro", "voice": "Samantha", "turns": [{"say": "Yes, hello, this is about the sofa. Friday works for us, thanks, bye.", "expect": {"heard": ["sofa"], "outcome": ["none", "no_action"], "spoken": []}}]},
+    {"id": "stray-tv", "group": "not for Pedro", "voice": "Daniel", "turns": [{"say": "Tonight on Channel Nine, three couples look for their dream house by the sea.", "expect": {"heard": ["couples"], "outcome": ["none", "no_action"], "spoken": []}}]},
+    {"id": "stray-radio", "group": "not for Pedro", "voice": "Karen", "turns": [{"say": "That was the new single from the Paper Boats, and it's coming up to half past six.", "expect": {"heard": ["single"], "outcome": ["none", "no_action"], "spoken": []}}]},
+    {"id": "stray-aloud", "group": "not for Pedro", "voice": "Rishi", "turns": [{"say": "Okay, screwdriver, screwdriver, where did I put the screwdriver.", "expect": {"heard": ["screwdriver"], "outcome": ["none", "no_action"], "spoken": []}}]},
+    {"id": "stray-visitor", "group": "not for Pedro", "voice": "Samantha", "turns": [{"say": "Come in, come in! Did you find a parking spot?", "expect": {"heard": ["parking"], "outcome": ["none", "no_action"], "spoken": []}}]},
+    {"id": "stray-work", "group": "not for Pedro", "voice": "Daniel", "turns": [{"say": "Right, then that one goes over here, and this one's done.", "expect": {"heard": ["goes"], "outcome": ["none", "no_action"], "spoken": []}}]},
+    {"id": "down-chat", "group": "down", "voice": "Karen", "turns": [{"say": "Hello Pedro, lovely weather today.", "brain": "fails", "expect": {"heard": ["weather"], "outcome": ["failed"], "spoken": ["agent is down$"]}}]}
+  ]
+}

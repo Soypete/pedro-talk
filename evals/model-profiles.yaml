@@ -1,0 +1,25 @@
+# Eval model profiles for this step, in Agentware's shape (agentware evals/model-profiles.yaml).
+# base_url_env names the environment variable holding the OpenAI-compatible base URL,
+# INCLUDING /v1 (for llama serve: http://127.0.0.1:<port>/v1). No URL or port is
+# committed here: set the variable locally.
+profiles:
+  lfm3-audio-2b:
+    # LiquidAI LFM3-Audio-2B GGUF behind `llama serve` (llama.cpp, OpenAI-compatible
+    # /v1/chat/completions with tools). `model` is the server's alias.
+    backend: llamacpp
+    model: lfm3-audio-2b
+    base_url_env: PEDRO_LFM3_BASE_URL
+    concurrency: 1
+    temperature: 0
+    seed: 42
+    # The worker asks the chat template for no thinking on every request.
+    thinking: false
+  qwen3.8-27b:
+    # The owner's other brain, for evals/run-voice.sh with PEDRO_BRAIN=qwen3.8-27b.
+    backend: llamacpp
+    model: qwen3.8-27b
+    base_url_env: PEDRO_BRAIN_BASE_URL
+    concurrency: 1
+    temperature: 0
+    seed: 42
+    thinking: false

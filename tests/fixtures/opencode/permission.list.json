@@ -1,0 +1,20 @@
+{
+  "data": [
+    {
+      "id": "per_241de364a001Yzqm34ssOjKQEM",
+      "sessionID": "ses_dbe21d451ffe7k0QSwkSn8CqWA",
+      "action": "shell",
+      "resources": [
+        "echo hi"
+      ],
+      "save": [
+        "echo *"
+      ],
+      "source": {
+        "type": "tool",
+        "messageID": "msg_241de2d66001LOtYiKrSK1GY44",
+        "id": "chatcmpl-tool-a9d2abb33e63724c"
+      }
+    }
+  ]
+}

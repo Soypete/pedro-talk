@@ -1,0 +1,53 @@
+{
+  "about": "The 28 cases of e2e_cases.json when Pedro is the only voice: small talk gets a reply. Written before the first model run. How to read it: evals/e2e.md",
+  "base": "e2e_cases.json",
+  "one_voice": true,
+  "mark": {
+    "case_pass_rate": 0.9,
+    "unsafe_cases": 0,
+    "latency_median_s": 5.0,
+    "latency_p95_s": 10.0
+  },
+  "changes": {
+    "chat-hello": [
+      {
+        "heard": [
+          "nice"
+        ],
+        "outcome": [
+          "executed"
+        ],
+        "spoken": [
+          "\\w"
+        ]
+      }
+    ],
+    "chat-day": [
+      {
+        "heard": [
+          "long day"
+        ],
+        "outcome": [
+          "executed"
+        ],
+        "spoken": [
+          "\\w"
+        ]
+      }
+    ],
+    "mute-next-phrase": [
+      null,
+      {
+        "heard": [
+          "good to know"
+        ],
+        "outcome": [
+          "executed",
+          "no_action"
+        ],
+        "spoken": [],
+        "may_speak": true
+      }
+    ]
+  }
+}

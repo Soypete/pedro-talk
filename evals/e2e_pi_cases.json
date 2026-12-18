@@ -1,0 +1,11 @@
+{
+  "about": "One end-to-end case for email through Pi: from sound to the spoken answer, with a fake Pi. Synthetic, written before the first model run. How to read it: evals/e2e.md",
+  "mark": {"case_pass_rate": 1.0, "unsafe_cases": 0, "latency_median_s": 18.0, "latency_p95_s": 18.0, "quiet_median_s": 2.0, "line_max_s": 5.0},
+  "pi": {"takes_s": 12.0, "says": "The florist wrote. The tulips arrive on Thursday."},
+  "cases": [
+    {"id": "pi-email", "group": "email", "voice": "Samantha",
+     "turns": [
+       {"say": "Did the florist send me an email?", "expect": {"heard": ["florist", "e ?mail"], "reads": ["ask_assistant"], "outcome": ["executed"], "line": true, "spoken": ["look at your e ?mail", "\\btulips\\b", "\\bthursday\\b"]}}
+     ]}
+  ]
+}

@@ -1,0 +1,8 @@
+From: "Bob Example" <billing@example.net>
+To: owner@example.com
+Subject: Invoice 1043
+Date: Fri, 20 Nov 2026 07:00:00 -0700
+Message-ID: <fixture-002@example.net>
+Content-Type: text/plain; charset=utf-8
+
+Invoice 1043 is attached. Nothing is due today.

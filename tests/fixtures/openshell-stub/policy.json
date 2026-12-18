@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "filesystem": {
+    "include_workdir": false,
+    "read_only": [
+      "/bin",
+      "/usr",
+      "/lib",
+      "/proc",
+      "/dev/urandom",
+      "/etc",
+      "/opt/agent"
+    ],
+    "read_write": [
+      "/tmp",
+      "/dev/null",
+      "/sandbox/logs"
+    ]
+  },
+  "landlock": {
+    "compatibility": "best_effort"
+  }
+}

@@ -1,0 +1,3 @@
+{"schema_version":3,"event":{"type":"user_utterance","session_id":"s-0001","seq":1,"started_ms":120,"ended_ms":2480,"text":"check my email every day at 3pm","source":"fixture"}}
+{"schema_version":3,"event":{"type":"user_utterance","session_id":"s-0014","seq":1,"started_ms":150,"ended_ms":3920,"text":"ask the dinner agent to plan dinner for four tonight from what is in the pantry","source":"fixture"}}
+{"schema_version":3,"event":{"type":"user_utterance","session_id":"s-0014","seq":2,"started_ms":160,"ended_ms":4310,"text":"have the dinner agent plan a dinner that fits around what is on my calendar tomorrow","source":"fixture"}}

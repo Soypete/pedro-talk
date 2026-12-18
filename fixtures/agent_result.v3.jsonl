@@ -1,0 +1,1 @@
+{"schema_version":3,"event":{"type":"agent_result","session_id":"s-0001","utterance_seq":2,"correlation_id":"0123456789abcdef","operation":"schedule_workflow","outcome":"executed","text":"Fixture only: wf-1 would read your email summary every day at 15:00. Nothing was saved."}}

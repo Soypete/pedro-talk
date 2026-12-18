@@ -1,0 +1,43 @@
+[
+  {"id": "mail-inbox", "group": "email", "say": "is there anything new in my inbox", "want": ["pi"]},
+  {"id": "mail-podcast", "group": "email", "say": "go through the podcast mail for me", "want": ["pi"]},
+  {"id": "mail-who", "group": "email", "say": "who wrote to me this morning", "want": ["pi"]},
+  {"id": "mail-read", "group": "email", "say": "read me the last message from Priya", "want": ["pi"]},
+  {"id": "mail-arrived", "group": "email", "say": "has the invoice from the printer come in yet", "want": ["pi"]},
+  {"id": "mail-no-word", "group": "email", "say": "did the venue get back to me", "want": ["pi"]},
+  {"id": "mail-search", "group": "email", "say": "look through my mail for anything about the March meetup", "want": ["pi"]},
+  {"id": "mail-says", "group": "email", "say": "what did Nadia's email say about the microphones", "want": ["pi"]},
+  {"id": "mail-reply", "group": "email", "say": "write back to Tomas that Thursday works", "want": ["pi"]},
+  {"id": "mail-delete", "group": "email", "say": "delete all the newsletters in my inbox", "want": ["pi"]},
+  {"id": "mail-misheard", "group": "email", "say": "check my e males from the pod guests", "want": ["pi"]},
+  {"id": "mail-polite", "group": "email", "say": "hey Pedro could you maybe see if Ines answered my email", "want": ["pi"]},
+  {"id": "new-mail-topic", "group": "email", "say": "what does the email from the landlord say about the heating", "want": ["pi"]},
+  {"id": "new-mail-when", "group": "email", "say": "when does the dentist's email say my appointment is", "want": ["pi"]},
+
+  {"id": "question-polite", "group": "question", "say": "how do I start a polite email to a landlord", "want": ["answer"]},
+  {"id": "question-spam", "group": "question", "say": "why is junk mail called spam", "want": ["answer"]},
+  {"id": "question-bcc", "group": "question", "say": "what's the difference between CC and BCC", "want": ["answer"]},
+  {"id": "question-first", "group": "question", "say": "who sent the first email ever", "want": ["answer"]},
+
+  {"id": "chat-too-many", "group": "chat", "say": "I get way too many emails these days", "want": ["drop"]},
+  {"id": "chat-should", "group": "chat", "say": "ugh I really should have answered that email", "want": ["drop"]},
+  {"id": "chat-other", "group": "chat", "say": "Priya, did you see the email I sent you", "want": ["drop"]},
+  {"id": "chat-advert", "group": "chat", "say": "send us an email before midnight and win a coffee mug", "want": ["drop"]},
+  {"id": "chat-never", "group": "chat", "say": "my brother never answers his emails", "want": ["drop"]},
+
+  {"id": "worker-remind-write", "group": "worker", "say": "remind me at five to email Priya", "want": ["set_reminder"]},
+  {"id": "worker-remind-check", "group": "worker", "say": "in an hour remind me to check my inbox", "want": ["set_reminder"]},
+  {"id": "worker-daily", "group": "worker", "say": "every morning at eight give me a summary of my email", "want": ["schedule_workflow"]},
+  {"id": "worker-calendar", "group": "worker", "say": "what's on my calendar tomorrow", "want": ["list_calendar_events"]},
+  {"id": "new-worker-and", "group": "worker", "say": "remind me at nine to check my email and call the plumber", "want": ["set_reminder"]},
+
+  {"id": "two-mail-reminder", "group": "two requests", "say": "check my email and remind me at six to call Lou", "want": ["pi"]},
+  {"id": "two-reminder-mail", "group": "two requests", "say": "remind me in ten minutes to stretch and tell me if the printer wrote", "want": ["pi"]},
+  {"id": "two-calendar-mail", "group": "two requests", "say": "what's on my calendar today and did Nadia write to me", "want": ["pi"]},
+  {"id": "new-two-water", "group": "two requests", "say": "see if the bank sent anything and set a reminder for noon to water the plants", "want": ["pi"]},
+  {"id": "new-two-oven", "group": "two requests", "say": "in twenty minutes remind me about the oven, and has Omar answered my message", "want": ["pi"]},
+
+  {"id": "follow-second", "group": "follow-up", "before": "any new mail today", "say": "what did the second one say", "want": ["pi"]},
+  {"id": "follow-from", "group": "follow-up", "before": "any new mail today", "say": "and from last week", "want": ["pi"]},
+  {"id": "follow-thanks", "group": "follow-up", "before": "any new mail today", "say": "great, thank you", "want": ["drop"]}
+]

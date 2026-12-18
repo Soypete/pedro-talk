@@ -1,0 +1,5 @@
+# Stub assistant image for the opt-in OpenShell live smoke. No credentials, no network use.
+# Build: podman build -t localhost/pedro-openshell-stub:test tests/fixtures/openshell-stub
+FROM docker.io/library/python:3.12-slim@sha256:d85015f061f0c189e6cc615135bf107d344b9eedcfaaf9d13c45aca0377c6a35
+COPY --chmod=0555 run-task /opt/agent/bin/run-task
+RUN mkdir -p /sandbox/logs && chmod 0777 /sandbox/logs

@@ -1,0 +1,16 @@
+#!/bin/sh
+# Stub assistant for the opt-in live smoke (tests/test_openshell_live.py).
+# Assistant contract v1 (fixtures/assistant/README.md): one request line on stdin, one
+# result line on stdout. The answer is fixed except for the correlation id, which it
+# echoes. Like the Pi logging extension, it writes /sandbox/logs/<id>.jsonl. No model,
+# no network, no credentials.
+set -eu
+input=$(head -c 65536)
+cid=$(printf '%s' "$input" | sed -n 's/.*"correlation_id": *"\([a-z0-9][a-z0-9-]\{0,63\}\)".*/\1/p')
+if [ -z "$cid" ]; then
+  exit 2
+fi
+umask 077
+mkdir -p /sandbox/logs
+printf '{"correlation_id":"%s","event":"stub_run"}\n' "$cid" > "/sandbox/logs/$cid.jsonl"
+printf '{"schema":"pedro.assistant-result/v1","correlation_id":"%s","status":"ok","say":"Stub assistant: nothing to report.","reason":null,"proposal":null,"draft":null}\n' "$cid"

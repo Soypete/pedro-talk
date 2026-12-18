@@ -1,0 +1,16 @@
+# The environment of moshi_client.py only: the versions it has run with since the first live test.
+# It is apart from the solution's, because numpy and sounddevice are newer there.
+[project]
+name = "pedro-voice-client"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "aiohttp==3.11.18",
+    "numpy==2.2.6",
+    "sounddevice==0.5.0",
+    "sphn==0.2.1",
+]
+
+[tool.uv]
+package = false
+exclude-newer = "2026-10-21T00:00:00Z"

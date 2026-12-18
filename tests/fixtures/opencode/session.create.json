@@ -1,0 +1,25 @@
+{
+  "data": {
+    "id": "ses_dbe224f17ffeVydj4dmXgN0VaD",
+    "projectID": "648fc992f6ef3a40c497494dc33f8c4ca9691ef8",
+    "agent": "dinner",
+    "cost": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0,
+      "reasoning": 0,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "time": {
+      "created": 1796401377513,
+      "updated": 1796401377513
+    },
+    "title": "pedro:dinner",
+    "location": {
+      "directory": "/work"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "log_dir": "~/.pedro-realtime/logs/sandbox",
+  "gateway": {
+    "endpoint": "https://localhost:17670",
+    "ca_path": "~/.config/openshell/gateways/openshell/mtls/ca.crt",
+    "cert_path": "~/.config/openshell/gateways/openshell/mtls/tls.crt",
+    "key_path": "~/.config/openshell/gateways/openshell/mtls/tls.key",
+    "workspace": "default",
+    "rpc_timeout_s": 30
+  },
+  "agents": {
+    "example": {
+      "sandbox": "pedro-pi",
+      "image": "localhost/example:REPLACE_ME",
+      "policy_path": "~/.pedro-realtime/openshell/example.policy.json",
+      "start_timeout_s": 240,
+      "run_timeout_s": 90
+    }
+  }
+}

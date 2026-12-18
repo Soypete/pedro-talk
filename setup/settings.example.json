@@ -1,0 +1,20 @@
+{
+  "model_url": "http://MODEL-HOST:8000",
+  "model": "qwen3.8-27b",
+  "pi_qwen_url": "https://model.example.com/v1",
+  "pi_qwen_ip": "100.64.0.10",
+  "pi_qwen_profile": "the name of its model profile in Kei",
+  "pi_glm_url": "https://second-model.example.com/v1",
+  "pi_glm_ip": "100.64.0.11",
+  "pi_glm_profile": "the name of its model profile in Kei",
+  "kei_workspace": "your workspace",
+  "pi_agent_id": "00000000-0000-0000-0000-000000000000",
+  "gmail_connector_id": "00000000-0000-0000-0000-000000000000",
+  "service_principal": "sp-pedro-voice",
+  "mic": "MacBook Pro Microphone",
+  "speaker": "External Headphones",
+  "talk_key": "space",
+  "face_assets": "",
+  "image": "localhost/pi-agent-example:demo",
+  "sandbox": "pedro-demo"
+}

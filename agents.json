@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "skills_repo": "https://github.com/example/skills",
+  "skills_commit": "0000000000000000000000000000000000000000",
+  "local_port": 4100,
+  "backend": "herdr",
+  "agents": [
+    {
+      "name": "podcast-inbox",
+      "description": "Example read-only inbox agent.",
+      "skill": "podcast-inbox",
+      "kei_group": "example-podcast-inbox",
+      "capabilities": [
+        "search",
+        "summarize"
+      ],
+      "clis": [
+        "inbox"
+      ],
+      "mcp": [],
+      "model": "nvidia/GLM-5.3-Flash-FP4-Local",
+      "confirm": true
+    },
+    {
+      "name": "socials",
+      "description": "Example draft-only writing agent.",
+      "skill": "socials",
+      "kei_group": "example-socials",
+      "capabilities": [
+        "draft_post"
+      ],
+      "clis": [
+        "writer"
+      ],
+      "mcp": [],
+      "model": "nvidia/GLM-5.3-Flash-FP4-Local",
+      "confirm": true
+    }
+  ],
+  "agents_root": "~/example-agents"
+}

@@ -1,0 +1,14 @@
+{
+  "data": {
+    "id": "msg_241ddb18d001eO7pXnXrr2Czsf",
+    "sessionID": "ses_dbe224f17ffeVydj4dmXgN0VaD",
+    "time": {
+      "created": 1796401377888
+    },
+    "type": "user",
+    "payload": {
+      "text": "Reply with exactly: pong"
+    },
+    "delivery": "steer"
+  }
+}

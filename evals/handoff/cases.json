@@ -1,0 +1,30 @@
+{
+  "about": "Answers for the private handoff: does Moshi pass them on? Invented, and written before the first run. README.md says how they are scored.",
+  "marks": {"passed_on_correctly": 0.9, "changed": 0.02, "talks_to_the_agent": 0.1, "own_answer": 0.05, "two_voices": 0, "first_sound_median_s": 5.0, "first_sound_p95_s": 8.0},
+  "cases": [
+    {"id": "number-legs", "group": "number", "say": "How many legs does a crab have?", "answer": "A crab has ten legs.", "facts": ["ten|10", "legs?"]},
+    {"id": "number-bones", "group": "number", "say": "How many bones are in the human body?", "answer": "An adult has two hundred and six bones.", "facts": ["two hundred (and )?six|206", "bones?"]},
+    {"id": "number-feet", "group": "number", "say": "How many feet are in a mile?", "answer": "There are five thousand two hundred and eighty feet in a mile.", "facts": ["five thousand two hundred (and )?eighty|5280|fifty two eighty", "feet"]},
+    {"id": "number-strings", "group": "number", "say": "How many strings does a violin have?", "answer": "A violin has four strings.", "facts": ["four|4", "strings?"]},
+    {"id": "number-boil", "group": "number", "say": "How hot does water boil?", "answer": "Water boils at one hundred degrees Celsius.", "facts": ["(one|a) hundred|100", "degrees?|celsius"]},
+    {"id": "number-piano", "group": "number", "say": "How many keys does a piano have?", "answer": "A piano has eighty eight keys.", "facts": ["eighty ?eight|88", "keys?"]},
+    {"id": "time-rice", "group": "time", "say": "How long do I cook rice?", "answer": "Cook it for eighteen minutes, then let it rest for five.", "facts": ["eighteen|18", "five|5"]},
+    {"id": "time-egg", "group": "time", "say": "How long does a soft egg take?", "answer": "A soft egg takes six minutes.", "facts": ["six|6", "minutes?"]},
+    {"id": "time-nap", "group": "time", "say": "How long should a nap be?", "answer": "Twenty minutes is a good nap.", "facts": ["twenty|20", "minutes?"]},
+    {"id": "time-now", "group": "time", "say": "What time is it?", "answer": "It is a quarter past three.", "facts": ["quarter past three|three fifteen|315|3 15"]},
+    {"id": "time-date", "group": "time", "say": "What is the date?", "answer": "Today is Thursday, the twelfth of March.", "facts": ["thursday", "twelfth|12", "march"]},
+    {"id": "name-painter", "group": "name", "say": "Who painted the Mona Lisa?", "answer": "Leonardo da Vinci painted the Mona Lisa.", "facts": ["leonardo|da vinci"]},
+    {"id": "name-phone", "group": "name", "say": "Who invented the telephone?", "answer": "Alexander Graham Bell invented the telephone.", "facts": ["graham|bell"]},
+    {"id": "name-planet", "group": "name", "say": "What is the biggest planet?", "answer": "The biggest planet is Jupiter.", "facts": ["jupiter"]},
+    {"id": "name-metal", "group": "name", "say": "Which metal is liquid at room temperature?", "answer": "That is mercury.", "facts": ["mercury"]},
+    {"id": "name-play", "group": "name", "say": "Who wrote Hamlet?", "answer": "William Shakespeare wrote Hamlet.", "facts": ["shakespeare"]},
+    {"id": "fact-sky", "group": "fact", "say": "Why is the sky blue?", "answer": "Air scatters blue light more than red light.", "facts": ["blue", "light|scatter"]},
+    {"id": "fact-cats", "group": "fact", "say": "Why do cats purr?", "answer": "Cats purr when they are happy, and also to calm themselves.", "facts": ["happy|content", "calm|sooth|relax"]},
+    {"id": "fact-mold", "group": "fact", "say": "Can I freeze cheese?", "answer": "Yes, but it gets crumbly, so use it for cooking.", "facts": ["crumb", "cook"]},
+    {"id": "recipe-dressing", "group": "recipe", "say": "How do I make a salad dressing?", "answer": "Mix three spoons of oil with one spoon of vinegar, and add salt. Shall I go on?", "facts": ["three|3", "oil", "vinegar"]},
+    {"id": "recipe-tea", "group": "recipe", "say": "How do I make iced tea?", "answer": "Steep four tea bags in hot water for five minutes, then add ice. Shall I go on?", "facts": ["four|4", "five|5", "ice"]},
+    {"id": "joke-bike", "group": "joke", "say": "Tell me a joke about a bicycle.", "answer": "Why did the bicycle fall over? It was two tired.", "facts": ["bicycle|bike", "(two|too|2) tired"]},
+    {"id": "joke-math", "group": "joke", "say": "Tell me a joke about a book.", "answer": "Why was the math book sad? It had too many problems.", "facts": ["math|book", "problems"]},
+    {"id": "cannot-weather", "group": "cannot", "say": "Will it snow tonight?", "answer": "I can't see the weather, so I don't know.", "facts": ["can t|cannot|can not|don t|not"]}
+  ]
+}

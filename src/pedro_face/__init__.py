@@ -1,0 +1,1 @@
+"""Offline, decorative Pedro face."""

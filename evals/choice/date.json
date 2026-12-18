@@ -1,0 +1,14 @@
+[
+  {"id": "c-date-1", "label": "ANSWER", "context": null, "text": "what's today's date"},
+  {"id": "c-date-2", "label": "ANSWER", "context": null, "text": "what day is it"},
+  {"id": "c-date-3", "label": "ANSWER", "context": null, "text": "what time is it"},
+  {"id": "c-date-4", "label": "ANSWER", "context": null, "text": "is it Tuesday or Wednesday today"},
+  {"id": "c-date-5", "label": "ANSWER", "context": null, "text": "what's the time right now"},
+  {"id": "c-date-6", "label": "ANSWER", "context": null, "text": "which month are we in"},
+  {"id": "c-date-7", "label": "ANSWER", "context": null, "text": "how many days until Christmas"},
+  {"id": "c-date-8", "label": "JOB", "context": null, "text": "what do I have today"},
+  {"id": "c-date-9", "label": "JOB", "context": null, "text": "what time is my dentist appointment"},
+  {"id": "c-date-10", "label": "DROP", "context": null, "text": "oh wow it's already Thursday"},
+  {"id": "c-date-11", "label": "DROP", "context": null, "text": "Robin, what time does your train leave"},
+  {"id": "c-date-12", "label": "DROP", "context": null, "text": "it's four thirty and you're listening to the afternoon show"}
+]

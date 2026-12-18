@@ -1,0 +1,79 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "spark": {
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "http://glm-server:8000/v1"
+      },
+      "models": {
+        "nvidia/GLM-5.3-Flash-FP4-Local": {}
+      }
+    }
+  },
+  "permission": {
+    "*": "deny"
+  },
+  "agent": {
+    "build": {
+      "disable": true
+    },
+    "compaction": {
+      "disable": true
+    },
+    "explore": {
+      "disable": true
+    },
+    "general": {
+      "disable": true
+    },
+    "plan": {
+      "disable": true
+    },
+    "summary": {
+      "disable": true
+    },
+    "title": {
+      "disable": true
+    },
+    "dinner": {
+      "mode": "primary",
+      "description": "Plans dinners from what is in the pantry.",
+      "model": "spark/nvidia/GLM-5.3-Flash-FP4-Local",
+      "prompt": "Use only the dinner skill.",
+      "permission": {
+        "*": "deny",
+        "bash": {
+          "*": "deny",
+          "pantry": "allow",
+          "pantry *": "allow"
+        },
+        "skill": {
+          "*": "deny",
+          "dinner": "allow"
+        }
+      }
+    },
+    "calendar": {
+      "mode": "primary",
+      "description": "Reads and drafts calendar events from ICS files.",
+      "model": "spark/nvidia/GLM-5.3-Flash-FP4-Local",
+      "prompt": "Use only the calendar skill.",
+      "permission": {
+        "*": "deny",
+        "bash": {
+          "*": "deny",
+          "ics": "allow",
+          "ics *": "allow"
+        },
+        "skill": {
+          "*": "deny",
+          "calendar": "allow"
+        }
+      }
+    }
+  },
+  "mcp": {},
+  "autoupdate": false,
+  "share": "disabled"
+}

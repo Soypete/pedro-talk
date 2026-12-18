@@ -1,0 +1,68 @@
+{
+  "data": [
+    {
+      "id": "msg_241ddb86c001Rp7p2u3POFwRmy",
+      "time": {
+        "created": 1796401379436
+      },
+      "type": "idle",
+      "outcome": "succeeded"
+    },
+    {
+      "id": "msg_241ddb267001TGGMWF8kUFnlVT",
+      "time": {
+        "created": 1796401377897,
+        "firstToken": 1796401378689,
+        "streamed": 1796401379425,
+        "completed": 1796401379428
+      },
+      "type": "assistant",
+      "agent": "dinner",
+      "model": {
+        "id": "nvidia/GLM-5.3-Flash-FP4-Local",
+        "providerID": "spark"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "The user wants me to reply with exactly \"pong\". No skill needed, no tools needed. Just a simple reply.",
+          "native": {
+            "reasoningField": "reasoning"
+          },
+          "time": {
+            "created": 1796401378694,
+            "completed": 1796401379418
+          }
+        },
+        {
+          "type": "text",
+          "text": "pong"
+        }
+      ],
+      "finish": "stop",
+      "rawFinish": "stop",
+      "cost": 0,
+      "tokens": {
+        "input": 468,
+        "output": 3,
+        "reasoning": 24,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_241ddb18d001eO7pXnXrr2Czsf",
+      "time": {
+        "created": 1796401377891
+      },
+      "text": "Reply with exactly: pong",
+      "type": "user"
+    }
+  ],
+  "cursor": {
+    "previous": "eyJpZCI6Im1zZ18yNDFkZGI4NmMwMDFScDdwMnUzUE9Gd1JteSIsIm9yZGVyIjoiZGVzYyIsImRpcmVjdGlvbiI6InByZXZpb3VzIn0",
+    "next": "eyJpZCI6Im1zZ18yNDFkZGIxOGQwMDFlTzdwWG5YcnIyQ3pzZiIsIm9yZGVyIjoiZGVzYyIsImRpcmVjdGlvbiI6Im5leHQifQ"
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {"at_ms": 0, "state": "idle", "level": 0},
+  {"at_ms": 1800, "state": "listening", "level": 0},
+  {"at_ms": 3600, "state": "checking", "level": 0},
+  {"at_ms": 5200, "state": "talking", "level": 0.2},
+  {"at_ms": 5400, "state": "talking", "level": 0.8},
+  {"at_ms": 5600, "state": "talking", "level": 0.3},
+  {"at_ms": 5800, "state": "talking", "level": 0.9},
+  {"at_ms": 6000, "state": "talking", "level": 0.2},
+  {"at_ms": 6200, "state": "checking", "level": 0},
+  {"at_ms": 7500, "state": "idle", "level": 0}
+]
