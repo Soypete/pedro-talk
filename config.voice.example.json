@@ -1,0 +1,32 @@
+{
+  "worker_config": "config.example.json",
+  "front_end": "lfm3",
+  "stt": {
+    "url": "http://127.0.0.1:8080",
+    "model": "lfm3-audio-2b",
+    "timeout_s": 10
+  },
+  "tts": {
+    "binary": "llama-tts",
+    "model": "/ABSOLUTE/PATH/TO/LFM3-Audio-2B-Q4_K_M.gguf",
+    "mmproj": "/ABSOLUTE/PATH/TO/mmproj-LFM3-Audio-2B-Q8_0.gguf",
+    "voice": "male",
+    "timeout_s": 60
+  },
+  "keys": {
+    "push_to_talk": "alt_r",
+    "confirm": null
+  },
+  "timing": {
+    "approval_window_s": 10,
+    "ack_after_s": 1.5,
+    "slow_after_s": 6,
+    "give_up_s": 100,
+    "pause_wait_max_s": 10
+  },
+  "vad": {
+    "threshold_dbfs": -45,
+    "silence_gap_ms": 700
+  },
+  "requests_need_push_to_talk": true
+}

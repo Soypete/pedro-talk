@@ -25,6 +25,16 @@
       "seed": 42
     }
   },
+  "routing": {
+    "send_or_drop": true,
+    "one_voice": true
+  },
+  "assistant": {
+    "openshell_config": "~/.pedro-realtime/openshell.json",
+    "agent": "example",
+    "drafts_dir": "~/.pedro-realtime/drafts",
+    "deadline_s": 95
+  },
   "identity": {
     "user_id": "owner",
     "source": "pedro-realtime"
@@ -33,14 +43,5 @@
     "socket_path": null,
     "timeout_s": 5
   },
-  "queue_size": 8,
-  "routing": {
-    "send_or_drop": true
-  },
-  "assistant": {
-    "openshell_config": "~/.pedro-realtime/openshell.json",
-    "agent": "example",
-    "drafts_dir": "~/.pedro-realtime/drafts",
-    "deadline_s": 95
-  }
+  "queue_size": 8
 }

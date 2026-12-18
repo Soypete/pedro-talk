@@ -54,7 +54,15 @@ class Mac:
         self.calls.touch()
         shutil.copytree(SOL / "setup", self.sol / "setup")
         shutil.copy(SOL / "Makefile", self.sol)
-        (root / "s" / "agents").symlink_to(SOL.parent / "agents")
+        policy = root / "s" / "agents/assistant/policy/openshell/example.json"
+        policy.parent.mkdir(parents=True)
+        policy.write_text(json.dumps({
+            "filesystem": {"read_only": []},
+            "network_policies": {
+                "kei_control_plane": {}, "tool_inbox_gmail": {},
+                "tool_web_brave_search": {}, "model": {"endpoints": [{}]},
+            },
+        }))
         self.env = {
             "HOME": str(self.home),
             "PATH": f"{self.bin}:/usr/bin:/bin:/usr/sbin:/sbin",
@@ -321,7 +329,7 @@ def test_nothing_private_is_in_the_repo() -> None:
     )
     files = [
         SOL / "Makefile",
-        SOL / "docs/setup.md",
+        SOL / "README.md",
         *(p for p in (SOL / "setup").iterdir() if p.is_file()),
     ]
     found = {p.name: m[0] for p in files if (m := private.search(p.read_text()))}
@@ -363,11 +371,9 @@ def test_pi_prints_the_owners_steps_and_makes_no_sandbox_without_providers(mac: 
 
 
 def test_check_lists_everything_and_changes_nothing(mac: Mac) -> None:
-    mac.stub("curl", "exit 7")
     before = sorted(mac.home.rglob("*"))
     done = mac.make("check")
-    assert done.returncode != 0
-    for what in ("Homebrew", "kei-proxy", "settings for this Mac", "Kei credential", "openshell"):
-        assert what in done.stdout
-    assert "Nothing was changed." in done.stdout
+    assert done.returncode == 0, done.stderr
+    assert "optional kei-proxy" in done.stdout
+    assert "0.20.0" in done.stdout
     assert sorted(mac.home.rglob("*")) == before

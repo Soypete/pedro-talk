@@ -1,0 +1,37 @@
+{
+  "utterance_socket": "~/.pedro-realtime/run/bridge.sock",
+  "result_socket": "~/.pedro-realtime/run/results.sock",
+  "audit_log": "~/.pedro-realtime/audit/worker.jsonl",
+  "transcript_log": "~/.pedro-realtime/logs/conversation.jsonl",
+  "state_db": "~/.pedro-realtime/state/pedro.sqlite3",
+  "schedule_tick_s": 30,
+  "mail": {
+    "live": false,
+    "fixture_dir": "fixtures/mailbox"
+  },
+  "calendar_ics": "fixtures/calendar.ics",
+  "model": {
+    "base_url": "http://127.0.0.1:8081",
+    "model": "qwen3.8-27b",
+    "timeout_s": 30,
+    "max_tokens": 256,
+    "allow_remote": false,
+    "thinking": false,
+    "sampling": {
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20,
+      "presence_penalty": 0,
+      "seed": 42
+    }
+  },
+  "identity": {
+    "user_id": "owner",
+    "source": "pedro-realtime"
+  },
+  "kei": {
+    "socket_path": null,
+    "timeout_s": 5
+  },
+  "queue_size": 8
+}

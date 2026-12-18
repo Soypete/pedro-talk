@@ -25,15 +25,6 @@
       "seed": 42
     }
   },
-  "identity": {
-    "user_id": "owner",
-    "source": "pedro-realtime"
-  },
-  "kei": {
-    "socket_path": null,
-    "timeout_s": 5
-  },
-  "queue_size": 8,
   "routing": {
     "send_or_drop": true
   },
@@ -42,5 +33,14 @@
     "agent": "example",
     "drafts_dir": "~/.pedro-realtime/drafts",
     "deadline_s": 95
-  }
+  },
+  "identity": {
+    "user_id": "owner",
+    "source": "pedro-realtime"
+  },
+  "kei": {
+    "socket_path": null,
+    "timeout_s": 5
+  },
+  "queue_size": 8
 }

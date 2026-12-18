@@ -25,6 +25,9 @@
       "seed": 42
     }
   },
+  "routing": {
+    "send_or_drop": true
+  },
   "identity": {
     "user_id": "owner",
     "source": "pedro-realtime"
@@ -33,8 +36,5 @@
     "socket_path": null,
     "timeout_s": 5
   },
-  "queue_size": 8,
-  "routing": {
-    "send_or_drop": true
-  }
+  "queue_size": 8
 }

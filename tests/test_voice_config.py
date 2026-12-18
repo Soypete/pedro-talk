@@ -119,8 +119,8 @@ def test_requests_need_the_talk_key_unless_the_owner_turns_it_off(root: Path) ->
 def test_examples_check_cleanly(capsys: pytest.CaptureFixture[str]) -> None:
     for name, host in [
         ("config.voice.example.json", "127.0.0.1"),  # the default: the brain on this Mac
-        ("config.voice.pedrogpt.example.json", "pedrogpt"),  # fallback: a GPU server
-        ("config.voice.spark-glm.example.json", "glm-server"),  # fallback: GLM on a cluster
+        ("config.voice.pedrogpt.example.json", "127.0.0.1"),  # fallback: a GPU server
+        ("config.voice.spark-glm.example.json", "127.0.0.1"),  # fallback: GLM on a cluster
     ]:
         assert main(["--config", str(HERE / name), "--check"]) == 0
         assert json.loads(capsys.readouterr().out)["brain_host"] == host
@@ -135,6 +135,7 @@ def test_moshi_mode_is_a_seam_not_built(capsys: pytest.CaptureFixture[str]) -> N
 def test_a_hosted_brain_refuses_to_start(root: Path, capsys: pytest.CaptureFixture[str]) -> None:
     worker = json.loads((HERE / "config.pedrogpt.example.json").read_text())
     worker["model"]["base_url"] = "https://api.openai.com"
+    worker["model"]["allow_remote"] = True
     write(root / "worker.json", worker)
     voice = write(root / "voice.json", {"worker_config": "worker.json"})
     assert main(["--config", str(voice), "--check"]) == 2

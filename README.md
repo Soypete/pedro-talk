@@ -18,7 +18,7 @@ Live voice additionally needs the optional `live` Python dependencies, a microph
 
 ## Not included yet
 
-The Pi assistant project, its sandbox image and its image build are not included. The fixture does not start them. Setup scripts inherited from the tutorial include integration-oriented commands that have not been verified for this standalone release.
+The Pi assistant project, its sandbox image and its image build are not included. The fixture does not start them. The excluded image tests are listed in [REMOVED_TESTS.md](REMOVED_TESTS.md). Setup scripts inherited from the tutorial include integration-oriented commands that have not been verified for this standalone release.
 
 ## Project
 

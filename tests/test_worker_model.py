@@ -156,13 +156,13 @@ def test_sampling_is_bounded_and_closed(sampling: dict[str, object]) -> None:
 @pytest.mark.parametrize(
     ("name", "model", "host"),
     [
-        ("config.pedrogpt.example.json", "qwen3.8-27b", "pedrogpt"),
-        ("config.spark-glm.example.json", "nvidia/GLM-5.3-Flash-FP4-Local", "glm-server"),
+        ("config.pedrogpt.example.json", "qwen3.8-27b", "127.0.0.1"),
+        ("config.spark-glm.example.json", "nvidia/GLM-5.3-Flash-FP4-Local", "127.0.0.1"),
     ],
 )
 def test_backend_examples_load_with_thinking_off(name: str, model: str, host: str) -> None:
     cfg = WorkerConfig.load(EXAMPLE.parent / name)
-    assert (cfg.model.model, cfg.model.allow_remote, cfg.model.thinking) == (model, True, False)
-    assert cfg.model.base_url == f"http://{host}:8000"
+    assert (cfg.model.model, cfg.model.allow_remote, cfg.model.thinking) == (model, False, False)
+    assert cfg.model.base_url == f"http://{host}:8081"
     assert cfg.calendar_ics is not None
     assert cfg.calendar_ics.name == "calendar.ics"
