@@ -48,7 +48,7 @@ CALL_TIMEOUT_S = 240
 
 EVALS = Path(__file__).resolve().parents[1]
 PROFILES = EVALS / "model-profiles.yaml"
-AGENTWARE = Path(os.environ.get("AGENTWARE_PYTHON_SRC", Path.home() / "code/haikei/agentware/python/src"))
+AGENTWARE = os.environ.get("AGENTWARE_PYTHON_SRC", "")
 BY_ID = {case.id: case for case in ALL}
 RUN_LINE = re.compile(r"  \.\.\. (\S+) \(repeat (\d+)/\d+\): (pass|fail|error) in (\d+)ms")
 
@@ -95,6 +95,9 @@ def seeds(profile: dict[str, Any]) -> list[int | None]:
 
 
 def run(name: str, raw: Path, out: Path, stop_at: datetime, which: str = "first") -> int:
+    if not os.path.isdir(AGENTWARE):
+        print("set AGENTWARE_PYTHON_SRC to the python/src folder of an Agentware checkout", file=sys.stderr)
+        return 2
     import yaml
 
     profile = yaml.safe_load(PROFILES.read_text())["profiles"][name]
@@ -144,7 +147,7 @@ def _supervise(name: str, raw: Path, stop_at: datetime, which: str) -> str:
     ]
     reasons: list[str] = []
     process = subprocess.Popen(
-        command, env=os.environ | {"PYTHONPATH": str(AGENTWARE)},
+        command, env=os.environ | {"PYTHONPATH": AGENTWARE},
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
     )
 

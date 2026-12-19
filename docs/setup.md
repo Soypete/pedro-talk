@@ -147,7 +147,7 @@ It asks for the model servers, the Kei names and ids, the microphone and the spe
 
 ## 6. Pi
 
-Pi's image is built from [agents/assistant](../agents/assistant/README.md) and two checkouts in `~/code/haikei`: [kei-connector-runtime](https://github.com/HaikeiLabs/kei-connector-runtime) (for kei-proxy 0.16.1) and `kei-lime-pi` (not public yet). If yours are elsewhere, set `KEI_CONNECTOR_RUNTIME` and `KEI_LIME_PI` to their folders. Its kei-proxy must be 0.16.1 or newer: 0.16.0 can't read Gmail (it looks up your Google login under the wrong name and says `credential_not_connected`).
+Pi's image is built from [agents/assistant](../agents/assistant/README.md) and two checkouts: [kei-connector-runtime](https://github.com/HaikeiLabs/kei-connector-runtime) (for kei-proxy 0.16.1) and `kei-lime-pi` (not public yet). Before `make pi`, set `KEI_CONNECTOR_RUNTIME` and `KEI_LIME_PI` to their folders. Its kei-proxy must be 0.16.1 or newer: 0.16.0 can't read Gmail (it looks up your Google login under the wrong name and says `credential_not_connected`).
 
 ```bash
 make pi

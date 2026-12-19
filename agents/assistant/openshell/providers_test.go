@@ -92,10 +92,9 @@ var uncalled = map[string]bool{
 // covered by a rule unless no command calls it. Needs a kei-connector-runtime
 // checkout (private).
 func TestKeiRuntimeProfileCoversKeiProxy(t *testing.T) {
-	home, _ := os.UserHomeDir()
 	repo := os.Getenv("KEI_CONNECTOR_RUNTIME")
 	if repo == "" {
-		repo = filepath.Join(home, "code", "haikei", "kei-connector-runtime")
+		t.Skip("set KEI_CONNECTOR_RUNTIME to a kei-connector-runtime checkout")
 	}
 	tag := os.Getenv("KEI_PROXY_REV")
 	if tag == "" {

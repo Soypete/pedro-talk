@@ -155,8 +155,7 @@ func manifestChecker(t *testing.T) string {
 	t.Helper()
 	repo := os.Getenv("KEI_CONNECTOR_RUNTIME")
 	if repo == "" {
-		home, _ := os.UserHomeDir()
-		repo = filepath.Join(home, "code", "haikei", "kei-connector-runtime")
+		t.Skip("set KEI_CONNECTOR_RUNTIME to a kei-connector-runtime checkout to run the manifest checks")
 	}
 	if _, err := os.Stat(filepath.Join(repo, ".git")); err != nil {
 		t.Skip("no kei-connector-runtime checkout; set KEI_CONNECTOR_RUNTIME to run the manifest checks")

@@ -24,7 +24,8 @@
 //   - auth_type none: the literal placeholder "kei-no-auth" (Pi needs a value
 //     to list the model; the endpoint is expected to ignore it).
 //   - auth_type api_key: never a key. The socket's deprecated key (credential,
-//     api_key) is refused (ADR-051). Pi gets a "!command" that reads the
+//     api_key) is refused, because a model key
+//     must never pass through this program. Pi gets a "!command" that reads the
 //     profile's secret_ref with the operator's own cloud identity when it needs
 //     the key: aws secretsmanager, az keyvault or gcloud secrets. The key is
 //     never in Pi's environment or in any file.
@@ -343,7 +344,8 @@ func validate(body []byte, c config) (*modelConfig, error) {
 	default:
 		return nil, refuse("kei_unavailable", "unknown status")
 	}
-	// ADR-051: a key from the socket is never used. kei-proxy 0.9.1 and the
+	// A model key must never pass through this program, so a key from the
+	// socket is refused and never used. kei-proxy 0.9.1 and the
 	// compatibility window send it; start kei-proxy with
 	// KEI_PROXY_MODEL_CREDENTIAL_IN_LISTINGS=false (start-kei-proxy.sh does).
 	if (mc.Credential != nil && *mc.Credential != "") || mc.APIKey != nil {

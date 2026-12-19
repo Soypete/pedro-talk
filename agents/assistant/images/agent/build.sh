@@ -8,9 +8,9 @@
 # resolve, into a staged module cache the build reads as a file:// GOPROXY;
 # go.sum still verifies every module. Not `go mod vendor`: on a
 # case-insensitive filesystem vendor/github.com/HaikeiLabs and
-# vendor/github.com/haikeilabs collide.), and checkouts of kei-connector-runtime and kei-lime-pi:
-#   KEI_CONNECTOR_RUNTIME  (default ~/code/haikei/kei-connector-runtime)
-#   KEI_LIME_PI            (default ~/code/haikei/kei-lime-pi)
+# vendor/github.com/haikeilabs collide.), and two checkouts, named by environment variables (no default):
+#   KEI_CONNECTOR_RUNTIME  the folder of kei-connector-runtime
+#   KEI_LIME_PI            the folder of kei-lime-pi (not public yet)
 # Pins (override only to move a pin on purpose):
 #   KEI_PROXY_REV, KEI_PROXY_VERSION  KEI_LIME_PI_REV=a31beab
 # kei-proxy must be 0.16.1 or newer: 0.16.0 looks up the owner's Gmail login under the wrong name
@@ -25,8 +25,8 @@ set -euo pipefail
 
 here=$(cd "$(dirname "$0")" && pwd -P)
 template=$(cd "$here/../.." && pwd -P)
-runtime_repo=${KEI_CONNECTOR_RUNTIME:-$HOME/code/haikei/kei-connector-runtime}
-lime_repo=${KEI_LIME_PI:-$HOME/code/haikei/kei-lime-pi}
+runtime_repo=${KEI_CONNECTOR_RUNTIME:-}
+lime_repo=${KEI_LIME_PI:-}
 proxy_rev=${KEI_PROXY_REV:-proxy-v0.16.1}
 proxy_version=${KEI_PROXY_VERSION:-0.16.1}
 lime_rev=${KEI_LIME_PI_REV:-a31beab}
@@ -45,6 +45,8 @@ while [ $# -gt 0 ]; do
 	*) die "unknown argument $1" ;;
 	esac
 done
+[ -n "$runtime_repo" ] || die "set KEI_CONNECTOR_RUNTIME to your kei-connector-runtime checkout"
+[ -n "$lime_repo" ] || die "set KEI_LIME_PI to your kei-lime-pi checkout (not public yet)"
 [ -f "$agent/agent.json" ] || die "$agent has no agent.json"
 [ -f "$agent/policy/kei-tools.json" ] || die "$agent has no policy/kei-tools.json (use {\"schema\":\"kei.tool-manifest/v3\",\"tools\":[]} for none)"
 id=$(sed -n 's/^[[:space:]]*"id"[[:space:]]*:[[:space:]]*"\([a-z][a-z0-9-]*\)".*/\1/p' "$agent/agent.json" | head -1)

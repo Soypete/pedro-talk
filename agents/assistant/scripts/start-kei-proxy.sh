@@ -24,7 +24,8 @@
 #   KEI_PROXY_MODEL_CREDENTIAL_IN_LISTINGS=false
 #                                     (GET /v1/model-config names an api_key
 #                                      profile's secret_ref and never carries
-#                                      the key, ADR-051; resolve-model.sh
+#                                      the key, because a model key must not
+#                                      pass through Pi; resolve-model.sh
 #                                      refuses a response with a key. kei-proxy
 #                                      0.9.1 ignores this and sends the key.)
 # Refuses to start if a live kei-proxy already answers on the socket. Prints
