@@ -6,7 +6,7 @@ Follow the steps in order. `make check` shows what is still missing at any time 
 
 **Where it runs.** On Macs with Apple silicon. Linux and Windows are not supported. The talk key uses macOS's Input Monitoring and window list, the microphone and key checks ask macOS for its permissions, and the scripts use Homebrew and macOS's own tools. Audio (PortAudio) and the face window (Tk) exist on other systems too, but we have tried them only on macOS.
 
-**What has been tried.** On one Mac that already had the programs, `make check`, `make lfm` (with a full download) and `make lfm-start` ran for real. No one has followed this page on an empty Mac or with an empty Kei account yet. The Kei commands are from the help of `kei` 0.7.0.
+**What has been tried.** On one Mac that already had the programs, `make check`, `make lfm` (with a full download) and `make lfm-start` ran for real. No one has followed this page on an empty Mac or with an empty Kei account yet. The Kei commands and their options were checked against the help of `kei` 0.10.3.
 
 ## What you need
 
@@ -32,7 +32,7 @@ brew install nvidia/openshell/openshell && brew services start openshell
 XDG_CONFIG_HOME=~/.config openshell gateway add https://localhost:17670 --local --name openshell
 ```
 
-`~/.local/bin` must be in your `PATH`. OpenShell must be exactly 0.1.11, because the Python package is pinned to it. Then run:
+`~/.local/bin` must be in your `PATH`. You need `kei` 0.8.0 and `kei-proxy` 0.17.0, or newer. OpenShell must be exactly 0.1.12, because the Python package is pinned to it. Then run:
 
 ```bash
 make check

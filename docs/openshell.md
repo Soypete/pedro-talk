@@ -18,7 +18,8 @@ result = driver.run("assistant", request)  # AssistantRequest -> AssistantResult
 
 ## Install
 
-The SDK is an optional extra, pinned to `openshell==0.1.11` (the local gateway's version):
+The SDK is an optional extra, pinned to `openshell==0.1.12`. Use the same version of the
+gateway. This repository has not checked 0.1.12 against a live gateway:
 
 ```sh
 uv sync --extra openshell

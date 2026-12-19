@@ -32,7 +32,7 @@ already ran. The model call is cancelled when the time budget runs out.
    that fits, or in "..." when there is none). Without speakable text, the worker-written
    read results are spoken.
    A closing think tag with no opening one (qwen3.8-27b with thinking off) makes
-   everything before it reasoning (Agentware 0.20's `implicit_open`). A second
+   everything before it reasoning (Agentware 0.21's `implicit_open`). A second
    stray close, or an opening tag that never closes, leaves nothing to speak; a
    tool call in such a reply is refused (`malformed_reasoning`). A tool call written inside reasoning is not a
    call. With nothing at all to say, the result is `no_action` with no text and
@@ -253,7 +253,7 @@ reasoning text.
 
 ## Agentware guardrails
 
-From `haikeilabs.agentware.middleware.guardrails` 0.20.0 (`pedro_worker/guardrails.py`):
+From `haikeilabs.agentware.middleware.guardrails` 0.21.0 (`pedro_worker/guardrails.py`):
 
 - `ResponseValidator.validate_tool_calls`: a call to a tool outside the catalog
   gets Agentware's `unknown_tool_nudge`, and the loop asks again.

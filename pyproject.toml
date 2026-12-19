@@ -6,8 +6,8 @@ description = "A local voice app and offline fixture"
 requires-python = ">=3.12"
 dependencies = [
     "websockets>=15,<18",
-    "haikeilabs-agentware==0.20.0",
-    "httpx>=0.27,<0.29",
+    "haikeilabs-agentware==0.21.0",
+    "httpx>=0.27,<0.30",
     "pydantic>=2.9,<3",
     "sphn>=0.2.1,<0.3",
     "numpy>=2,<3",
@@ -19,10 +19,9 @@ live = [
     "sounddevice>=0.5,<0.6",
     "pynput>=1.7,<2",
 ]
-# The OpenShell sandbox backend (pedro_agents.openshell). Pinned to the local gateway's
-# version (0.1.11); offline tests use a fake client and never import it.
+# The optional OpenShell sandbox SDK; live gateway compatibility is not checked here.
 openshell = [
-    "openshell==0.1.11",
+    "openshell==0.1.12",
 ]
 
 [project.scripts]
@@ -48,12 +47,11 @@ build-backend = "hatchling.build"
 packages = ["src/pedro_protocol", "src/pedro_bridge", "src/pedro_worker", "src/pedro_voice", "src/pedro_agents", "src/pedro_face"]
 
 [tool.uv]
-# Resolve only releases at least two weeks old when the lock was made.
+# Global age cutoff; the package exceptions below admit the pinned releases.
 exclude-newer = "2026-10-21T00:00:00Z"
-# Agentware is the owner's own SDK; 0.20.0 (2026-12-04) is the newest on PyPI. It pins
-# haikeilabs-connector-contracts 0.21.1 (2026-11-25), also the owner's.
-# openshell 0.1.11 (2026-12-01) matches the local OpenShell gateway 0.1.11.
-exclude-newer-package = { haikeilabs-agentware = "2026-12-05T00:00:00Z", haikeilabs-connector-contracts = "2026-11-26T00:00:00Z", openshell = "2026-12-02T00:00:00Z" }
+# Agentware 0.21.0 pins connector-contracts 0.22.0.
+# OpenShell 0.1.12 is the pinned optional SDK.
+exclude-newer-package = { haikeilabs-agentware = "2026-12-15T00:00:00Z", haikeilabs-connector-contracts = "2026-12-02T00:00:00Z", openshell = "2026-12-10T00:00:00Z" }
 
 [tool.ruff]
 extend-exclude = ["client/moshi"]  # Kyutai's files, unchanged

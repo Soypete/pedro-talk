@@ -31,7 +31,7 @@ tools/bin/web-real --source fixture search --query "Port Avel weather"
 
 ## Set it up
 
-You need a Kei account with a Gmail connector, an OpenShell gateway (0.1.11),
+You need a Kei account with a Gmail connector, an OpenShell gateway (0.1.12),
 podman, the `kei` and `openshell` commands, a Brave Search API key, and checkouts of
 `kei-connector-runtime` and `kei-lime-pi` (`images/agent/build.sh` says where it looks
 for them). `kei-lime-pi`, the Pi extension that sends each tool call to Kei, is not public

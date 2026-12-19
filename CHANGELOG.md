@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Extract the voice agent and its offline fixture from the tutorial.
+- Update Agentware to 0.21.0. The optional Kei setup now needs kei-proxy 0.17.0 and kei 0.8.0 or later, and the worker registers a `kei.tool-manifest/v4` manifest.
 - Add the docs on how the tool loop, hand-offs, sandboxes and face work.
 - Add the live setup guide, the eval guides and the result summaries.
 - Add Pi, the assistant, with its evals. Its image uses kei-proxy 0.16.1, the first release that reads Gmail.
