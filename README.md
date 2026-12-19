@@ -16,6 +16,13 @@ The locked packages are downloaded from public PyPI. The fixture uses synthetic 
 
 Live voice has been tested by the maintainer on a MacBook; the automated tests and the offline demo use scripted speech and do not cover it. Live voice needs the optional `live` Python dependencies, a microphone, speech models and a compatible local model server. The sample agent registry is a placeholder and cannot dispatch real agents without configuration. Kei authorization is optional. Public kei-proxy 0.20.0 was downloaded without credentials, but has not been tested with this app.
 
+## How it works
+
+- [The bounded tool loop](docs/tool-loop.md): how the worker runs tools for one request, and its limits.
+- [What decides a hand-off](docs/delegation-checks.md): the checks between a request and another agent.
+- [OpenShell sandboxes](docs/openshell.md): how a request reaches the assistant's sandbox.
+- [Pedro's face](docs/pedro-face.md): the face window, and running Pedro by hand.
+
 ## Not included yet
 
 The Pi assistant project, its sandbox image and its image build are not included. The fixture does not start them. The excluded image tests are listed in [REMOVED_TESTS.md](REMOVED_TESTS.md). Setup scripts inherited from the tutorial include integration-oriented commands that have not been verified for this standalone release.
