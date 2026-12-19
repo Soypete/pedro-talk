@@ -6,7 +6,7 @@ pedro-talk is a local voice agent for a Mac. You talk, and it answers out loud. 
 
 ### Offline quick start
 
-Try it without a microphone, model or account. You need an Apple silicon Mac, git and [uv](https://docs.astral.sh/uv/getting-started/installation/). uv uses Python 3.12, and downloads it if you don't have it.
+Try it without a microphone, model or account. You need any Mac, git and [uv](https://docs.astral.sh/uv/getting-started/installation/). uv uses Python 3.12, and downloads it if you don't have it. The demo loads no model, so a 16 GB Mac is enough. An Intel Mac [needs Rust](#models) to install it.
 
 ```sh
 git clone https://github.com/Soypete/pedro-talk.git
@@ -42,7 +42,7 @@ This is the shortest path to live voice. You need:
 | Mac | Apple silicon, with a microphone. Sit at it: SSH gives no microphone or talk key |
 | Programs | [Homebrew](https://brew.sh) and uv. `make lfm` installs llama.cpp |
 | Speech model | LFM3-Audio-2B, a 1.6 GB download. It listens and speaks |
-| Language model | Qwen 3.8 27B, a 17.7 GB file. It needs clearly more free memory than that, on this Mac or on another machine of yours |
+| Language model | Qwen 3.8 27B, a 17.7 GB file. It runs on this Mac only with 32 GB or more. Otherwise use [another machine](#models) |
 
 **1. Install and start speech.** Run this in the checkout. `make lfm` ends with a test that prints `LFM3 works.` Skip its hint to run `make config`, which is for the full setup.
 
@@ -51,7 +51,7 @@ make lfm
 make lfm-start
 ```
 
-**2. Start the language model** in a second terminal. Any OpenAI-compatible server with tool calls can work, but this is the model that the app was tuned with. This exact command [has not been verified](evals/README.md#qwen-38-27b).
+**2. Start the language model** in a second terminal, or on [another machine](#models). Any OpenAI-compatible server with tool calls can work, but this is the model that the app was tuned with. This exact command [has not been verified](evals/README.md#qwen-38-27b).
 
 ```sh
 llama serve -hf unsloth/Qwen3.8-27B-GGUF -hff Qwen3.8-27B-UD-Q4_K_XL.gguf --no-mmproj \
@@ -109,6 +109,32 @@ make demo-gmail   # your real Gmail, read only; asks first
 ```
 
 Hold the space bar while you talk. Ctrl-C stops Pedro. `make` alone lists everything.
+
+## Models
+
+Live voice needs two models. Pedro was tuned and tested with these:
+
+| Job | Model | Size | Where it can run |
+|---|---|---|---|
+| Ears and voice: speech to text, and Pedro's speech | [LFM3-Audio-2B](https://huggingface.co/LiquidAI/LFM3-Audio-2B-GGUF) from Liquid AI, with llama.cpp | 1.6 GB | On the Mac; `make lfm` installs it. Tested on Apple silicon. llama.cpp also runs on Intel Macs, but LFM3 has not been tried there and may be too slow to talk with |
+| The brain: decides, and calls tools | [Qwen 3.8 27B](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF), on an OpenAI-compatible server with tool calls (llama.cpp or vLLM) | 17.7 GB | On the Mac only with clearly more free memory than that, so Apple silicon with 32 GB or more (not tried here). Otherwise on another machine |
+
+**On an Intel Mac** (for example a 2019 MacBook Pro), the offline quick start and the tests load no model, so they should work, but nobody has tried them. `uv sync` must build two packages (`sphn` and `cryptography`) from source there, which needs [Rust](https://rustup.rs) and may need OpenSSL. Live voice has not been tried on Intel: Qwen 27B is too big to run there, and LFM3 would run on the CPU, which may be too slow to talk with.
+
+**A remote model** is the way for a 16 GB Mac or an Intel Mac. Run Qwen on a machine with enough memory (a Linux PC with a GPU, or a Mac with 32 GB or more), for example with llama.cpp. Then give it an HTTPS name with [Tailscale](https://tailscale.com), with both machines in one tailnet:
+
+```sh
+# on the model machine
+llama serve -hf unsloth/Qwen3.8-27B-GGUF -hff Qwen3.8-27B-UD-Q4_K_XL.gguf --no-mmproj \
+  --alias qwen3.8-27b --jinja -c 16384 --host 127.0.0.1 --port 8000
+tailscale serve --bg 8000      # prints its address: https://NAME.TAILNET.ts.net
+```
+
+This command has not been tried as written; the runs here used a llama.cpp server with the same model file. For the [short path](#talk-to-it), put the address in `model.base_url` in `worker.json` and set `model.allow_remote` to `true`. For the [full setup](#full-setup-with-pi), `make config` asks for it. Pedro and Pi can both use `https://NAME.TAILNET.ts.net`, and Pi needs HTTPS, because it runs in a sandbox. If the machine's tailnet address changes, enter the new one the same way.
+
+There is no setting for an API key yet, so hosted model APIs that need one don't work.
+
+[docs/setup.md](docs/setup.md#2-the-model-server) has more, and [evals/README.md](evals/README.md#the-models) lists every model with its license.
 
 ## Architecture
 
