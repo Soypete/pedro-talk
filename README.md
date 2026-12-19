@@ -16,6 +16,10 @@ The locked packages are downloaded from public PyPI. The fixture uses synthetic 
 
 Live voice has been tested by the maintainer on a MacBook; the automated tests and the offline demo use scripted speech and do not cover it. Live voice needs the optional `live` Python dependencies, a microphone, speech models and a compatible local model server. The sample agent registry is a placeholder and cannot dispatch real agents without configuration. Kei authorization is optional. Public kei-proxy 0.20.0 was downloaded without credentials, but has not been tested with this app.
 
+## Live setup
+
+[docs/setup.md](docs/setup.md) sets up live voice on a Mac, step by step. [evals/README.md](evals/README.md) runs the evals and shows their results.
+
 ## How it works
 
 - [The bounded tool loop](docs/tool-loop.md): how the worker runs tools for one request, and its limits.
