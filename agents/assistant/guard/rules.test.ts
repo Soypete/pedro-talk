@@ -58,7 +58,7 @@ const ctx = { root, toolIds: ["inbox"] };
 const bash = (command: unknown) => decide({ tool: "bash", input: { command } }, ctx);
 const file = (tool: string, path: unknown) => decide({ tool, input: { path } }, ctx);
 
-const NOT_ALLOWED = { block: true, reason: "guard: command not allowed" };
+const NOT_ALLOWED = { block: true, reason: REASON.command };
 const OUTSIDE = { block: true, reason: "guard: read not allowed" };
 const NOT_OUT = { block: true, reason: "guard: write outside out/" };
 const TOOL = { block: true, reason: "guard: tool not allowed" };
@@ -81,6 +81,15 @@ test("blocks inboxx and inbox.sh (exact token)", () => {
   assert.deepEqual(bash("/bin/inbox search"), NOT_ALLOWED);
   assert.deepEqual(bash('"inbox" search'), NOT_ALLOWED);
   assert.deepEqual(bash("FOO=1 inbox search"), NOT_ALLOWED);
+});
+
+test("refuses cd before a tool, and the refusal says how to run it instead", () => {
+  const r = bash('cd /sandbox/runs/r-0f0a4f723eef && inbox search --query "x" --limit 10');
+  assert.deepEqual(r, NOT_ALLOWED);
+  assert.deepEqual(bash("cd /sandbox/runs/r-0f0a4f723eef"), NOT_ALLOWED);
+  assert.ok(r?.reason.startsWith("guard: command not allowed"));
+  assert.match(r!.reason, /by itself/);
+  assert.match(r!.reason, /no cd/);
 });
 
 test("blocks newline-separated second command", () => {
