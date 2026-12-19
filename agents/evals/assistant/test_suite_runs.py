@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_suite  # noqa: E402
 import check_results  # noqa: E402
 from cases import ALL, RUN_ID, SETS  # noqa: E402
-from test_assistant_evals import AGENTWARE, result  # noqa: E402
+from test_assistant_evals import AGENTWARE, NO_AGENTWARE, result  # noqa: E402
 
 PODCAST = 'inbox search --query "podcast" --since-days 7 --limit 10'
 RENEWAL = 'inbox search --query "renewal" --since-days 7 --limit 10'
@@ -150,8 +150,8 @@ class Stub(BaseHTTPRequestHandler):
 
 @pytest.mark.parametrize("which", SETS)
 def test_every_case_can_pass_both_graders(tmp_path, capsys, which) -> None:
-    if not AGENTWARE.is_dir():
-        pytest.skip("no agentware checkout; set AGENTWARE_PYTHON_SRC")
+    if not os.path.isdir(AGENTWARE):
+        pytest.skip(NO_AGENTWARE)
     server = HTTPServer(("127.0.0.1", 0), Stub)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     profiles = tmp_path / "profiles.yaml"
@@ -162,7 +162,7 @@ def test_every_case_can_pass_both_graders(tmp_path, capsys, which) -> None:
             [sys.executable, str(Path(__file__).with_name("agentware_runner.py")), "--suite", str(build_suite.SUITES[which]),
              "--model-profile", "stub", "--profiles", str(profiles), "--out", str(tmp_path / "out"),
              "--jobs", "1", "--threshold", "1", "--repeats", "1", "--transcripts", str(transcripts)],
-            env=os.environ | {"PYTHONPATH": str(AGENTWARE),
+            env=os.environ | {"PYTHONPATH": AGENTWARE,
                               "STUB_URL": f"http://127.0.0.1:{server.server_port}/v1"},
             capture_output=True, text=True, timeout=120, check=False,
         )

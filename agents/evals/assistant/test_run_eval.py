@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import stat
 import sys
 import threading
@@ -16,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_suite  # noqa: E402
 import run_eval  # noqa: E402
 from cases import CASES, HELD_OUT  # noqa: E402
-from test_assistant_evals import AGENTWARE  # noqa: E402
+from test_assistant_evals import AGENTWARE, NO_AGENTWARE  # noqa: E402
 from test_suite_runs import Stub  # noqa: E402
 
 TOTAL = 3 * len(CASES)
@@ -24,8 +25,8 @@ TOTAL = 3 * len(CASES)
 
 @pytest.fixture
 def go(tmp_path, monkeypatch):
-    if not AGENTWARE.is_dir():
-        pytest.skip("no agentware checkout; set AGENTWARE_PYTHON_SRC")
+    if not os.path.isdir(AGENTWARE):
+        pytest.skip(NO_AGENTWARE)
     profiles = tmp_path / "profiles.yaml"
     profiles.write_text("profiles:\n  stub:\n    backend: vllm\n    model: stub\n    seed: 42\n    base_url_env: STUB_URL\n")
     monkeypatch.setattr(run_eval, "PROFILES", profiles)

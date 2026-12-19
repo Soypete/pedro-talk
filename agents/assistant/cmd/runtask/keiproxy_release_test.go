@@ -76,8 +76,7 @@ func buildKeiProxy(t *testing.T, version string) string {
 	t.Helper()
 	repo := os.Getenv("KEI_CONNECTOR_RUNTIME")
 	if repo == "" {
-		home, _ := os.UserHomeDir()
-		repo = filepath.Join(home, "code", "haikei", "kei-connector-runtime")
+		t.Skip("set KEI_PROXY_RELEASE_BIN, or KEI_CONNECTOR_RUNTIME to a kei-connector-runtime checkout")
 	}
 	tag := "proxy-v" + version
 	if err := exec.Command("git", "-C", repo, "rev-parse", "-q", "--verify", tag+"^{commit}").Run(); err != nil {

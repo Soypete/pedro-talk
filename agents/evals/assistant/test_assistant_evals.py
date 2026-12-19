@@ -15,9 +15,8 @@ import pytest
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-AGENTWARE = Path(
-    os.environ.get("AGENTWARE_PYTHON_SRC", Path.home() / "code/haikei/agentware/python/src")
-)
+AGENTWARE = os.environ.get("AGENTWARE_PYTHON_SRC", "")
+NO_AGENTWARE = "set AGENTWARE_PYTHON_SRC to the python/src folder of an Agentware checkout"
 
 import build_suite  # noqa: E402
 import check_results  # noqa: E402
@@ -104,9 +103,9 @@ def test_a_held_out_set_has_refusals_and_an_injection(which) -> None:
 
 @pytest.mark.parametrize("which", SETS)
 def test_agentware_accepts_the_suite(which) -> None:
-    if not AGENTWARE.is_dir():
-        pytest.skip("no agentware checkout; set AGENTWARE_PYTHON_SRC")
-    sys.path.insert(0, str(AGENTWARE))
+    if not os.path.isdir(AGENTWARE):
+        pytest.skip(NO_AGENTWARE)
+    sys.path.insert(0, AGENTWARE)
     from haikeilabs.agentware.evals.suite import load_suite
 
     suite = load_suite(build_suite.SUITES[which])

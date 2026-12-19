@@ -33,8 +33,8 @@ tools/bin/web-real --source fixture search --query "Port Avel weather"
 
 You need a Kei account with a Gmail connector, an OpenShell gateway (0.1.12),
 podman, the `kei` and `openshell` commands, a Brave Search API key, and checkouts of
-`kei-connector-runtime` and `kei-lime-pi` (`images/agent/build.sh` says where it looks
-for them). `kei-lime-pi`, the Pi extension that sends each tool call to Kei, is not public
+`kei-connector-runtime` and `kei-lime-pi`, with `KEI_CONNECTOR_RUNTIME` and `KEI_LIME_PI`
+set to their folders. `kei-lime-pi`, the Pi extension that sends each tool call to Kei, is not public
 yet, so the image can't be built without access to it. Everything else here builds and
 tests without it. Run the commands in this folder.
 
@@ -119,9 +119,16 @@ The code began as a copy of [pi-agent-template](https://github.com/HaikeiLabs/pi
 make test     # Go, scripts, guard, log, skill and eval tests. No model, Gmail, Brave or Kei
 ```
 
-It needs Node 22.19 or newer, and Python with pydantic and pytest. The eval tests need
-an Agentware checkout (`AGENTWARE_PYTHON_SRC`) and skip without one. After a change to a
-skill file, a fixture or a case:
+It needs Node 22.19 or newer, and Python with pydantic and pytest. 14 eval tests need
+an Agentware checkout, with `AGENTWARE_PYTHON_SRC` set to its `python/src` folder, plus PyYAML
+and uuid6. They skip when it is not set. To run them from the repository's root:
+
+```sh
+AGENTWARE_PYTHON_SRC=/path/to/agentware/python/src \
+  uv run --frozen --with pyyaml --with uuid6 pytest -q agents/evals/assistant
+```
+
+After a change to a skill file, a fixture or a case:
 
 ```sh
 UPDATE_MOCKS=1 go test ./tools/...
@@ -130,7 +137,8 @@ python3 ../evals/assistant/build_suite.py
 
 ## Evals with a model
 
-54 cases in three sets (33, 11 and 10), 3 runs each. The model must be loaded already:
+54 cases in three sets (33, 11 and 10), 3 runs each. The model must be loaded already,
+and `AGENTWARE_PYTHON_SRC` must be set, as for the tests:
 
 ```sh
 EVAL_QWEN_BASE_URL=<url>/v1 python3 ../evals/assistant/run_eval.py \
