@@ -1,11 +1,11 @@
-"""The catalog as Agentware ToolSpecs, a Kei v3 manifest, and OpenAI tool schemas."""
+"""The catalog as Agentware ToolSpecs, a Kei v4 manifest, and OpenAI tool schemas."""
 
 from __future__ import annotations
 
 import json
 
 import pytest
-from haikeilabs.agentware.toolspec import MANIFEST_SCHEMA, parse_manifest_v3
+from haikeilabs.agentware.toolspec import parse_manifest_v4
 
 from pedro_worker.__main__ import main
 from pedro_worker.catalog import CATALOG, tool_definitions, tool_specs
@@ -25,12 +25,12 @@ def test_every_catalog_tool_is_a_harness_executed_toolspec() -> None:
         assert spec.parameters["additionalProperties"] is False
 
 
-def test_export_manifest_prints_a_valid_v3_manifest(capsys: pytest.CaptureFixture[str]) -> None:
+def test_export_manifest_prints_a_valid_v4_manifest(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["--export-manifest"]) == 0
     out = capsys.readouterr().out
     manifest = json.loads(out)
-    assert manifest["schema"] == MANIFEST_SCHEMA
-    assert [s.name for s in parse_manifest_v3(out)] == list(CATALOG)
+    assert manifest["schema"] == "kei.tool-manifest/v4"
+    assert [s.name for s in parse_manifest_v4(out)] == list(CATALOG)
 
 
 def test_export_tools_prints_the_model_tool_schemas(capsys: pytest.CaptureFixture[str]) -> None:
