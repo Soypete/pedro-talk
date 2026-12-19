@@ -9,7 +9,8 @@ export type Block = { block: true; reason: string };
 
 export const REASON = {
   tool: "guard: tool not allowed",
-  command: "guard: command not allowed",
+  command:
+    "guard: command not allowed. Run one tool command by itself, such as `inbox search --limit 10`: no cd before it, and no &&, ;, | or redirects. You already run in the right folder",
   read: "guard: read not allowed",
   notOut: "guard: write outside out/",
   error: "guard: error",

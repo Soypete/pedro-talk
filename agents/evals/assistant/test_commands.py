@@ -39,6 +39,7 @@ def test_a_real_command_is_accepted(command: str) -> None:
         ("date +%A", "guard: command not allowed"),
         ("calendar events --day today", "guard: command not allowed"),
         ("inbox search --limit 10 | head", "guard: command not allowed"),
+        ("cd /sandbox/runs/r-0f0a4f723eef && inbox search --limit 10", "no cd before it"),
         ('web search --query "Fay', "exited with code"),
         ("", "guard: command not allowed"),
     ],

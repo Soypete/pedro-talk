@@ -80,8 +80,10 @@ Only these three commands exist. The file for the request explains their values.
 - `inbox get --id msg-101`
 - `web search --query "Denver weather today"`
 
-Run one per call: no pipes, no `;` or `&&`, no redirects, and no flags before
-the subcommand. Today is `weekday` in the context: count from it to get other
+Run one per call, and start the command with its name: no `cd` first (you
+already run in the right folder), no pipes, no `;` or `&&`, no redirects, and no
+flags before the subcommand. If the guard refuses a command, run it again the
+way the refusal says. Today is `weekday` in the context: count from it to get other
 days. Once the result file is written, run nothing more.
 
 If a command prints an `error`, do not try another way around it. Report it

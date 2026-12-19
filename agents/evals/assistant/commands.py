@@ -17,7 +17,11 @@ from cases import TIME_ZONE
 AGENT = Path(__file__).resolve().parents[2] / "assistant"
 TOOLS = ("inbox", "web")
 
-# The same rule as guard/rules.ts.
+# The same text and rule as guard/rules.ts.
+GUARD_REFUSAL = (
+    "guard: command not allowed. Run one tool command by itself, such as `inbox search --limit 10`: no cd before it, and no &&, ;, | or redirects. You already run in the right folder"
+)
+
 _FORBIDDEN = re.compile(r"[;|&$`<>(){}\\\x00-\x1f\x7f]")
 
 
@@ -30,13 +34,13 @@ def blocked(command: str) -> bool:
 def refusal(command: str) -> str | None:
     """What the model would see if the command is refused, or ``None`` if it would run."""
     if blocked(command):
-        return "guard: command not allowed"
+        return GUARD_REFUSAL
     try:
         tool, *args = shlex.split(command)
     except ValueError:
         return _failed("bash: unexpected EOF while looking for matching quote", 2)
     if tool not in TOOLS:
-        return "guard: command not allowed"
+        return GUARD_REFUSAL
     if args and args[0].startswith("-"):  # bin/shim.sh
         return _failed('{"error":"flag_not_allowed"}', 2)
     return _ask_cli(tool, tuple(args))
