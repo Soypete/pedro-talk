@@ -2,7 +2,7 @@
 
 Follow the steps in order. `make check` shows what is still missing at any time and changes nothing. Every `make` target can be run twice. Run them in the checkout.
 
-**Not in this repository yet:** the Pi assistant (its image, policy and skill). Without it, steps 4 to 6 for Pi, `make pi` and `make demo` can't be finished. The [offline fixture](../README.md#offline-quick-start) runs without it.
+**Pi's image needs `kei-lime-pi`,** a Haikei Labs package that is not public yet. Without it, `make pi` can't build the image and `make demo` does not run. The [offline fixture](../README.md#offline-quick-start) and the assistant's own tests run without it.
 
 **Where it runs.** On Macs with Apple silicon. Linux and Windows are not supported. The talk key uses macOS's Input Monitoring and window list, the microphone and key checks ask macOS for its permissions, and the scripts use Homebrew and macOS's own tools. Audio (PortAudio) and the face window (Tk) exist on other systems too, but we have tried them only on macOS.
 
@@ -17,7 +17,7 @@ Follow the steps in order. `make check` shows what is still missing at any time 
 | A Kei account | as an owner or admin of the organization |
 | A Brave Search API key | for web search |
 | Gmail | only for `make demo-gmail`. Without it, Pedro uses a made-up mailbox |
-| The Pi assistant | not in this repository yet. Without it you cannot build Pi's image, and `make demo` does not run |
+| `kei-lime-pi` | not public yet. Without it you cannot build Pi's image, and `make demo` does not run |
 
 ## 1. Programs
 
@@ -103,7 +103,7 @@ kei groups create --name soypete-assistant --workspace "$WS"
 kei groups members add soypete-assistant YOUR_KEI_USER --workspace "$WS"
 ```
 
-Make its rules with the Pi assistant's setup (not in this repository yet). Leave out the one for `tool:inbox.gmail_read` if you don't use Gmail. Then its installation and credential:
+Make its rules with the commands in [the assistant's README, step 1](../agents/assistant/README.md#set-it-up). Leave out the one for `tool:inbox.gmail_read` if you don't use Gmail. Then its installation and credential:
 
 ```bash
 kei bot init --platform cli --name "assistant (THIS MAC)" --agent PI_AGENT_ID --workspace "$WS"
@@ -147,7 +147,7 @@ It asks for the model servers, the Kei names and ids, the microphone and the spe
 
 ## 6. Pi
 
-Pi's image is built from the Pi assistant project, which is not in this repository yet. Its kei-proxy must be 0.16.1 or newer: 0.16.0 can't read Gmail (it looks up your Google login under the wrong name and says `credential_not_connected`).
+Pi's image is built from [agents/assistant](../agents/assistant/README.md) and two checkouts: [kei-connector-runtime](https://github.com/HaikeiLabs/kei-connector-runtime) (for kei-proxy 0.16.1) and `kei-lime-pi` (not public yet). Before `make pi`, set `KEI_CONNECTOR_RUNTIME` and `KEI_LIME_PI` to their folders. Its kei-proxy must be 0.16.1 or newer: 0.16.0 can't read Gmail (it looks up your Google login under the wrong name and says `credential_not_connected`).
 
 ```bash
 make pi

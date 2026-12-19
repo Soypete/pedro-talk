@@ -17,7 +17,7 @@ There are two front ends. Run one of them. Both talk to the same worker.
 | Model server | you start it | Any server with `/v1/chat/completions` and tool calls |
 | kei-proxy | `setup/kei-proxy.sh` | Optional. Answers allow or deny for each tool call |
 | Moshi server | you start it | Optional. Small talk in the bridge mode. With `routing.one_voice`, the bridge runs without it |
-| Assistant sandbox | the worker, through OpenShell | Optional. Handles email and web requests. Its image is [not included](../README.md#status) |
+| Assistant sandbox | the worker, through OpenShell | Optional. Runs [Pi](../agents/assistant/README.md), which handles email and web requests. Its image needs a package that is [not public yet](../README.md#status) |
 | Face | `python -m pedro_face --socket ...` | Optional window. It gets a state and a sound level, never audio or text |
 
 **Approved changes run in the front end.** The worker stores a change as pending. After your yes, the front end reads it from the same SQLite file, checks it and asks Kei again, and runs it. `pedro-worker confirm ID --config worker.json` does the same from a terminal. A pending change expires after 120 seconds.

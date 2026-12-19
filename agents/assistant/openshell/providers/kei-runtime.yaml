@@ -1,0 +1,116 @@
+# Kei runtime provider profile for pi-agent-template sandboxes. OpenShell does
+# not load it; import it explicitly (workspace scope):
+#   openshell provider profile lint   -f openshell/providers/kei-runtime.yaml
+#   openshell provider profile import -f openshell/providers/kei-runtime.yaml
+# To update it on a gateway that has it: scripts/update-kei-profile.sh
+# Then one provider per agent (its own runtime installation credential):
+#   scripts/create-kei-provider.sh <agent> <credential-file>
+#
+# Client binaries:   kei-proxy only (kei-connector-runtime, built from tag
+#                    proxy-v0.16.0). No other process gets an endpoint here;
+#                    run-task and kei-proxy-launch, its ancestors, are in no
+#                    network rule, so ancestry matching adds nothing.
+# Reference layout:  images/agent/Containerfile installs it at
+#                    /opt/kei/bin/kei-proxy (read-only, root-owned).
+# Credential scope:  KEI_RUNTIME_TOKEN, the installation's runtime credential
+#                    (`kei bot credential`), sent as a bearer authorization
+#                    header to app.haikeilabs.com:443 on the paths below and
+#                    nowhere else. In the sandbox the variable holds an
+#                    OpenShell placeholder that the proxy rewrites at this
+#                    endpoint.
+# Needs:             kei-proxy 0.16.0 or later, run with
+#                    KEI_RUNTIME_TOKEN_SOURCE=openshell (run-task sets it).
+#                    Earlier releases refuse a placeholder; run-task then
+#                    stops with provider_unsupported (docs/openshell.md).
+# Endpoint access:   the control-plane requests kei-proxy makes (method, path,
+#                    source at tag proxy-v0.16.0), checked against the list in
+#                    its docs/openshell.md ("Control-plane endpoints"). Notes
+#                    say which rules placeholder mode does not need. Query
+#                    strings are not part of the path.
+#   GET  /api/v1/runtime/whoami                                runtime/identity.go:136 (bootstrap, identity refresh)
+#   POST /api/v1/runtime:heartbeat                             runtime/identity.go:164
+#   PUT  /api/v1/runtime/credential-sync-keys                  runtime/identity.go:196 (only with a credential store)
+#   PUT  /api/v1/runtime/tools                                 runtime/identity.go:257 (bootstrap tool manifest sync)
+#   GET  /api/v1/runtime/policy-bundles/current                runtime/policy_client.go:106
+#   POST /api/v1/runtime/policy-bundles/current:refresh        runtime/policy_client.go:108
+#   GET  /api/v1/runtime/model-profiles                        runtime/model_profile.go:143 (?agent_id=)
+#   GET  /api/v1/runtime/model-profiles/default                runtime/model_profile.go:60
+#                                                              (no command calls it; the
+#                                                              model-profiles/* rule covers it, no own rule)
+#   GET  /api/v1/runtime/model-profiles/assigned               runtime/model_profile.go:76 (?agent_id=)
+#   GET  /api/v1/runtime/model-profiles/<profile id>           runtime/model_profile.go:122
+#   GET  /api/v1/runtime/credential-bindings/<user>/services/<service>
+#                                                              runtime/credential_binding.go:31, internal/run/run.go:168
+#                                                              (legacy `kei-proxy run` only; 0.16.0 refuses
+#                                                              run with a placeholder)
+#   POST /api/v1/runtime/credential-delivery:claim             internal/credentials/client.go:34
+#   POST /api/v1/runtime/credential-delivery:ack               internal/credentials/client.go:68
+#   GET  /api/v1/runtime/connector-credential-locations        internal/connector/invoke/locations_client.go:33 (?page_token=)
+#   GET  /api/v1/runtime/audit-encryption-recipients           internal/auditcrypto/provider.go:183
+#   POST /api/v1/runtime/audit:flush                           runtime/collector.go:60, runtime/harness_audit.go:165
+#   POST /api/v1/runtime/audit/lifecycle:flush                 runtime/collector.go:421
+#   POST /api/v1/runtime/harness-tool-events:batchCreate       runtime/collector.go:543
+#   POST /api/v1/runtime/chat-identity-claims                  runtime/claim.go:19, POST at :68
+#   POST /api/v1/runtime/chat-identity-statuses:resolve        runtime/identity_status.go:13, POST at :63
+#   POST /api/v1/connectorCredentials:resolve                  internal/credrelease/client.go:24, POST at :121
+#   POST /api/v1/connectorCredentials/<connector id>:resolve   internal/credrelease/connector.go:23
+#   POST /api/v1/data-connectors/invoke                        internal/connector/invoke/invoke.go:96 (kei-proxy run)
+#                                                              (legacy `kei-proxy run` only; 0.16.0 refuses
+#                                                              run with a placeholder)
+#   POST /api/v1/organizations/<org>/workspaces/<ws>/data-connectors/<connector>/tool-manifests
+#                                                              runtime/mcp_manifest_sync.go:59 (socket MCP manifest sync)
+#                    Not listed: POST /api/v1/runtime/subject-attributes:resolve
+#                    (runtime/policy_client.go:303 ResolveSubject): no command
+#                    calls it, so no rule allows it.
+#                    runtime/model_profile.go:247 and :296 are in
+#                    commented-out code; schemas.haikeilabs.com URIs are
+#                    compile-time schema ids, never fetched. The credential
+#                    release calls use KEI_CREDENTIAL_RELEASE_URL, which
+#                    defaults to the control plane; set it elsewhere and this
+#                    profile does not cover it.
+# Smoke test:        scripts/provider-swap-test.sh <agent> (curl, GET whoami
+#                    only, through a separate test profile).
+
+id: kei-runtime
+display_name: Kei runtime
+description: Kei control plane for a kei-proxy runtime installation (pi-agent-template)
+category: other
+credentials:
+  - name: runtime_token
+    description: Kei runtime installation credential (kh_live_...), from `kei bot credential`
+    env_vars: [KEI_RUNTIME_TOKEN]
+    required: true
+    auth_style: bearer
+    header_name: authorization
+endpoints:
+  # path binds the credential to the API (OpenShell resolves a static
+  # placeholder by endpoint, not by binary); rules are the exact routes.
+  - host: app.haikeilabs.com
+    port: 443
+    path: "/api/v1/**"
+    protocol: rest
+    enforcement: enforce
+    rules:
+      - allow: { method: GET, path: "/api/v1/runtime/whoami" }
+      - allow: { method: POST, path: "/api/v1/runtime:heartbeat" }
+      - allow: { method: PUT, path: "/api/v1/runtime/credential-sync-keys" }
+      - allow: { method: PUT, path: "/api/v1/runtime/tools" }
+      - allow: { method: GET, path: "/api/v1/runtime/policy-bundles/current" }
+      - allow: { method: POST, path: "/api/v1/runtime/policy-bundles/current:refresh" }
+      - allow: { method: GET, path: "/api/v1/runtime/model-profiles" }
+      - allow: { method: GET, path: "/api/v1/runtime/model-profiles/*" }
+      - allow: { method: GET, path: "/api/v1/runtime/credential-bindings/*/services/*" }
+      - allow: { method: POST, path: "/api/v1/runtime/credential-delivery:claim" }
+      - allow: { method: POST, path: "/api/v1/runtime/credential-delivery:ack" }
+      - allow: { method: GET, path: "/api/v1/runtime/connector-credential-locations" }
+      - allow: { method: GET, path: "/api/v1/runtime/audit-encryption-recipients" }
+      - allow: { method: POST, path: "/api/v1/runtime/audit:flush" }
+      - allow: { method: POST, path: "/api/v1/runtime/audit/lifecycle:flush" }
+      - allow: { method: POST, path: "/api/v1/runtime/harness-tool-events:batchCreate" }
+      - allow: { method: POST, path: "/api/v1/runtime/chat-identity-claims" }
+      - allow: { method: POST, path: "/api/v1/runtime/chat-identity-statuses:resolve" }
+      - allow: { method: POST, path: "/api/v1/connectorCredentials:resolve" }
+      - allow: { method: POST, path: "/api/v1/connectorCredentials/*:resolve" }
+      - allow: { method: POST, path: "/api/v1/data-connectors/invoke" }
+      - allow: { method: POST, path: "/api/v1/organizations/*/workspaces/*/data-connectors/*/tool-manifests" }
+binaries: [/opt/kei/bin/kei-proxy]

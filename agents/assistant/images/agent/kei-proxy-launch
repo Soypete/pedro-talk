@@ -1,0 +1,176 @@
+#!/bin/sh
+# kei-proxy launcher for the OpenShell sandbox image, installed as
+# /opt/agent/bin/kei-proxy-launch.
+#
+# KEI_CREDENTIAL_SOURCE (set by run-task) picks where kei-proxy's runtime token
+# comes from:
+#   provider  an OpenShell kei-runtime provider is attached: KEI_RUNTIME_TOKEN
+#             already holds the provider's placeholder, one of
+#               openshell:resolve:env:KEI_RUNTIME_TOKEN
+#               openshell:resolve:env:v<revision>_KEI_RUNTIME_TOKEN
+#               openshell:resolve:env:s<64 lowercase hex>_KEI_RUNTIME_TOKEN
+#             which the sandbox proxy swaps for the real token only on
+#             kei-proxy's requests to the Kei control plane, and
+#             KEI_RUNTIME_TOKEN_SOURCE=openshell makes kei-proxy require a
+#             placeholder. No file is read. Needs kei-proxy 0.16.0;
+#             run-task does not use this mode with an older one.
+#   file      the fallback, described below. Any inherited KEI_RUNTIME_TOKEN
+#             is replaced and KEI_RUNTIME_TOKEN_SOURCE is unset (with it,
+#             kei-proxy would refuse the real token).
+#
+# In file mode this is the only program that reads the Kei runtime
+# credential: the read-only file mounted at /run/kei/credential (a Kubernetes
+# Secret volume, or a podman bind mount; never copied, uploaded, baked into
+# the image or passed in the environment). It reads the one-line token that
+# `kei bot credential` printed with the shell builtin `read` (no other process
+# sees it, it is never on a command line), puts it in this process's own
+# environment only, and execs kei-proxy:
+#
+#   kei-proxy-launch serve
+#       kei-proxy serve (the daemon Pi and the tools call over its socket).
+#       With KEI_TOOL_MANIFEST set (an agent with connector tools), first
+#       `kei-proxy runtime bootstrap`, which registers that manifest's tools.
+#       Bootstrap reports a failed tool sync only as a stderr line
+#       ("runtime bootstrap: tool sync: ..." or "... tool manifest: ...") and
+#       still exits 0, so this launcher treats either line, or a nonzero exit,
+#       as fatal: exit 4 and serve never starts (so run-task never starts Pi).
+#   kei-proxy-launch model-profile [--agent-id UUID] [--profile-id UUID]
+#       kei-proxy model profile --metadata-only (Pi's model; stdout is the
+#       profile JSON, no key)
+#
+# cmd/runtask starts it with a clean environment that never holds the token
+# and holds the daemon's settings (socket, state dir, owner mode). The token
+# is never exported to run-task, Pi or the tools: each launch is a child of
+# run-task that becomes kei-proxy. Reasons go to stderr; never the token.
+# KEI_CREDENTIAL_FILE and KEI_PROXY_BIN are set by run-task (its fixed layout,
+# or a test layout).
+set -eu
+
+fail() { echo "kei-proxy-launch: $1" >&2; exit "${2:-1}"; }
+
+cred=${KEI_CREDENTIAL_FILE:-/run/kei/credential}
+bin=${KEI_PROXY_BIN:-/opt/kei/bin/kei-proxy}
+uuid='[0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F]-[0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F]-[0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F]-[0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F]-[0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F]'
+
+cmd=${1:-}
+[ $# -gt 0 ] && shift
+case "$cmd" in
+	serve)
+		[ $# -eq 0 ] || fail "usage: kei-proxy-launch serve" 2
+		;;
+	model-profile)
+		args=""
+		while [ $# -gt 0 ]; do
+			case "$1" in
+				--agent-id | --profile-id)
+					[ $# -ge 2 ] || fail "usage: kei-proxy-launch model-profile [--agent-id UUID] [--profile-id UUID]" 2
+					# shellcheck disable=SC2254 # $uuid is a glob pattern
+					case "$2" in $uuid) ;; *) fail "bad_id: $1 must be a UUID" 2 ;; esac
+					args="$args $1 $2"
+					shift 2
+					;;
+				*) fail "usage: kei-proxy-launch model-profile [--agent-id UUID] [--profile-id UUID]" 2 ;;
+			esac
+		done
+		;;
+	*) fail "usage: kei-proxy-launch serve | model-profile [--agent-id UUID] [--profile-id UUID]" 2 ;;
+esac
+
+[ -n "${KEI_RUNTIME_SOCKET_PATH:-}" ] || fail "socket_missing: KEI_RUNTIME_SOCKET_PATH is not set" 2
+[ -n "${KEI_RUNTIME_CONTROL_PLANE_URL:-}" ] || fail "control_plane_missing: KEI_RUNTIME_CONTROL_PLANE_URL is not set" 2
+[ -x "$bin" ] || fail "kei_proxy_not_found" 3
+
+case "${KEI_CREDENTIAL_SOURCE:-file}" in
+	provider)
+		[ "${KEI_RUNTIME_TOKEN_SOURCE:-}" = openshell ] ||
+			fail "usage: provider mode needs KEI_RUNTIME_TOKEN_SOURCE=openshell" 2
+		# The placeholder shapes OpenShell 0.1.11 issues
+		# (crates/openshell-core/src/secrets.rs), as kei-proxy checks them.
+		ph=${KEI_RUNTIME_TOKEN:-}
+		rest=${ph#openshell:resolve:env:}
+		[ "$rest" != "$ph" ] && [ "${rest%KEI_RUNTIME_TOKEN}" != "$rest" ] ||
+			fail "credential_malformed: provider mode without an OpenShell placeholder in KEI_RUNTIME_TOKEN" 3
+		mid=${rest%KEI_RUNTIME_TOKEN}
+		case "$mid" in
+			'') ;;
+			v*_)
+				rev=${mid#v}
+				rev=${rev%_}
+				case "$rev" in
+					'' | 0* | *[!0-9]*) fail "credential_malformed: bad placeholder revision" 3 ;;
+				esac
+				# A revision is a uint64: at most 18446744073709551615. Compared
+				# as two 10-digit halves, each within shell integer range.
+				if [ "${#rev}" -gt 20 ]; then
+					fail "credential_malformed: bad placeholder revision" 3
+				elif [ "${#rev}" -eq 20 ]; then
+					hi=${rev%??????????}
+					lo=${rev#??????????}
+					if [ "$hi" -gt 1844674407 ] || { [ "$hi" -eq 1844674407 ] && [ "$lo" -gt 3709551615 ]; }; then
+						fail "credential_malformed: bad placeholder revision" 3
+					fi
+				fi
+				;;
+			s*_)
+				handle=${mid#s}
+				handle=${handle%_}
+				case "$handle" in
+					*[!0-9a-f]*) fail "credential_malformed: bad placeholder handle" 3 ;;
+				esac
+				[ "${#handle}" -eq 64 ] || fail "credential_malformed: bad placeholder handle" 3
+				;;
+			*) fail "credential_malformed: provider mode without an OpenShell placeholder in KEI_RUNTIME_TOKEN" 3 ;;
+		esac
+		;;
+	file) unset KEI_RUNTIME_TOKEN KEI_RUNTIME_TOKEN_SOURCE ;;
+	*) fail "usage: KEI_CREDENTIAL_SOURCE must be provider or file" 2 ;;
+esac
+
+# File mode: read the mounted credential (provider mode skips all of this).
+if [ "${KEI_CREDENTIAL_SOURCE:-file}" = file ]; then
+[ -f "$cred" ] || fail "credential_missing: nothing is mounted at $cred" 3
+[ -r "$cred" ] || fail "credential_unreadable: $cred is not readable by this user" 3
+
+tok=""
+IFS= read -r tok <"$cred" || [ -n "$tok" ] || fail "credential_malformed: $cred is empty" 3
+# `kei bot credential` prints one kh_live_ token; kei-proxy rejects anything
+# else (runtime/policy_client.go ValidateRuntimeTokenFormat).
+case "$tok" in
+	kh_live_*) ;;
+	*) tok=""; fail "credential_malformed: $cred does not hold a kh_live_ runtime token" 3 ;;
+esac
+case "$tok" in
+	*[!A-Za-z0-9_-]*) tok=""; fail "credential_malformed: $cred holds unexpected characters" 3 ;;
+esac
+if [ "${#tok}" -lt 20 ] || [ "${#tok}" -gt 4096 ]; then
+	tok=""
+	fail "credential_malformed: $cred has an unexpected length" 3
+fi
+
+KEI_RUNTIME_TOKEN=$tok
+export KEI_RUNTIME_TOKEN
+unset tok
+fi
+
+if [ "$cmd" = serve ] && [ -n "${KEI_TOOL_MANIFEST:-}" ]; then
+	[ -f "$KEI_TOOL_MANIFEST" ] || fail "tool_sync_failed: no manifest at $KEI_TOOL_MANIFEST" 4
+	log=$(mktemp "${KEI_RUNTIME_STATE_DIR:-/tmp}/bootstrap.XXXXXX") || fail "tool_sync_failed: no log file" 4
+	rc=0
+	"$bin" runtime bootstrap >/dev/null 2>"$log" || rc=$?
+	# kei-proxy's messages, never the token, go on to run-task's log.
+	cat "$log" >&2
+	if grep -q -e '^runtime bootstrap: tool sync:' -e '^runtime bootstrap: tool manifest:' "$log"; then
+		rm -f "$log"
+		fail "tool_sync_failed: kei-proxy runtime bootstrap did not register the tools" 4
+	fi
+	rm -f "$log"
+	[ "$rc" -eq 0 ] || fail "tool_sync_failed: kei-proxy runtime bootstrap exited $rc" 4
+fi
+
+case "$cmd" in
+	serve) exec "$bin" serve ;;
+	model-profile)
+		# shellcheck disable=SC2086 # $args holds only validated flags and UUIDs
+		exec "$bin" model profile --metadata-only $args
+		;;
+esac

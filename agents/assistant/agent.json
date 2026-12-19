@@ -1,0 +1,8 @@
+{
+  "id": "example",
+  "version": "0.1.0",
+  "instructions": "skill/SKILL.md",
+  "modelProfileId": "default",
+  "toolIds": ["inbox", "web"],
+  "keiGroup": "soypete-assistant"
+}

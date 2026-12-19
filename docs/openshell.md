@@ -64,13 +64,13 @@ credential; Pedro never sees it.
 **Web search** needs two more things, and both change the sandbox's fingerprint:
 
 - `"search_provider": true` attaches `search-<agent>` (type `brave-search`). It must exist on the
-  gateway; the Pi assistant project (not in this repository yet) has a script that makes it.
+  gateway; `agents/assistant/scripts/create-search-provider.sh` makes it.
 - The policy file needs the rule `tool_web_brave_search` from
-  the Pi assistant's OpenShell policy. It allows `GET /res/v1/web/search` on `api.search.brave.com`
+  `agents/assistant/policy/openshell/example.json`. It allows `GET /res/v1/web/search` on `api.search.brave.com`
   for the web tool only. To add it to a policy file that you have:
 
   ```sh
-  jq --slurpfile t ASSISTANT_POLICY.json \
+  jq --slurpfile t agents/assistant/policy/openshell/example.json \
     '.network_policies.tool_web_brave_search = $t[0].network_policies.tool_web_brave_search' \
     old.policy.json > new.policy.json
   ```

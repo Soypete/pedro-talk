@@ -88,7 +88,27 @@ uv run --frozen --extra live pedro-voice --config ~/.pedro-realtime/voice.json
 
 Now ask "What's on my calendar today?". Pedro should say "I'm not allowed to do that, so I did nothing." That is expected: the calendar, email, reminder and schedule tools run only when a policy allows them. The app has one policy check, [Kei](docs/setup.md#4-kei). Conversation works without it. The sample config also lists two [placeholder agents](#status). If Pedro offers to ask one of them, say no.
 
-For Kei and your own settings, continue with [docs/setup.md](docs/setup.md). It also describes `make demo`, which can't be finished yet because it needs [a part that is not included](#status).
+### Full setup, with Pi
+
+This adds Kei and [Pi, the assistant](#pi-the-assistant). [docs/setup.md](docs/setup.md) has every step, and what is done by hand. `make pi` needs `kei-lime-pi`, which is [not public yet](#status), so most people can't finish this part today.
+
+```sh
+make check      # what is missing; changes nothing
+make lfm        # Pedro's ears and voice
+make config     # microphone, speaker, addresses
+make pi         # Pi's image and sandboxes
+make key-test   # allow Input Monitoring
+make mic-test   # allow the microphone
+```
+
+Then, every time, with headphones on:
+
+```sh
+make demo         # made-up mailbox, real web search
+make demo-gmail   # your real Gmail, read only; asks first
+```
+
+Hold the space bar while you talk. Ctrl-C stops Pedro. `make` alone lists everything.
 
 ## Architecture
 
@@ -113,7 +133,7 @@ flowchart TB
     tools["Built-in tools<br/>calendar, email, reminders, schedules"]
     kei["kei-proxy<br/>optional policy check"]
     agents["Other agents<br/>through herdr"]
-    sandbox["Assistant in an<br/>OpenShell sandbox, optional"]
+    sandbox["Pi, the assistant, optional<br/>in an OpenShell sandbox"]
 
     you <--> voice
     you <--> client
@@ -139,6 +159,7 @@ flowchart TB
 | Bridge and client | The other front end: full-duplex audio, with or without Moshi | [`src/pedro_bridge`](src/pedro_bridge), [`client`](client) |
 | Worker | Asks the model, checks every tool call, runs tools and due reminders | [`src/pedro_worker`](src/pedro_worker) |
 | Agents | The registry, and the clients for herdr, OpenCode and OpenShell | [`src/pedro_agents`](src/pedro_agents) |
+| Pi | The optional assistant: its skill, tools, guard and image | [`agents/assistant`](agents/assistant/README.md) |
 | Protocol | The messages and private sockets between the processes | [`src/pedro_protocol`](src/pedro_protocol) |
 | Face | An optional window that shows when Pedro talks | [`src/pedro_face`](src/pedro_face) |
 
@@ -157,6 +178,14 @@ You say "Remind me to stretch in five minutes", with `pedro-voice` running and K
 A question with no tool stops after step 3, and Pedro speaks the model's answer. A read, such as the calendar, needs no yes.
 
 More detail: [docs/architecture.md](docs/architecture.md) has the ports, the config, what data leaves your Mac and what happens on a failure.
+
+## Pi, the assistant
+
+[agents/assistant](agents/assistant/README.md) is Pi: one agent in an OpenShell sandbox that reads email (read only) or searches the web for Pedro, never both in one request. Its tools, guard and tests run without accounts. They need Go, Node and uv:
+
+```sh
+cd agents/assistant && make build && make test
+```
 
 ## Make it yours
 
@@ -183,7 +212,8 @@ More detail: [docs/architecture.md](docs/architecture.md) has the ports, the con
 ## Status
 
 - **Live voice** was tested by the maintainer on a MacBook. The automated tests and the demo use scripted speech and do not cover it. Nobody has followed the live steps on a clean Mac yet.
-- **Not included:** the Pi assistant, its sandbox image and its image build. `make pi` and `make demo` need them. The tests that were left out are in [REMOVED_TESTS.md](REMOVED_TESTS.md).
+- **Not public yet:** `kei-lime-pi`, a Haikei Labs package that Pi's image needs. Without it, `make pi` can't build the image, and `make demo` does not run.
+- **Not included:** the OpenCode agent image. Its tests that were left out are in [REMOVED_TESTS.md](REMOVED_TESTS.md).
 - **Not tested standalone:** some setup scripts come from the tutorial that this was extracted from, and have not been verified here.
 - **Kei is optional.** Public kei-proxy 0.20.0 was downloaded without credentials, but has not been tested with this app.
 - **The sample agents are placeholders.** They can't do work until you configure your own.

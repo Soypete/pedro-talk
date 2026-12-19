@@ -1,0 +1,13 @@
+{
+  "group": "soypete-assistant",
+  "allow": [
+    "shell:inbox",
+    "shell:web",
+    "path:{{WORKTREE}}/",
+    "path:{{WORKTREE}}/out/"
+  ],
+  "deny": [
+    "path:{{WORKTREE}}/.agent/**"
+  ],
+  "notes": "Kei answers unmatched for a shell command no policy names and kei-lime-pi then defers to Pi, and a path: allow never grants a file call; the guard extension (guard/) enforces the command, read and write allowlists. No shell:* deny, because a matching deny wins in Kei and would also block shell:inbox and shell:web. The .agent/ deny is defence in depth for the runtime env in .agent/env: a matching path deny does block. The permits for tool:inbox.gmail_read (it names a connector) and tool:web.search are created by hand: see README.md."
+}

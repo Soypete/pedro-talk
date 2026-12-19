@@ -1,0 +1,33 @@
+{
+  "schema": "kei.tool-manifest/v3",
+  "tools": [
+    {
+      "name": "inbox.gmail_read",
+      "service": "gmail",
+      "source": "pi_agent_template",
+      "operation_class": "read",
+      "route": {
+        "harness_executor": {
+          "executor": "pi-agent-template",
+          "registration": "inbox.gmail_read"
+        }
+      },
+      "description": "Read-only Gmail search and get for the inbox tool (gmail.messages.list, gmail.messages.get)",
+      "enabled": true
+    },
+    {
+      "name": "web.search",
+      "service": "brave_search",
+      "source": "pi_agent_template",
+      "operation_class": "read",
+      "route": {
+        "harness_executor": {
+          "executor": "pi-agent-template",
+          "registration": "web.search"
+        }
+      },
+      "description": "Web search for the web tool (Brave Search API); no connector",
+      "enabled": true
+    }
+  ]
+}

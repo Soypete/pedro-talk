@@ -12,5 +12,5 @@ else
   printf '  optional kei-proxy is not installed\n'
 fi
 printf '  Public kei-proxy 0.20.0 is available; it has not been tested with this app.\n'
-printf '  Pi and its assistant image are not included.\n'
+printf '  Pi is optional. Its image needs kei-lime-pi, which is not public yet.\n'
 exit "$missing"

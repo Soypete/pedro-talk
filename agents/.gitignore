@@ -1,0 +1,16 @@
+# Raw conversation output never goes into git, not even from evals (owner, 2026-12-06).
+# Only scores and summaries are committed; evals/assistant/test_no_chat_logs.py checks it.
+evals/raw/
+evals/out/
+evals/results/**/*.jsonl
+evals/results/**/*.log
+evals/results/**/*.suite.json
+transcripts.jsonl
+transcript*.jsonl
+conversation*.jsonl
+audit*.jsonl
+server-errors.jsonl
+sessions/
+*.wav
+*.ogg
+*.opus

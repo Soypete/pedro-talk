@@ -1,0 +1,30 @@
+# Brave Search provider profile for the web tool. One provider per agent:
+#   scripts/create-search-provider.sh <agent>
+# (it imports this profile when the gateway does not have it yet).
+#
+# Credential scope: BRAVE_SEARCH_API_KEY, sent as X-Subscription-Token on the
+#                   one path below and nowhere else. In the sandbox the
+#                   variable holds an OpenShell placeholder that the proxy
+#                   rewrites at this endpoint.
+# Client binary:    the web tool's CLI only (tools/web/brave.go).
+
+id: brave-search
+display_name: Brave Search
+description: Brave Search API for the web tool (pi-agent-template)
+category: other
+credentials:
+  - name: api_key
+    description: Brave Search API key
+    env_vars: [BRAVE_SEARCH_API_KEY]
+    required: true
+    auth_style: header
+    header_name: x-subscription-token
+endpoints:
+  - host: api.search.brave.com
+    port: 443
+    path: "/res/v1/web/search"
+    protocol: rest
+    enforcement: enforce
+    rules:
+      - allow: { method: GET, path: "/res/v1/web/search" }
+binaries: [/opt/agent/tools/bin/web-real]

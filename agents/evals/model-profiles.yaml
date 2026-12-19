@@ -1,0 +1,25 @@
+# Eval model profiles for the podcast agents (shape copied from
+# HaikeiLabs/agentware evals/model-profiles.yaml). base_url_env names the
+# environment variable that holds the OpenAI-compatible base URL (with /v1):
+# no endpoint, hostname or IP is committed here (see README.md for an example).
+# Sampling matches the canonical agentware profiles. concurrency 1: the
+# endpoints are shared, and pedrogpt holds one model at a time.
+profiles:
+  qwen3.8-27b:
+    backend: llamacpp
+    model: qwen3.8-27b
+    base_url_env: EVAL_QWEN_BASE_URL
+    concurrency: 1
+    temperature: 0.6
+    top_p: 0.95
+    top_k: 20
+    seed: 42
+    thinking: true
+  glm-5.3-flash:
+    backend: vllm
+    model: nvidia/GLM-5.3-Flash-FP4-Local
+    base_url_env: EVAL_GLM_BASE_URL
+    concurrency: 1
+    temperature: 0
+    seed: 42
+    thinking: true
