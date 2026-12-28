@@ -912,7 +912,7 @@ func TestLauncherCredentialSource(t *testing.T) {
 	}
 }
 
-const goodManifest = `{"schema":"kei.tool-manifest/v3","tools":[{"name":"inbox.gmail_read","service":"gmail","source":"pi-agent-template","operation_class":"read","route":{"harness_executor":{"executor":"pi-agent-template","registration":"inbox.gmail_read"}},"enabled":true}]}`
+const goodManifest = `{"schema":"kei.tool-manifest/v4","tools":[{"name":"inbox.gmail_read","service":"gmail","source":"pi-agent-template","operation_class":"read","route":{"harness_executor":{"executor":"pi-agent-template","registration":"inbox.gmail_read"}},"enabled":true}]}`
 
 func withManifest(t *testing.T, r rig, body string) string {
 	t.Helper()
@@ -948,7 +948,7 @@ func TestToolManifestBootstrapsBeforeServe(t *testing.T) {
 }
 
 func TestNoConnectorToolsNoBootstrap(t *testing.T) {
-	for _, body := range []string{"", `{"schema":"kei.tool-manifest/v3","tools":[]}`} {
+	for _, body := range []string{"", `{"schema":"kei.tool-manifest/v4","tools":[]}`} {
 		r := newRig(t, "")
 		if body != "" {
 			withManifest(t, r, body)

@@ -61,7 +61,7 @@ func parse(t *testing.T, s string) policy {
 // TestCommittedExampleIsCurrent reads the real agent.
 const (
 	fixtureAgentJSON = `{"id":"fixture","version":"0.1.0","instructions":"skill/SKILL.md","modelProfileId":"default","toolIds":["inbox"],"keiGroup":"pi-agent-fixture"}`
-	fixtureKeiTools  = `{"schema":"kei.tool-manifest/v3","tools":[{"name":"inbox.gmail_read","service":"gmail","source":"pi_agent_template","operation_class":"read","route":{"harness_executor":{"executor":"pi-agent-template","registration":"inbox.gmail_read"}},"enabled":true}]}`
+	fixtureKeiTools  = `{"schema":"kei.tool-manifest/v4","tools":[{"name":"inbox.gmail_read","service":"gmail","source":"pi_agent_template","operation_class":"read","route":{"harness_executor":{"executor":"pi-agent-template","registration":"inbox.gmail_read"}},"enabled":true}]}`
 )
 
 // fixedAgent is the test agent: one tool, inbox, on the gmail service.
@@ -146,7 +146,7 @@ func TestAgentPolicy(t *testing.T) {
 }
 
 func TestNoConnectorMeansNoToolRule(t *testing.T) {
-	for _, tools := range []string{"", `{"schema":"kei.tool-manifest/v3","tools":[]}`} {
+	for _, tools := range []string{"", `{"schema":"kei.tool-manifest/v4","tools":[]}`} {
 		code, out, msg := gen(t, "--agent", agentWith(t, tools), "--model-endpoint", modelURL)
 		if code != 0 {
 			t.Fatalf("exit %d: %s", code, msg)

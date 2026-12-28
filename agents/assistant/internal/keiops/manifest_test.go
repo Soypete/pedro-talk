@@ -32,10 +32,11 @@ func TestRepoToolManifest(t *testing.T) {
 	if _, err := os.Stat(p); os.IsNotExist(err) {
 		t.Skip("this agent has no connector tools")
 	}
-	specs, err := toolspec.LoadManifestV3(p)
+	manifest, err := toolspec.LoadManifestV4(p)
 	if err != nil {
 		t.Fatalf("manifest: %v", err)
 	}
+	specs := manifest.Tools
 	var names []string
 	for _, s := range specs {
 		id, _, ok := strings.Cut(s.Name, ".")
@@ -58,14 +59,15 @@ func TestRepoToolManifest(t *testing.T) {
 // A fixed Gmail manifest registers exactly the tool keiops authorizes as.
 func TestGmailToolManifest(t *testing.T) {
 	p := filepath.Join(t.TempDir(), "kei-tools.json")
-	const m = `{"schema":"kei.tool-manifest/v3","tools":[{"name":"inbox.gmail_read","service":"gmail","source":"pi_agent_template","operation_class":"read","route":{"harness_executor":{"executor":"pi-agent-template","registration":"inbox.gmail_read"}},"description":"Read-only Gmail","enabled":true}]}`
+	const m = `{"schema":"kei.tool-manifest/v4","tools":[{"name":"inbox.gmail_read","service":"gmail","source":"pi_agent_template","operation_class":"read","route":{"harness_executor":{"executor":"pi-agent-template","registration":"inbox.gmail_read"}},"description":"Read-only Gmail","enabled":true}]}`
 	if err := os.WriteFile(p, []byte(m), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	specs, err := toolspec.LoadManifestV3(p)
+	manifest, err := toolspec.LoadManifestV4(p)
 	if err != nil {
 		t.Fatalf("manifest: %v", err)
 	}
+	specs := manifest.Tools
 	if len(specs) != 1 {
 		t.Fatalf("tools = %d, want 1", len(specs))
 	}

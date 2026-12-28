@@ -212,16 +212,17 @@ func TestToolManifestWithKeiProxyLoader(t *testing.T) {
 		ok         bool
 	}{
 		{"repo manifest", read(t, filepath.Join("..", "..", "policy", "kei-tools.json")), true},
-		{"no connector tools (socials)", `{"schema":"kei.tool-manifest/v3","tools":[]}`, true},
-		{"v3 with sync_mode", `{"schema":"kei.tool-manifest/v3","sync_mode":"replace","tools":[]}`, false},
-		{"v3 with plan", `{"schema":"kei.tool-manifest/v3","tools":[{` + tool + `,` + route + `,"plan":{}}]}`, false},
+		{"no connector tools (socials)", `{"schema":"kei.tool-manifest/v4","tools":[]}`, true},
+		{"v4 with sync_mode merge", `{"schema":"kei.tool-manifest/v4","sync_mode":"merge","tools":[]}`, true},
+		{"v4 with a bad sync_mode", `{"schema":"kei.tool-manifest/v4","sync_mode":"all","tools":[]}`, false},
+		{"v4 harness tool with plan", `{"schema":"kei.tool-manifest/v4","tools":[{` + tool + `,` + route + `,"plan":{}}]}`, false},
+		{"v3 (Kei no longer accepts it)", `{"schema":"kei.tool-manifest/v3","tools":[]}`, false},
 		{"v2 string route", `{"schema":"kei.tool-manifest/v2","tools":[{` + tool + `,"route":"harness_executor"}]}`, false},
-		{"v4 (template uses v3)", `{"schema":"kei.tool-manifest/v4","sync_mode":"replace","tools":[]}`, false},
-		{"no route", `{"schema":"kei.tool-manifest/v3","tools":[{` + tool + `}]}`, false},
-		{"no service", `{"schema":"kei.tool-manifest/v3","tools":[{"name":"inbox.gmail_read","source":"s","operation_class":"read",` + route + `}]}`, false},
-		{"hyphen in source", `{"schema":"kei.tool-manifest/v3","tools":[{"name":"inbox.gmail_read","service":"gmail","source":"pi-agent-template","operation_class":"read",` + route + `}]}`, false},
-		{"unknown field", `{"schema":"kei.tool-manifest/v3","tools":[],"extra":1}`, false},
-		{"tool not in toolIds", `{"schema":"kei.tool-manifest/v3","tools":[{"name":"socials.post","service":"x","source":"s","operation_class":"read",` + route + `}]}`, false},
+		{"no route", `{"schema":"kei.tool-manifest/v4","tools":[{` + tool + `}]}`, false},
+		{"no service", `{"schema":"kei.tool-manifest/v4","tools":[{"name":"inbox.gmail_read","source":"s","operation_class":"read",` + route + `}]}`, false},
+		{"hyphen in source", `{"schema":"kei.tool-manifest/v4","tools":[{"name":"inbox.gmail_read","service":"gmail","source":"pi-agent-template","operation_class":"read",` + route + `}]}`, false},
+		{"unknown field", `{"schema":"kei.tool-manifest/v4","tools":[],"extra":1}`, false},
+		{"tool not in toolIds", `{"schema":"kei.tool-manifest/v4","tools":[{"name":"socials.post","service":"x","source":"s","operation_class":"read",` + route + `}]}`, false},
 	}
 	for _, tc := range cases {
 		p := filepath.Join(dir, "m.json")

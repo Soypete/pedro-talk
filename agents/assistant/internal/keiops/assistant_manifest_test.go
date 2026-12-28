@@ -11,10 +11,11 @@ import (
 // must parse with the Agentware SDK and register exactly the two read tools
 // keiops authorizes as, and nothing that writes.
 func TestToolManifestRegistersOnlyTheTwoReadTools(t *testing.T) {
-	specs, err := toolspec.LoadManifestV3(filepath.Join("..", "..", "policy", "kei-tools.json"))
+	manifest, err := toolspec.LoadManifestV4(filepath.Join("..", "..", "policy", "kei-tools.json"))
 	if err != nil {
 		t.Fatalf("manifest: %v", err)
 	}
+	specs := manifest.Tools
 	want := map[string]string{GmailReadTool: "gmail", "web.search": "brave_search"}
 	if len(specs) != len(want) {
 		t.Fatalf("tools = %d, want %d", len(specs), len(want))

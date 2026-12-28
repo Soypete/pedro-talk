@@ -48,7 +48,7 @@ done
 [ -n "$runtime_repo" ] || die "set KEI_CONNECTOR_RUNTIME to your kei-connector-runtime checkout"
 [ -n "$lime_repo" ] || die "set KEI_LIME_PI to your kei-lime-pi checkout (not public yet)"
 [ -f "$agent/agent.json" ] || die "$agent has no agent.json"
-[ -f "$agent/policy/kei-tools.json" ] || die "$agent has no policy/kei-tools.json (use {\"schema\":\"kei.tool-manifest/v3\",\"tools\":[]} for none)"
+[ -f "$agent/policy/kei-tools.json" ] || die "$agent has no policy/kei-tools.json (use {\"schema\":\"kei.tool-manifest/v4\",\"tools\":[]} for none)"
 id=$(sed -n 's/^[[:space:]]*"id"[[:space:]]*:[[:space:]]*"\([a-z][a-z0-9-]*\)".*/\1/p' "$agent/agent.json" | head -1)
 [ -n "$id" ] || die "agent.json has no id"
 tag=${tag:-localhost/pi-agent-$id:dev}
