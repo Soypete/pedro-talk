@@ -159,7 +159,9 @@ Use separate terminals from the checkout:
 which they were heard. "You" is what LFM3 understood, also when that was the TV. A word of Moshi's
 that was muted, or held and dropped, is not shown; it is only in the conversation log, when that is on. The lines can have
 email in them. They are display, not a log: the client shows them only in a terminal, never in a
-redirected file (`tee` and `>` get none), and the bridge sends none to a web page (a browser always says which page it is).
+redirected file (`tee` and `>` get none), and the bridge sends none to a web page: a browser's
+upgrade, which always carries an `Origin` header, is refused outright, and the shown lines are
+held back from any client that sent one even so.
 To hide them, set `"show_conversation": false` in the worker config.
 
 ### One voice: without Moshi

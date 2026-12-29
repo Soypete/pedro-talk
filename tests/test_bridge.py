@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import asyncio
+import logging
 import socket
 import time
 
 import pytest
 from websockets.asyncio.client import ClientConnection, connect
 from websockets.exceptions import ConnectionClosed, InvalidStatus
+from websockets.typing import Origin
 
 from pedro_bridge import UPSTREAM_UNAVAILABLE, FixtureLine, FixtureScript, NoStt
 from pedro_bridge.stt import AudioChunk, Stt, Transcript, Work
@@ -86,6 +88,33 @@ async def test_refuses_paths_other_than_api_chat() -> None:
         with pytest.raises(InvalidStatus, match="404"):
             await connect(f"ws://127.0.0.1:{t.port}/admin", proxy=None)
         assert t.bridge.counters.sessions == 0
+
+
+async def test_refuses_a_browser_origin_with_403_and_never_logs_the_value(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """A web page on this machine reaches loopback too, and a browser always sends an Origin.
+
+    Loopback alone does not stop a page. Our clients and Kyutai's Python client send
+    no Origin header, so an Origin means a page: refuse it before any session exists,
+    count the refusal and log it without repeating the header's value.
+    """
+    async with fake_upstream() as up, running_bridge(plain(up.port), NoStt()) as t:
+        with (
+            caplog.at_level(logging.WARNING, logger="pedro_bridge.proxy"),
+            pytest.raises(InvalidStatus, match="403"),
+        ):
+            await connect(
+                f"ws://127.0.0.1:{t.port}/api/chat",
+                origin=Origin("https://evil.example"),
+                proxy=None,
+            )
+        assert t.bridge.counters.sessions == 0
+        assert t.bridge.counters.browser_origin_refused == 1
+        records = [r for r in caplog.records if r.name == "pedro_bridge.proxy"]
+        assert len(records) == 1
+        assert "Origin" in records[0].getMessage()
+        assert "evil.example" not in records[0].getMessage()
 
 
 async def test_emits_user_utterance_from_client_audio_only() -> None:
@@ -294,3 +323,58 @@ async def test_moshi_audio_reaches_the_client_whole_in_order_and_on_time() -> No
         assert (c.audio_fork_dropped, c.client_messages_refused) == (0, 0)
         assert c.upstream_messages == len(pages) + 5  # the pages and 5 text messages
         await client.close()
+
+
+class RedirectUpstream:
+    """A raw TCP server that answers the upgrade with a 302 to another local port."""
+
+    def __init__(self, target_port: int) -> None:
+        self.port = 0
+        self.target_port = target_port
+        self._server: asyncio.Server | None = None
+
+    async def start(self) -> None:
+        async def reply(reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
+            await reader.readline()
+            while True:
+                line = await reader.readline()
+                if line in (b"\r\n", b"\n", b""):
+                    break
+            writer.write(
+                b"HTTP/1.1 302 Found\r\n"
+                + f"Location: ws://127.0.0.1:{self.target_port}/api/chat\r\n".encode()
+                + b"Content-Length: 0\r\n\r\n"
+            )
+            await writer.drain()
+            writer.close()
+            await writer.wait_closed()
+
+        self._server = await asyncio.start_server(reply, "127.0.0.1", 0)
+        self.port = next(iter(self._server.sockets)).getsockname()[1]
+
+    async def stop(self) -> None:
+        if self._server is not None:
+            self._server.close()
+            await self._server.wait_closed()
+
+
+async def test_upstream_redirect_is_refused_and_the_target_sees_nothing() -> None:
+    """websockets' connect() follows a 3xx handshake answer to the Location address.
+
+    The bridge promises loopback only. A fake upstream answering 302 must not move
+    the session: the client gets 1011 "upstream unavailable" and the redirect
+    target sees no connection at all.
+    """
+    async with fake_upstream() as up:
+        red = RedirectUpstream(up.port)
+        await red.start()
+        try:
+            async with running_bridge(plain(red.port), NoStt()) as t:
+                client = await open_client(t.port)
+                with pytest.raises(ConnectionClosed):
+                    await next_message(client)
+                assert (client.close_code, client.close_reason) == (1011, UPSTREAM_UNAVAILABLE)
+                assert t.bridge.counters.upstream_connect_failures == 1
+                assert up.paths.empty()  # the redirect target saw no connection
+        finally:
+            await red.stop()

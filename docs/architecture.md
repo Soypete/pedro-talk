@@ -30,7 +30,7 @@ There are two front ends. Run one of them. Both talk to the same worker.
 | Worker to front end | Unix socket `~/.pedro-realtime/run/results.sock` | Answers and reminders, as text |
 | Front end to speech to text | `http://127.0.0.1:9931` with `make lfm-start` | Loopback only. The code and samples default to 8080, so set `stt.url` |
 | Worker to model server | `http://127.0.0.1:8081` | Another machine needs `model.allow_remote: true` |
-| Client to bridge | `127.0.0.1:8997` | The bridge listens on loopback only. TLS when given a certificate |
+| Client to bridge | `127.0.0.1:8997` | The bridge listens on loopback only and refuses a browser's upgrade (a web page sends an `Origin` header). TLS when given a certificate |
 | Bridge to Moshi | `wss://localhost:8998` | Loopback only |
 | Worker and front end to kei-proxy | Unix socket, `kei.socket_path` | Unset in the samples. `setup/kei-proxy.sh` uses `~/.pedro-realtime/run/kei.sock` |
 | Worker to OpenShell | `https://localhost:17670` | HTTPS with client certificates |

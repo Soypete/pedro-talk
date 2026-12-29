@@ -47,6 +47,20 @@ from .result_voice import ResultVoice
 from .stt import AudioChunk, LfmStt, Stt, SttDecodeError, SttFactory, Transcript
 from .vad import Segment
 
+
+class NoRedirectConnect(connect):
+    """connect() that never follows a redirect.
+
+    The bridge promises loopback only: one upstream address, chosen from config.
+    websockets follows a 3xx handshake answer to the Location address, which could
+    move the session to any host. Refusing the redirect surfaces it as a failed
+    connect: the client gets the normal "upstream unavailable" close.
+    """
+
+    def process_redirect(self, exc: Exception) -> Exception | str:
+        return exc
+
+
 logger = logging.getLogger(__name__)
 
 UPSTREAM_UNAVAILABLE = "upstream unavailable"
@@ -141,6 +155,14 @@ class Bridge:
                 self.result_voice.delivered(event, self._writer.counters.sent > before)
 
     def _check_request(self, conn: ServerConnection, request: Request) -> Response | None:
+        # A web page in a browser on this machine reaches loopback too, and a browser
+        # always sends an Origin header on the upgrade. Our clients and Kyutai's Python
+        # client send none: an Origin means a page, refused before any session exists.
+        # The header's value is never logged.
+        if request.headers.get("Origin") is not None:
+            self.counters.browser_origin_refused += 1
+            logger.warning("refused a WebSocket upgrade that carried an Origin header")
+            return conn.respond(HTTPStatus.FORBIDDEN, "origin refused\n")
         host = conn.remote_address[0] if conn.remote_address else ""
         try:
             loopback = ipaddress.ip_address(host).is_loopback
@@ -176,7 +198,7 @@ class Bridge:
         assert client.request is not None
         try:
             if moshi:
-                upstream = await connect(
+                upstream = await NoRedirectConnect(
                     moshi.base + client.request.path,
                     ssl=moshi.tls,
                     server_hostname=moshi.host if moshi.tls else None,

@@ -11,6 +11,7 @@ from pedro_protocol.ipc import WriterCounters
 class Counters:
     sessions: int = 0
     sessions_refused: int = 0
+    browser_origin_refused: int = 0
     upstream_connect_failures: int = 0
     client_messages: int = 0
     client_messages_refused: int = 0

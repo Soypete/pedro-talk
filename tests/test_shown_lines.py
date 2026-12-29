@@ -6,11 +6,14 @@ import asyncio
 import io
 from datetime import UTC, datetime
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import numpy as np
 import pytest
 from websockets.asyncio.client import connect
+from websockets.exceptions import InvalidStatus
+from websockets.typing import Origin
 
 from pedro_bridge.moshi import PEDRO_LINE, MoshiKind, Who, kind_of, pedro_line
 from pedro_bridge.moshi_words import HEARD, HELD, MUTED, MoshiWords
@@ -69,14 +72,13 @@ async def test_a_new_client_gets_nothing_from_before(root: Path) -> None:
         assert s.voice.take_lines() == []
 
 
-@pytest.mark.parametrize("origin", [None, "https://example.com"])
-async def test_a_web_page_gets_no_lines(root: Path, origin: Any) -> None:
-    """Any page can open a WebSocket to this machine, and a browser always sends its origin."""
+async def test_an_owner_client_without_an_origin_still_gets_the_line(root: Path) -> None:
+    """The owner's client sends no Origin header and still receives the line Pedro said."""
     voice = ResultVoice(settings(root), FakeTts(), Speaker(), None)
     got: list[bytes] = []
     async with bridge(root, voice) as running:
         url = f"ws://127.0.0.1:{running.port}/api/chat"
-        async with connect(url, proxy=None, compression=None, origin=origin) as client:
+        async with connect(url, proxy=None, compression=None) as client:
 
             async def receive() -> None:
                 async for message in client:
@@ -89,8 +91,31 @@ async def test_a_web_page_gets_no_lines(root: Path, origin: Any) -> None:
             await asyncio.sleep(0.3)
             receiving.cancel()
     lines = [m for m in got if m[0] == PEDRO_LINE]
-    assert (pedro_line(Who.YOU, "what is next") in lines) is (origin is None)
-    assert bool(lines) is (origin is None)
+    assert pedro_line(Who.YOU, "what is next") in lines
+
+
+async def test_a_web_page_is_refused_before_a_session(root: Path) -> None:
+    """Any page can open a WebSocket to this machine; the bridge refuses the upgrade itself."""
+    voice = ResultVoice(settings(root), FakeTts(), Speaker(), None)
+    async with bridge(root, voice) as running:
+        url = f"ws://127.0.0.1:{running.port}/api/chat"
+        with pytest.raises(InvalidStatus, match="403"):
+            await connect(url, proxy=None, compression=None, origin=Origin("https://example.com"))
+        assert running.counters.sessions == 0
+        assert running.counters.browser_origin_refused == 1
+
+
+async def test_shown_holds_lines_back_from_a_page_as_a_second_layer(root: Path) -> None:
+    """Even if a page ever got a session, ``_shown`` gives it none of the owner's lines."""
+    voice = ResultVoice(settings(root), FakeTts(), Speaker(), None)
+    async with bridge(root, voice) as running:
+        voice.session_start("s-second-layer")
+        page = SimpleNamespace(request=SimpleNamespace(headers={"Origin": "https://example.com"}))
+        owner = SimpleNamespace(request=SimpleNamespace(headers={}))
+        voice.show(Who.PEDRO, "Two emails from Ada.")
+        assert running._shown(page) == []  # type: ignore[arg-type]
+        voice.show(Who.PEDRO, "Two emails from Ada.")
+        assert running._shown(owner) == [pedro_line(Who.PEDRO, "Two emails from Ada.")]  # type: ignore[arg-type]
 
 
 # The client -----------------------------------------------------------------------------------
