@@ -141,8 +141,8 @@ func newLoopbackCP(t *testing.T) *loopbackCP {
 			fmt.Fprint(w, `{"credentials":[],"failures":[]}`)
 		case "PUT /api/v1/runtime/tools":
 			w.Header().Set("Content-Type", "application/json")
-			w.Header().Set("X-Kei-Tool-Manifest-Schema", "kei.tool-manifest/v3")
-			w.Header().Set("X-Kei-Supported-Tool-Manifest-Schemas", "kei.tool-manifest/v3")
+			w.Header().Set("X-Kei-Tool-Manifest-Schema", "kei.tool-manifest/v4")
+			w.Header().Set("X-Kei-Supported-Tool-Manifest-Schemas", "kei.tool-manifest/v4")
 			fmt.Fprint(w, `{"added":1,"updated":0,"removed":0,"unchanged":0}`)
 		default:
 			http.NotFound(w, r)
@@ -153,7 +153,7 @@ func newLoopbackCP(t *testing.T) *loopbackCP {
 }
 
 // gmailManifest is one Gmail read tool, as policy/kei-tools.json has it.
-const gmailManifest = `{"schema":"kei.tool-manifest/v3","tools":[{"name":"inbox.gmail_read","service":"gmail","source":"pi_agent_template","operation_class":"read","route":{"harness_executor":{"executor":"pi-agent-template","registration":"inbox.gmail_read"}},"description":"Read-only Gmail","enabled":true}]}`
+const gmailManifest = `{"schema":"kei.tool-manifest/v4","tools":[{"name":"inbox.gmail_read","service":"gmail","source":"pi_agent_template","operation_class":"read","route":{"harness_executor":{"executor":"pi-agent-template","registration":"inbox.gmail_read"}},"description":"Read-only Gmail","enabled":true}]}`
 
 // testBundle is a minimal unsigned v2 policy bundle for the fixture
 // installation: the Gmail tool with no policy (so its calls are denied), the

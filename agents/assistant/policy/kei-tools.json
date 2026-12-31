@@ -1,5 +1,5 @@
 {
-  "schema": "kei.tool-manifest/v3",
+  "schema": "kei.tool-manifest/v4",
   "tools": [
     {
       "name": "inbox.gmail_read",

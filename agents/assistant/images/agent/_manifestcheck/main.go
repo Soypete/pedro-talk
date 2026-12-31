@@ -12,7 +12,8 @@
 //
 // Rules: runtime.LoadToolManifest accepts the file (kei-proxy's strict v3/v4
 // check, the one `runtime bootstrap` applies before a tool sync); the schema
-// is kei.tool-manifest/v3 (so no sync_mode and no plan); every tool has a
+// is kei.tool-manifest/v4 (Kei stopped accepting v3 on 2026-12-11), with no
+// plan; every tool has a
 // harness_executor route (no connector_binding), a service, a source and an
 // operation_class; and every tool name is "<toolId>.<name>" for a toolId in
 // agent.json. "tools": [] (an agent with no connector tools) is valid.
@@ -45,8 +46,8 @@ func check(manifestPath, agentPath string) error {
 	if err != nil {
 		return fmt.Errorf("kei-proxy rejects the manifest: %w", err)
 	}
-	if m.Schema != keiruntime.ToolManifestSchemaV3 {
-		return fmt.Errorf("schema must be %s", keiruntime.ToolManifestSchemaV3)
+	if m.Schema != keiruntime.ToolManifestSchemaV4 {
+		return fmt.Errorf("schema must be %s: Kei no longer accepts %s", keiruntime.ToolManifestSchemaV4, keiruntime.ToolManifestSchemaV3)
 	}
 	b, err := os.ReadFile(agentPath)
 	if err != nil {
