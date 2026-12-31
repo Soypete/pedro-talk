@@ -11,6 +11,7 @@ import logging
 import signal
 import sys
 from collections.abc import Callable
+from datetime import datetime
 from pathlib import Path
 
 from haikeilabs.agentware.kei import KeiProxySocketAuthorizeClient
@@ -110,6 +111,7 @@ async def confirm_command(
     delegation: Delegation | None = None,
     on_sending: Callable[[str], None] | None = None,
     slots: AgentSlots | None = None,
+    now: Callable[[], datetime] | None = None,
 ) -> tuple[int, str]:
     """Confirm one pending write. Exit code 0 when it ran, 1 otherwise.
 
@@ -117,6 +119,7 @@ async def confirm_command(
     path the worker uses and the registry plus password from config and env.
     ``on_sending`` hears the fixed text said before a delegation waits (voice).
     ``slots`` is the caller's record of working agents, so a busy one is refused.
+    ``now`` is a test seam for the clock; by default the local time.
     """
     if evaluator is None:
         source = config.identity.source if config.identity else "pedro-realtime"
@@ -132,6 +135,7 @@ async def confirm_command(
         confirmer = Confirmer(
             config, store, evaluator, handlers, AuditLog(config.audit_log),
             agents=delegation.agents, capabilities=delegation.capabilities,
+            **({} if now is None else {"now": now}),
         )  # fmt: skip
         result = await confirmer.confirm(pending_id, on_sending=on_sending)
     finally:

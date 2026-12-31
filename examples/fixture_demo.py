@@ -144,6 +144,7 @@ async def main() -> None:
             worker = Worker(
                 cfg, ScriptedModel(), evaluator, handlers=handlers, store=store, sink=PrintSink()
             )
+            worker.now = lambda: clock[0]  # the demo's day, so the scheduled fire can come
             stop = asyncio.Event()
             worker_task = asyncio.create_task(worker.run(stop))
             # Polls a file and a counter; there is no event to wait on.
@@ -175,7 +176,7 @@ async def main() -> None:
 
         # The owner confirms from a terminal: `pedro-worker confirm <id> --config ...`.
         print(f"\n$ pedro-worker confirm {held}")
-        code, text = await confirm_command(cfg, held, evaluator=evaluator)
+        code, text = await confirm_command(cfg, held, evaluator=evaluator, now=lambda: clock[0])
         print(f"  {text} (exit {code})")
 
         # Scheduled fires, with a fake clock: each asks Kei again for read_email_summary.
