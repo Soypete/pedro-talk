@@ -7,7 +7,7 @@
 #   scripts/create-kei-provider.sh <agent> <credential-file>
 #
 # Client binaries:   kei-proxy only (kei-connector-runtime, built from tag
-#                    proxy-v0.16.0). No other process gets an endpoint here;
+#                    proxy-v0.24.0). No other process gets an endpoint here;
 #                    run-task and kei-proxy-launch, its ancestors, are in no
 #                    network rule, so ancestry matching adds nothing.
 # Reference layout:  images/agent/Containerfile installs it at
@@ -23,46 +23,48 @@
 #                    Earlier releases refuse a placeholder; run-task then
 #                    stops with provider_unsupported (docs/openshell.md).
 # Endpoint access:   the control-plane requests kei-proxy makes (method, path,
-#                    source at tag proxy-v0.16.0), checked against the list in
+#                    source at tag proxy-v0.24.0), checked against the list in
 #                    its docs/openshell.md ("Control-plane endpoints"). Notes
 #                    say which rules placeholder mode does not need. Query
 #                    strings are not part of the path.
-#   GET  /api/v1/runtime/whoami                                runtime/identity.go:136 (bootstrap, identity refresh)
-#   POST /api/v1/runtime:heartbeat                             runtime/identity.go:164
-#   PUT  /api/v1/runtime/credential-sync-keys                  runtime/identity.go:196 (only with a credential store)
-#   PUT  /api/v1/runtime/tools                                 runtime/identity.go:257 (bootstrap tool manifest sync)
+#   GET  /api/v1/runtime/whoami                                runtime/identity.go:145 (bootstrap, identity refresh)
+#   POST /api/v1/runtime:heartbeat                             runtime/identity.go:173
+#   PUT  /api/v1/runtime/credential-sync-keys                  runtime/identity.go:257 (only with a credential store)
+#   PUT  /api/v1/runtime/tools                                 runtime/identity.go:325 (bootstrap tool manifest sync)
 #   GET  /api/v1/runtime/policy-bundles/current                runtime/policy_client.go:106
 #   POST /api/v1/runtime/policy-bundles/current:refresh        runtime/policy_client.go:108
-#   GET  /api/v1/runtime/model-profiles                        runtime/model_profile.go:143 (?agent_id=)
-#   GET  /api/v1/runtime/model-profiles/default                runtime/model_profile.go:60
+#   GET  /api/v1/runtime/model-profiles                        runtime/model_profile.go:149 (?agent_id=)
+#   GET  /api/v1/runtime/model-profiles/default                runtime/model_profile.go:66
 #                                                              (no command calls it; the
 #                                                              model-profiles/* rule covers it, no own rule)
-#   GET  /api/v1/runtime/model-profiles/assigned               runtime/model_profile.go:76 (?agent_id=)
-#   GET  /api/v1/runtime/model-profiles/<profile id>           runtime/model_profile.go:122
+#   GET  /api/v1/runtime/model-profiles/assigned               runtime/model_profile.go:82 (?agent_id=)
+#   GET  /api/v1/runtime/model-profiles/<profile id>           runtime/model_profile.go:128
 #   GET  /api/v1/runtime/credential-bindings/<user>/services/<service>
 #                                                              runtime/credential_binding.go:31, internal/run/run.go:168
-#                                                              (legacy `kei-proxy run` only; 0.16.0 refuses
+#                                                              (legacy `kei-proxy run` only; refuses
 #                                                              run with a placeholder)
 #   POST /api/v1/runtime/credential-delivery:claim             internal/credentials/client.go:34
 #   POST /api/v1/runtime/credential-delivery:ack               internal/credentials/client.go:68
 #   GET  /api/v1/runtime/connector-credential-locations        internal/connector/invoke/locations_client.go:33 (?page_token=)
-#   GET  /api/v1/runtime/audit-encryption-recipients           internal/auditcrypto/provider.go:183
-#   POST /api/v1/runtime/audit:flush                           runtime/collector.go:60, runtime/harness_audit.go:165
-#   POST /api/v1/runtime/audit/lifecycle:flush                 runtime/collector.go:421
-#   POST /api/v1/runtime/harness-tool-events:batchCreate       runtime/collector.go:543
+#   GET  /api/v1/runtime/audit-encryption-recipients           internal/auditcrypto/provider.go:238
+#   POST /api/v1/runtime/audit:flush                           runtime/collector.go:63, runtime/harness_audit.go:202
+#   POST /api/v1/runtime/audit/lifecycle:flush                 runtime/collector.go:422
+#   POST /api/v1/runtime/harness-tool-events:batchCreate       runtime/collector.go:544
+#   POST /api/v1/runtime/signing-keys                          runtime/identity.go:217 (transcript signing key registration)
+#   POST /api/v1/runtime/credential-events:batchCreate         runtime/credential_flush.go:103 (credential use records)
 #   POST /api/v1/runtime/chat-identity-claims                  runtime/claim.go:19, POST at :68
 #   POST /api/v1/runtime/chat-identity-statuses:resolve        runtime/identity_status.go:13, POST at :63
 #   POST /api/v1/connectorCredentials:resolve                  internal/credrelease/client.go:24, POST at :121
 #   POST /api/v1/connectorCredentials/<connector id>:resolve   internal/credrelease/connector.go:23
 #   POST /api/v1/data-connectors/invoke                        internal/connector/invoke/invoke.go:96 (kei-proxy run)
-#                                                              (legacy `kei-proxy run` only; 0.16.0 refuses
+#                                                              (legacy `kei-proxy run` only; refuses
 #                                                              run with a placeholder)
 #   POST /api/v1/organizations/<org>/workspaces/<ws>/data-connectors/<connector>/tool-manifests
-#                                                              runtime/mcp_manifest_sync.go:59 (socket MCP manifest sync)
+#                                                              runtime/mcp_manifest_sync.go:60 (socket MCP manifest sync)
 #                    Not listed: POST /api/v1/runtime/subject-attributes:resolve
 #                    (runtime/policy_client.go:303 ResolveSubject): no command
 #                    calls it, so no rule allows it.
-#                    runtime/model_profile.go:247 and :296 are in
+#                    runtime/model_profile.go:256 and :305 are in
 #                    commented-out code; schemas.haikeilabs.com URIs are
 #                    compile-time schema ids, never fetched. The credential
 #                    release calls use KEI_CREDENTIAL_RELEASE_URL, which
@@ -107,6 +109,8 @@ endpoints:
       - allow: { method: POST, path: "/api/v1/runtime/audit:flush" }
       - allow: { method: POST, path: "/api/v1/runtime/audit/lifecycle:flush" }
       - allow: { method: POST, path: "/api/v1/runtime/harness-tool-events:batchCreate" }
+      - allow: { method: POST, path: "/api/v1/runtime/signing-keys" }
+      - allow: { method: POST, path: "/api/v1/runtime/credential-events:batchCreate" }
       - allow: { method: POST, path: "/api/v1/runtime/chat-identity-claims" }
       - allow: { method: POST, path: "/api/v1/runtime/chat-identity-statuses:resolve" }
       - allow: { method: POST, path: "/api/v1/connectorCredentials:resolve" }

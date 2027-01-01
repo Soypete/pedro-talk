@@ -28,7 +28,7 @@ repo), or **Not verified**.
 | Path | What it does |
 | --- | --- |
 | `images/agent/build.sh` | Builds the agent's image with podman |
-| `images/agent/Containerfile` | Pi 1.5.2, kei-lime-pi, kei-proxy 0.16.0, the agent and `run-task` |
+| `images/agent/Containerfile` | Pi 1.5.2, kei-lime-pi, kei-proxy 0.24.0, the agent and `run-task` |
 | `images/agent/kei-proxy-launch` | The only reader of the mounted credential; execs kei-proxy |
 | `cmd/runtask` | `/opt/agent/bin/run-task`, the sandbox's entry point |
 | `cmd/sandboxpolicy` | Writes the agent's OpenShell policy |

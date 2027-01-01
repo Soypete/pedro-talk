@@ -10,7 +10,7 @@ An agent is made of:
 | --- | --- | --- |
 | Agent code | `agent.json`, `skill/`, `tools/<id>/`, `bin/shim.sh` | The skill and its argument-allowlisted tool CLIs |
 | Agentware Kei connector client | `internal/keiops` | A tool's live source authorizes each connector operation on the kei-proxy socket and gets the credential released for that call |
-| kei-proxy install | `/opt/kei/bin/kei-proxy` in the image | Built from kei-connector-runtime at `020b39b42`: 0.16.0 plus the Gmail fix |
+| kei-proxy install | `/opt/kei/bin/kei-proxy` in the image | Built from kei-connector-runtime at proxy-v0.24.0 |
 | Runtime credential | the agent's OpenShell provider `kei-<agent>` (profile `openshell/providers/kei-runtime.yaml`); fallback: mounted read-only at `/run/kei/credential` | Provider: the sandbox holds only a placeholder, swapped by the OpenShell proxy on kei-proxy's control-plane requests. Fallback: read only by `kei-proxy-launch`. Never copied, uploaded, baked in, or put in the environment as a real token |
 | Tool and policy sync | `policy/kei-tools.json`, `policy/kei-policy.json`, `policy/openshell/` | Tools registered by `kei-proxy runtime bootstrap` at start-up; Kei policy applied by an admin; the sandbox policy generated per agent |
 | Container image | `images/agent/` | Pi 1.5.2, kei-lime-pi a31beab (0.1.4), the guard, the conversation log extension, the agent, `run-task` |
@@ -26,7 +26,7 @@ Needs podman, git, Go, and checkouts of kei-connector-runtime and kei-lime-pi
 
 1. stages four build contexts from git: the agent (tracked and unignored files,
    never `.agent/`, `out/` or env files), this template's runtime, kei-proxy at
-   `020b39b42` (0.16.0 plus the Gmail fix of #364, not released yet), kei-lime-pi at `a31beab`;
+   proxy-v0.24.0, kei-lime-pi at `a31beab`;
 2. downloads Go modules into a staged module cache, which the build reads as a
    `file://` GOPROXY (`go.sum` still checks every module);
 3. checks `policy/kei-tools.json` with kei-proxy's own `LoadToolManifest` at the

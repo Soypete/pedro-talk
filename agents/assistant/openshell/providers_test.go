@@ -66,8 +66,8 @@ func TestKeiRuntimeProfileShape(t *testing.T) {
 		t.Fatal("no access preset and no ** in the kei-runtime profile")
 	}
 	r := rules(t)
-	if len(r) != 22 {
-		t.Fatalf("%d rules, want 22", len(r))
+	if len(r) != 24 {
+		t.Fatalf("%d rules, want 24", len(r))
 	}
 	// Every rule is documented in the header with its source location.
 	for path := range r {
@@ -82,7 +82,7 @@ func TestKeiRuntimeProfileShape(t *testing.T) {
 }
 
 // uncalled are client paths kei-proxy has code for but no command calls, at
-// proxy-v0.16.0 (its docs/openshell.md "Control-plane endpoints"): no rule
+// proxy-v0.24.0 (its docs/openshell.md "Control-plane endpoints"): no rule
 // allows them.
 var uncalled = map[string]bool{
 	"/api/v1/runtime/subject-attributes:resolve": true, // runtime/policy_client.go ResolveSubject
@@ -98,7 +98,7 @@ func TestKeiRuntimeProfileCoversKeiProxy(t *testing.T) {
 	}
 	tag := os.Getenv("KEI_PROXY_REV")
 	if tag == "" {
-		tag = "020b39b423e2eb6e4f19848814fdb3ccc175275c"
+		tag = "proxy-v0.24.0"
 	}
 	if _, err := os.Stat(filepath.Join(repo, ".git")); err != nil {
 		t.Skipf("no checkout at %s; set KEI_CONNECTOR_RUNTIME", repo)
@@ -111,7 +111,7 @@ func coversKeiProxy(t *testing.T, repo, ref string) {
 	if err != nil {
 		t.Fatalf("git grep: %v", err)
 	}
-	// In commented-out code at proxy-v0.16.0 (runtime/model_profile.go:245-334).
+	// In commented-out code at proxy-v0.24.0 (runtime/model_profile.go:256-305).
 	excluded := map[string]bool{`"/api/v1/model-profiles/"`: true, `"/api/v1/model-profiles/resolve/"`: true}
 	r := rules(t)
 	for lit := range strings.FieldsSeq(string(out)) {
