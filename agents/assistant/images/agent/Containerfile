@@ -22,7 +22,7 @@ ARG GO_IMAGE=docker.io/library/golang:1.27-bookworm@sha256:ce59b41415e2524ae9992
 
 # --- kei-proxy, built from its release tag the way its goreleaser config does.
 FROM ${GO_IMAGE} AS kei-proxy
-ARG KEI_PROXY_VERSION=0.16.1
+ARG KEI_PROXY_VERSION=0.24.0
 WORKDIR /src
 COPY --from=kei-runtime . .
 ENV CGO_ENABLED=0 GOFLAGS=-mod=readonly GOPROXY=file:///gomod GOSUMDB=off GOTOOLCHAIN=local
@@ -42,7 +42,7 @@ RUN --mount=type=bind,from=gomod,target=/gomod go run ./cmd/agent-manifestcheck 
 # placeholder) is on only from the first kei-proxy release that accepts one,
 # 0.16.0 (cmd/runtask firstProviderRelease).
 FROM ${GO_IMAGE} AS runtime
-ARG KEI_PROXY_VERSION=0.16.1
+ARG KEI_PROXY_VERSION=0.24.0
 WORKDIR /src
 COPY --from=template . .
 ENV CGO_ENABLED=0 GOFLAGS=-mod=readonly GOPROXY=file:///gomod GOSUMDB=off GOTOOLCHAIN=local
@@ -73,7 +73,7 @@ RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund \
 
 # --- the sandbox image.
 FROM ${NODE_IMAGE}
-ARG KEI_PROXY_VERSION=0.16.1
+ARG KEI_PROXY_VERSION=0.24.0
 ARG KEI_LIME_PI_COMMIT=a31beab
 ARG PI_VERSION=1.5.2
 LABEL org.opencontainers.image.title="pi-agent-template sandbox" \

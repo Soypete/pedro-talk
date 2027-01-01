@@ -98,7 +98,7 @@ func TestKeiRuntimeProfileCoversKeiProxy(t *testing.T) {
 	}
 	tag := os.Getenv("KEI_PROXY_REV")
 	if tag == "" {
-		tag = "020b39b423e2eb6e4f19848814fdb3ccc175275c"
+		tag = "proxy-v0.24.0"
 	}
 	if _, err := os.Stat(filepath.Join(repo, ".git")); err != nil {
 		t.Skipf("no checkout at %s; set KEI_CONNECTOR_RUNTIME", repo)

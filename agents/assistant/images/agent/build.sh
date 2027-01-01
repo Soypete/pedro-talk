@@ -27,8 +27,8 @@ here=$(cd "$(dirname "$0")" && pwd -P)
 template=$(cd "$here/../.." && pwd -P)
 runtime_repo=${KEI_CONNECTOR_RUNTIME:-}
 lime_repo=${KEI_LIME_PI:-}
-proxy_rev=${KEI_PROXY_REV:-proxy-v0.16.1}
-proxy_version=${KEI_PROXY_VERSION:-0.16.1}
+proxy_rev=${KEI_PROXY_REV:-proxy-v0.24.0}
+proxy_version=${KEI_PROXY_VERSION:-0.24.0}
 lime_rev=${KEI_LIME_PI_REV:-a31beab}
 
 die() { echo "build.sh: $*" >&2; exit 1; }

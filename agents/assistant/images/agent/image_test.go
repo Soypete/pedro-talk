@@ -36,7 +36,7 @@ func TestContainerfileStatic(t *testing.T) {
 		}
 	}
 	// The pins the owner set.
-	for _, want := range []string{"ARG KEI_PROXY_VERSION=0.16.1", "ARG KEI_LIME_PI_COMMIT=a31beab", "ARG PI_VERSION=1.5.2"} {
+	for _, want := range []string{"ARG KEI_PROXY_VERSION=0.24.0", "ARG KEI_LIME_PI_COMMIT=a31beab", "ARG PI_VERSION=1.5.2"} {
 		if !strings.Contains(cf, want) {
 			t.Fatalf("missing pin %q", want)
 		}
@@ -46,13 +46,13 @@ func TestContainerfileStatic(t *testing.T) {
 	// declares the version declares the same one.
 	runtimeStage := cf[strings.Index(cf, "AS runtime\n"):]
 	runtimeStage = runtimeStage[:strings.Index(runtimeStage, "\nFROM ")]
-	for _, want := range []string{"ARG KEI_PROXY_VERSION=0.16.1", `-ldflags "-s -w -X main.keiProxyVersion=${KEI_PROXY_VERSION}" -o /out/run-task ./cmd/runtask`} {
+	for _, want := range []string{"ARG KEI_PROXY_VERSION=0.24.0", `-ldflags "-s -w -X main.keiProxyVersion=${KEI_PROXY_VERSION}" -o /out/run-task ./cmd/runtask`} {
 		if !strings.Contains(runtimeStage, want) {
 			t.Fatalf("the runtime stage lacks %q", want)
 		}
 	}
 	for _, m := range regexp.MustCompile(`(?m)^ARG KEI_PROXY_VERSION=(.*)$`).FindAllStringSubmatch(cf, -1) {
-		if m[1] != "0.16.1" {
+		if m[1] != "0.24.0" {
 			t.Fatalf("KEI_PROXY_VERSION %q in one stage", m[1])
 		}
 	}
@@ -105,8 +105,8 @@ func TestBuildScriptStatic(t *testing.T) {
 	for _, want := range []string{
 		"git ls-files -co --exclude-standard",
 		`(^|/)(\.agent|\.git|node_modules|out)(/|$)`,
-		"proxy_rev=${KEI_PROXY_REV:-proxy-v0.16.1}",
-		"proxy_version=${KEI_PROXY_VERSION:-0.16.1}",
+		"proxy_rev=${KEI_PROXY_REV:-proxy-v0.24.0}",
+		"proxy_version=${KEI_PROXY_VERSION:-0.24.0}",
 		`--build-arg "KEI_PROXY_VERSION=$proxy_version"`,
 		"lime_rev=${KEI_LIME_PI_REV:-a31beab}",
 		"go run ./cmd/agent-manifestcheck",
@@ -162,7 +162,7 @@ func manifestChecker(t *testing.T) string {
 	}
 	tag := os.Getenv("KEI_PROXY_REV")
 	if tag == "" {
-		tag = "020b39b423e2eb6e4f19848814fdb3ccc175275c"
+		tag = "proxy-v0.24.0"
 	}
 	src := t.TempDir()
 	archive := exec.Command("git", "-C", repo, "archive", "--format=tar", tag)

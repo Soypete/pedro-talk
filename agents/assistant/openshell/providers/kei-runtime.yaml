@@ -7,7 +7,7 @@
 #   scripts/create-kei-provider.sh <agent> <credential-file>
 #
 # Client binaries:   kei-proxy only (kei-connector-runtime, built from tag
-#                    proxy-v0.16.0). No other process gets an endpoint here;
+#                    proxy-v0.24.0). No other process gets an endpoint here;
 #                    run-task and kei-proxy-launch, its ancestors, are in no
 #                    network rule, so ancestry matching adds nothing.
 # Reference layout:  images/agent/Containerfile installs it at
@@ -23,7 +23,7 @@
 #                    Earlier releases refuse a placeholder; run-task then
 #                    stops with provider_unsupported (docs/openshell.md).
 # Endpoint access:   the control-plane requests kei-proxy makes (method, path,
-#                    source at tag proxy-v0.16.0), checked against the list in
+#                    source at tag proxy-v0.24.0), checked against the list in
 #                    its docs/openshell.md ("Control-plane endpoints"). Notes
 #                    say which rules placeholder mode does not need. Query
 #                    strings are not part of the path.
